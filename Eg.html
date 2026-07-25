@@ -1,0 +1,2286 @@
+<!DOCTYPE html>     
+<html lang="en" dir="ltr"> 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EgGuide - Virtual Tourism</title>
+  <link rel="icon" type="image/png" href="fav.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #ff6600;
+      --primary-hover: #e65c00;
+      --secondary-color: #333;
+      --light-gray: #f5f5f5;
+      --dark-bg: #222;
+      --white: #fff;
+      --text-color: #444;
+      --text-light: #777;
+      --gold: #ffc107;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light-gray);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--white);
+      padding: 15px 5%;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      text-decoration: none;
+    }
+
+    .logo i {
+      color: var(--primary-color);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border: 2px solid var(--primary-color);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+
+    /* Language Switcher */
+    .language-switcher {
+      position: relative;
+    }
+
+    .language-btn {
+      background: none;
+      border: 1px solid #ddd;
+      color: var(--text-color);
+      padding: 8px 15px;
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+
+    .language-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: var(--white);
+      min-width: 160px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .language-switcher:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: var(--text-color);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+
+    .dropdown-content a:hover {
+      background-color: var(--light-gray);
+      color: var(--primary-color);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 80vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--white);
+      padding: 0 20px;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 1s ease-in-out;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      animation: fadeIn 1.5s ease;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      animation: fadeInUp 1s ease;
+    }
+
+    /* Content Section */
+    .content-section {
+      padding: 80px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: var(--secondary-color);
+      margin-bottom: 15px;
+    }
+
+    .section-title p {
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .about-egypt {
+      background-color: var(--white);
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      margin-bottom: 40px;
+    }
+
+    .about-egypt p {
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .vr-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .vr-card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .vr-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .vr-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .vr-info {
+      padding: 20px;
+    }
+
+    .vr-info h3 {
+      margin-bottom: 10px;
+      color: var(--secondary-color);
+    }
+
+    .vr-info p {
+      color: var(--text-light);
+      margin-bottom: 15px;
+    }
+
+    /* Reviews Section */
+    .reviews-section {
+      background-color: var(--white);
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      margin: 40px 0;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    } */
+
+    .review-card {
+      background-color: var(--light-gray);
+      padding: 25px;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+     .review-card:hover {
+       transform: translateY(-5px); 
+     }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .review-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+
+    .review-user h4 {
+      margin: 0 0 5px;
+      color: var(--secondary-color);
+    }
+
+    .review-rating {
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .review-text {
+      color: var(--text-color);
+      font-style: italic;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .review-text::before {
+      content: '"';
+      font-size: 3rem;
+      color: rgba(0,0,0,0.1);
+      position: absolute;
+      left: -10px;
+      top: -20px;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+     .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    } 
+
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 15px;
+      color: var(--secondary-color);
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--dark-bg);
+      color: var(--white);
+      padding: 60px 5% 30px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-column h3 {
+      color: var(--white);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      color: var(--white);
+      background-color: rgba(255, 255, 255, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background-color: var(--primary-color);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      z-index: 999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-3px);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 10px;
+      overflow: hidden;
+      animation: modalFadeIn 0.3s ease;
+    }
+
+    .modal-header {
+      padding: 15px 20px;
+      background-color: var(--primary-color);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-family: inherit;
+    }
+
+    .modal-footer {
+      padding: 15px 20px;
+      background-color: var(--light-gray);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Tour Modal Styles */
+    .tour-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0,0,0,0.8);
+      z-index: 1001;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .tour-modal-content {
+      background-color: var(--white);
+      width: 90%;
+      max-width: 1000px;
+      border-radius: 10px;
+      overflow: hidden;
+      animation: modalFadeIn 0.3s ease;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-height: 90vh;
+    }
+
+    .tour-modal-left {
+      position: relative;
+      height: 100%;
+      min-height: 400px;
+    }
+
+    .tour-modal-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tour-modal-right {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .tour-modal-title {
+      color: var(--secondary-color);
+      margin-bottom: 15px;
+    }
+
+    .tour-modal-description {
+      color: var(--text-color);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .tour-modal-info {
+      margin-bottom: 25px;
+    }
+
+    .tour-modal-info h4 {
+      color: var(--secondary-color);
+      margin-bottom: 10px;
+    }
+
+    .tour-modal-info ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .tour-modal-info li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tour-modal-info i {
+      color: var(--primary-color);
+      width: 20px;
+      text-align: center;
+    }
+
+    .tour-modal-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .tour-modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: rgba(0,0,0,0.7);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .tour-modal-prev, .tour-modal-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .tour-modal-prev {
+      left: 15px;
+    }
+
+    .tour-modal-next {
+      right: 15px;
+    }
+
+    .tour-modal-thumbnails {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .tour-modal-thumbnail {
+      width: 60px;
+      height: 60px;
+      border-radius: 5px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .tour-modal-thumbnail:hover, .tour-modal-thumbnail.active {
+      border-color: var(--primary-color);
+    }
+
+    .price-tag {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .embed-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .embed-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .tour-modal-content {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+      }
+      
+      .tour-modal-left {
+        height: 300px;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+      from { 
+        opacity: 0; 
+        transform: translateY(-30px);
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from { 
+        opacity: 0; 
+        transform: translateY(30px);
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+      }
+      
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .hero {
+        height: auto;
+        padding: 100px 20px;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .content-section {
+        padding: 60px 20px;
+      }
+      
+      .features, .reviews-grid, .vr-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* الاعلان */
+
+    #centerPopupAd {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-container {
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px;
+  width: 90%;
+  max-width: 480px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: fadeInUp 0.6s ease-out;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.popup-container h2 {
+  color: #ff6600;
+  margin-bottom: 10px;
+}
+
+.popup-container p {
+  font-size: 16px;
+  color: #444;
+  margin-bottom: 16px;
+}
+
+.popup-container ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  text-align: left;
+}
+
+.popup-container ul li {
+  margin-bottom: 10px;
+  font-size: 15px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.popup-container ul li::before {
+  content: "✔️";
+  position: absolute;
+  left: 0;
+}
+
+.popup-cta {
+  display: inline-block;
+  background-color: #ff6600;
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.popup-cta:hover {
+  background-color: #e65c00;
+}
+
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+}
+
+.popup-close:hover {
+  color: #000;
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.for-free {
+    font-family: 'Arial', sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff4000;
+  }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="logo">
+      <span>𓅓 EgGuide</span>
+    </a>
+
+
+<!-- إعلان كبير في منتصف الصفحة -->
+<div id="centerPopupAd">
+  <div class="popup-container">
+    <span id="closePopup" class="popup-close">&times;</span>
+    <h2>Misr Travel</h2>
+    <p>Your trusted travel partner in Egypt</p>
+    <ul>
+      <li>🚗 Luxury Tourist Transportation</li>
+      <li>🎫 Domestic & International Ticket Booking</li>
+      <li>🏞️ Customizable Travel Packages</li>
+      <li>🚢 Enjoy Nile Cruises & Guided Tours</li>
+      <li>🧳 Tailored Experiences for Every Traveler</li>
+    </ul>
+    <a href="https://www.misrtravel.net/" target="_blank" class="popup-cta">🌐 Visit Official Website</a>
+  </div>
+</div>
+
+
+<!-- صوت تنبيه -->
+<audio id="popupSound" src="ding.mp3" preload="auto"></audio>
+
+<!-- يمثل القسم الخاص بالروابط داخل شريط التنقل (Navbar)، 
+تبديل اللغة (Language Switcher)
+زر المساعدة (Help)
+زر تسجيل الدخول (Login )-->
+    <div class="nav-links">
+      <div class="language-switcher">
+        <button class="language-btn">
+          <i class="fas fa-globe"></i>
+          <span data-translate="languageName">English</span>   <!-- class used in js-->
+        </button>
+        <div class="dropdown-content">
+          <a href="#" onclick="changeLanguage('en')">
+            <i class="fas fa-language"></i>
+            <span>English</span>
+          </a>
+          <a href="#" onclick="changeLanguage('ar')">
+            <i class="fas fa-language"></i>   
+            <span>العربية</span>
+          </a>
+          <a href="#" onclick="changeLanguage('es')">
+            <i class="fas fa-language"></i>
+            <span>Español</span>
+          </a>
+          <a href="#" onclick="changeLanguage('fr')">
+            <i class="fas fa-language"></i>
+            <span>Français</span>
+          </a>
+          <a href="#" onclick="changeLanguage('de')">
+            <i class="fas fa-language"></i>
+            <span>Deutsch</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="contact.html" class="btn btn-outline" data-translate="help">
+        <i class="fas fa-question-circle"></i>
+        <span>Help</span>
+      </a>
+      <a href="login.html" class="btn btn-primary" data-translate="login">
+        <i class="fas fa-sign-in-alt"></i>
+        <span>Login</span>
+      </a>
+    </div>
+  </nav>
+
+  
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1 data-translate="welcome">Discover Egypt in Virtual Reality</h1>
+      <p data-translate="experience">Step into ancient wonders without leaving your home</p>
+
+      <div class="cta-buttons">
+        <a href="#vr-tours" class="btn btn-outline">
+          <i class="fas fa-vr-cardboard"></i>
+          <span data-translate="explore">Explore VR Tours</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <main class="content-section">
+    <!-- About Egypt Section -->
+    <section class="about-egypt">
+      <div class="section-title">
+        <h2 data-translate="wonders">The Wonders of Egypt</h2>
+        <p data-translate="wondersDesc">A civilization that continues to captivate the world</p>
+      </div>
+
+      <p data-translate="egyptDesc1">Egypt stands as a timeless testament to human achievement, where ancient wonders meet breathtaking natural beauty. From the monumental pyramids that have stood for millennia to the life-giving Nile River that shaped civilization, Egypt offers an unparalleled journey through history, culture, and nature.</p>
+      
+      <p data-translate="egyptDesc2">Our virtual reality platform brings you face-to-face with these treasures. Walk through the Valley of the Kings where pharaohs were laid to rest, stand before the majestic temples of Luxor, or dive into the Red Sea's vibrant coral reefs - all through immersive VR technology that transports you to these locations with stunning realism.</p>
+      
+      <p data-translate="egyptDesc3">Egypt's cultural heritage spans over 5,000 years, encompassing Pharaonic, Greco-Roman, Coptic, and Islamic periods. Each era has left its mark, creating a rich tapestry of art, architecture, and traditions that continue to inspire awe today.</p>
+    </section>
+
+    <!-- VR Showcase Section -->
+    <section id="vr-tours">
+      <div class="section-title">
+        <h2 data-translate="vrExperiences">Virtual Reality Experiences</h2>
+        <p data-translate="vrExperiencesDesc">Explore Egypt's landmarks through cutting-edge VR technology</p>
+      </div>
+      
+      <div class="vr-showcase">
+        <div class="vr-card">
+          <div class="vr-image" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/4/49/%D8%AC%D8%A7%D9%85%D8%B9_%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%8A.JPG');"></div>
+          <div class="vr-info">
+            <h3 data-translate="pyramids">"Muhammed Ali Pasha Mosque</h3>
+            <p data-translate="pyramidsDesc">The Mosque of Muhammad Ali is a large Ottoman-style mosque in Cairo, famous for its alabaster walls.</p>
+            <a href="#" class="btn btn-outline" data-translate="viewTour" data-tour-id="pyramids">
+              <span>View Tour</span>
+            </a>
+          </div>
+        </div>
+        
+        <div class="vr-card">
+          <div class="vr-image" style="background-image: url('Wahty Tomb.webp');"></div>
+          <div class="vr-info">
+            <h3 data-translate="valley">Wahty Tomb</h3>
+            <p data-translate="valleyDesc">The Tomb of Wahty in Saqqara is a well-preserved 5th Dynasty tomb known for its vibrant wall carvings and detailed scenes of daily life in ancient Egypt.</p>
+            <a href="#" class="btn btn-outline" data-translate="viewTour" data-tour-id="valley">
+            <span>View Tour</span>
+            </a>
+          </div>
+        </div>
+        
+        <div class="vr-card">
+          <div class="vr-image" style="background-image: url('aswan.jpg');"></div>
+          <div class="vr-info">
+
+            <h3 data-translate="museum">
+              Abu Simbel Temple 
+              <span class="for-free">"For Free!!"</span>
+            </h3>
+            <p data-translate="museumDesc">Aswan is a historic city in southern Egypt, famous for its Nile River scenery, ancient monuments, and Nubian heritage.</p>
+            <a href="#" class="btn btn-outline" data-translate="viewTour" data-tour-id="museum">
+            
+              <span>View Tour</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="vr-showcase">
+        <div class="vr-card">
+          <div class="vr-image" style="background-image: url('deer.webp');"></div>
+          <div class="vr-info">
+            <h3 data-translate="nile">Convent of the Virgin Mary in Mount Assiut</h3>
+            <p data-translate="nileDesc">The Convent of the Virgin Mary in Mount Assiut is a sacred Christian site believed to have been visited by the Holy Family, attracting thousands of pilgrims each year</p>
+            <a href="#" class="btn btn-outline" data-translate="viewTour" data-tour-id="nile">
+              <span>View Tour</span>
+            </a>
+          </div>
+        </div>
+        
+        <div class="vr-card">
+          <div class="vr-image" style="background-image: url('bro.webp');"></div>
+          <div class="vr-info">
+            <h3 data-translate="karnak">Niankh-khnum & Khnumhotep Tomb</h3>
+            <p data-translate="karnakDesc">The Tomb of Niankhkhnum and Khnumhotep in Saqqara is known for its colorful scenes and the unique, close depiction of the two men, believed to be brothers or a same-sex couple.</p>
+            <a href="#" class="btn btn-outline" data-translate="viewTour" data-tour-id="karnak">
+              <span>View Tour</span>
+            </a>
+          </div>
+        </div>
+        
+        <div class="vr-card">
+          <div class="vr-image" style="background-image: url('wady.jpg');"></div>
+          <div class="vr-info">
+            <h3 data-translate="siwa">Wadi El Hitan Fossils</h3>
+            <p data-translate="siwaDesc">Wadi El Hitan, or the Valley of the Whales, is a UNESCO World Heritage site in Egypt known for its remarkable fossils of prehistoric whales that reveal the evolution of life from land to sea.</p>
+            <a href="#" class="btn btn-outline" data-translate="viewTour" data-tour-id="siwa">
+              <span>View Tour</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VR Technology Section -->
+    <section>
+      <div class="section-title">
+        <h2 data-translate="vrTech">How Our VR Technology Works</h2>
+        <p data-translate="vrTechDesc">Experience Egypt like never before</p>
+      </div>
+      
+      <p data-translate="techDesc1">EgGuide uses cutting-edge 360° virtual reality technology to transport you to Egypt's most iconic locations. Our team of archaeologists and technologists have meticulously captured these sites using high-resolution photography, 3D scanning, and spatial audio to create fully immersive experiences.</p>
+      
+      <p data-translate="techDesc2">Whether you're using a VR headset, smartphone, or computer, our platform adapts to your device to deliver the most realistic experience possible. Walk through ancient temples, examine artifacts up close, and hear expert commentary - all from the comfort of your home.</p>
+      
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-vr-cardboard"></i>
+          </div>
+          <h3 data-translate="feature1">Full Immersion</h3>
+          <p data-translate="feature1Desc">360° views with spatial audio create a true sense of presence in these ancient sites.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3 data-translate="feature2">Expert Narration</h3>
+          <p data-translate="feature2Desc">Learn from Egyptologists and historians as you explore each location.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3 data-translate="feature3">Any Device</h3>
+          <p data-translate="feature3Desc">Works on VR headsets, smartphones, tablets, and computers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+      <div class="section-title">
+        <h2 data-translate="reviews">What Our Users Say</h2>
+        <p data-translate="reviewsDesc">Hear from travelers who've experienced Egypt through VR</p>
+      </div>
+      
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-header">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah Johnson" class="review-avatar">
+            <div class="review-user">
+              <h4>Sarah Johnson</h4>
+              <div class="review-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="review-text" data-translate="review1">The VR tour of the pyramids was absolutely breathtaking! I felt like I was really there. The detail was incredible, and the historical information was so well presented.</p>
+        </div>
+        
+        <div class="review-card">
+          <div class="review-header">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Michael Chen" class="review-avatar">
+            <div class="review-user">
+              <h4>Michael Chen</h4>
+              <div class="review-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </div>
+          <p class="review-text" data-translate="review2">As someone who may never get to visit Egypt in person, this VR experience was the next best thing. The Valley of the Kings tour was particularly moving.</p>
+        </div>
+        
+        <div class="review-card">
+          <div class="review-header">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Amina Al-Farsi" class="review-avatar">
+            <div class="review-user">
+              <h4>Amina Al-Farsi</h4>
+              <div class="review-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="review-text" data-translate="review3">I used this to prepare for my actual trip to Egypt, and it made the experience so much richer. Seeing the sites in VR first helped me appreciate them even more in person.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3 data-translate="about">About EgGuide</h3>
+        <p data-translate="aboutDesc">Revolutionizing how the world experiences Egypt through immersive virtual reality technology.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3 data-translate="quickLinks">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#" data-translate="home"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="#" data-translate="tours"><i class="fas fa-chevron-right"></i> VR Tours</a></li>
+          <li><a href="#" data-translate="pricing"><i class="fas fa-chevron-right"></i> Pricing</a></li>
+          <li><a href="#" data-translate="blog"><i class="fas fa-chevron-right"></i> Blog</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3 data-translate="support">Support</h3>
+        <ul class="footer-links">
+          <li><a href="helpcenter.html" data-translate="faq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          <li><a href="contact.html" data-translate="contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+          <li><a href="#" data-translate="privacy"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="#" data-translate="terms"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span data-translate="year">2025</span> EgGuide. <span data-translate="rights">All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <!-- Tour Modal -->
+  <div class="tour-modal" id="tourModal">
+    <div class="tour-modal-content">
+      <button class="tour-modal-close" id="closeTourModal">&times;</button>
+
+      <div class="tour-modal-left">
+        <div class="embed-container" id="tourEmbedContainer">
+          <!-- سيتم إضافة iframe هنا للجولات الافتراضية -->
+        </div>
+        <img src="" alt="" class="tour-modal-image" id="tourModalImage">
+        <button class="tour-modal-prev" id="tourModalPrev">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="tour-modal-next" id="tourModalNext">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <div class="tour-modal-thumbnails" id="tourThumbnails">
+          <!-- سيتم إضافة الصور المصغرة هنا -->
+        </div>
+      </div>
+      
+      <div class="tour-modal-right">
+        <h3 class="tour-modal-title" id="tourModalTitle"></h3>
+        <p class="tour-modal-description" id="tourModalDescription"></p>
+        
+        <div class="tour-modal-info">
+          <h4 data-translate="tourInfo">Tour Information</h4>
+          <ul id="tourInfoList">
+            <!-- سيتم إضافة معلومات الجولة هنا -->
+          </ul>
+        </div>
+        
+        <div class="price-tag" id="tourPrice">
+          <span data-translate="avgPrice">Average Price:</span> $120
+        </div>
+        
+        <div class="tour-modal-nav">
+          <a href="login.html" class="btn btn-outline" data-translate="bookNow">Book Now</a>
+          <a href="#" class="btn btn-primary" id="startVirtualTour" data-translate="startVirtualTour">Start Virtual Tour</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <div class="back-to-top" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+
+
+  <script>
+    // Background images array
+    const backgroundImages = [
+      '3_home.jpg',
+      '1_home.jpg',
+      '2_home.jpg',
+      '4_home.jpg',
+      
+    ];
+  
+    // Current background index
+    let currentBgIndex = 0;
+    const heroSection = document.getElementById('hero');
+  
+    // Change background function
+    function changeBackground() {
+      currentBgIndex = (currentBgIndex + 1) % backgroundImages.length;
+      heroSection.style.backgroundImage = `url('${backgroundImages[currentBgIndex]}')`;
+    }
+  
+    // Translations
+    const translations = {
+      en: {
+        welcome: "Discover Egypt in Virtual Reality",
+        experience: "Step into ancient wonders without leaving your home",
+        explore: "Explore VR Tours",
+        freeTrial: "Start Free Trial",
+        wonders: "The Wonders of Egypt",
+        wondersDesc: "A civilization that continues to captivate the world",
+        egyptDesc1: "Egypt stands as a timeless testament to human achievement, where ancient wonders meet breathtaking natural beauty. From the monumental pyramids that have stood for millennia to the life-giving Nile River that shaped civilization, Egypt offers an unparalleled journey through history, culture, and nature.",
+        egyptDesc2: "Our virtual reality platform brings you face-to-face with these treasures. Walk through the Valley of the Kings where pharaohs were laid to rest, stand before the majestic temples of Luxor, or dive into the Red Sea's vibrant coral reefs - all through immersive VR technology that transports you to these locations with stunning realism.",
+        egyptDesc3: "Egypt's cultural heritage spans over 5,000 years, encompassing Pharaonic, Greco-Roman, Coptic, and Islamic periods. Each era has left its mark, creating a rich tapestry of art, architecture, and traditions that continue to inspire awe today.",
+        vrExperiences: "Virtual Reality Experiences",
+        vrExperiencesDesc: "Explore Egypt's landmarks through cutting-edge VR technology",
+        pyramids: "Muhammed Ali Pasha Mosque",
+        pyramidsDesc: "The Mosque of Muhammad Ali is a large Ottoman-style mosque in Cairo, famous for its alabaster walls.",
+        valley: "Wahty Tomb",
+        valleyDesc: "The Tomb of Wahty in Saqqara is a well-preserved 5th Dynasty tomb known for its vibrant wall carvings and detailed scenes of daily life in ancient Egypt.",
+        museum: "Abu Simbel Temple (For Free!!)",
+        museumDesc: "Abu Simbel Temple is a massive rock-cut monument in southern Egypt built by Ramses II, known for its colossal statues and stunning alignment with the sun.",
+        nile: "Convent of the Virgin Mary in Mount Assiut",
+        nileDesc: "The Convent of the Virgin Mary in Mount Assiut is a sacred Christian site believed to have been visited by the Holy Family, attracting thousands of pilgrims each year",
+        karnak: "Niankh-khnum & Khnumhotep Tomb",
+        karnakDesc: "The Tomb of Niankhkhnum and Khnumhotep in Saqqara is known for its colorful scenes and the unique, close depiction of the two men, believed to be brothers or a same-sex couple. ",
+        siwa: "Wadi El Hitan Fossils",
+        siwaDesc: "Wadi El Hitan, or the Valley of the Whales, is a UNESCO World Heritage site in Egypt known for its remarkable fossils of prehistoric whales that reveal the evolution of life from land to sea",
+        vrTech: "How Our VR Technology Works",
+        vrTechDesc: "Experience Egypt like never before",
+        techDesc1: "EgGuide uses cutting-edge 360° virtual reality technology to transport you to Egypt's most iconic locations. Our team of archaeologists and technologists have meticulously captured these sites using high-resolution photography, 3D scanning, and spatial audio to create fully immersive experiences.",
+        techDesc2: "Whether you're using a VR headset, smartphone, or computer, our platform adapts to your device to deliver the most realistic experience possible. Walk through ancient temples, examine artifacts up close, and hear expert commentary - all from the comfort of your home.",
+        feature1: "Full Immersion",
+        feature1Desc: "360° views with spatial audio create a true sense of presence in these ancient sites.",
+        feature2: "Expert Narration",
+        feature2Desc: "Learn from Egyptologists and historians as you explore each location.",
+        feature3: "Any Device",
+        feature3Desc: "Works on VR headsets, smartphones, tablets, and computers.",
+        reviews: "What Our Users Say",
+        reviewsDesc: "Hear from travelers who've experienced Egypt through VR",
+        review1: "The VR tour of the pyramids was absolutely breathtaking! I felt like I was really there. The detail was incredible, and the historical information was so well presented.",
+        review2: "As someone who may never get to visit Egypt in person, this VR experience was the next best thing. The Valley of the Kings tour was particularly moving.",
+        review3: "I used this to prepare for my actual trip to Egypt, and it made the experience so much richer. Seeing the sites in VR first helped me appreciate them even more in person.",
+        about: "About EgGuide",
+        aboutDesc: "Revolutionizing how the world experiences Egypt through immersive virtual reality technology.",
+        quickLinks: "Quick Links",
+        home: "Home",
+        tours: "VR Tours",
+        pricing: "Pricing",
+        blog: "Blog",
+        support: "Support",
+        faq: "FAQ",
+        contact: "Contact Us",
+        privacy: "Privacy Policy",
+        terms: "Terms of Service",
+        year: "2025",
+        rights: "All Rights Reserved",
+        languageName: "English",
+        help: "Help",
+        login: "Login",
+        viewTour: "View Tour",
+        signupTitle: "Start Your Free Trial",
+        fullName: "Full Name",
+        email: "Email",
+        password: "Password",
+        cancel: "Cancel",
+        signup: "Sign Up",
+        tourInfo: "Tour Information",
+        avgPrice: "Average Price",
+        bookNow: "Book Now",
+        startVirtualTour: "Start Virtual Tour",
+        duration: "Duration",
+        bestTime: "Best time to visit",
+        includes: "Includes",
+        guide: "Guide"
+      },
+      ar: {
+        welcome: "اكتشف مصر بالواقع الافتراضي",
+        experience: "خطوة إلى عجائب القديمة دون مغادرة منزلك",
+        explore: "استكشف جولات VR",
+        freeTrial: "ابدأ التجربة المجانية",
+        wonders: "عجائب مصر",
+        wondersDesc: "حضارة لا تزال تسحر العالم",
+        egyptDesc1: "تعتبر مصر شهادة خالدة على الإنجاز البشري، حيث تلتقي عجائب القديمة بالجمال الطبيعي الأخاذ. من الأهرامات الضخمة التي صمدت لآلاف السنين إلى نهر النيل الذي شكل الحضارة، تقدم مصر رحلة لا مثيل لها عبر التاريخ والثقافة والطبيعة.",
+        egyptDesc2: "منصتنا للواقع الافتراضي تجعلك وجهاً لوجه مع هذه الكنوز. تجول في وادي الملوك حيث دفن الفراعنة، وقف أمام معابد الأقصر المهيبة، أو اغوص في الشعاب المرجانية النابضة بالحياة في البحر الأحمر - كل ذلك من خلال تقنية VR الغامرة التي تنقلك إلى هذه المواقع بواقعية مذهلة.",
+        egyptDesc3: "يمتد التراث الثقافي المصري لأكثر من 5000 عام، encompassing الفترات الفرعونية واليونانية الرومانية والقبطية والإسلامية. كل حقبة تركت بصمتها، creating نسيجاً غنياً من الفن والعمارة والتقاليد التي لا تزال تلهم الذهول حتى اليوم.",
+        vrExperiences: "تجارب الواقع الافتراضي",
+        vrExperiencesDesc: "استكشف معالم مصر من خلال أحدث تقنيات VR",
+        pyramids: "مسجد محمد علي باشا",
+  pyramidsDesc: "مسجد محمد علي هو مسجد كبير على الطراز العثماني في القاهرة، ويشتهر بجدرانه المصنوعة من الألباستر.",
+  
+  valley: "مقبرة وحتـي",
+  valleyDesc: "مقبرة وحتـي في سقارة تعود إلى الأسرة الخامسة، وتُعرف بنقوشها الجدارية النابضة بالحياة والمشاهد التفصيلية للحياة اليومية في مصر القديمة.",
+  
+  museum: "   (!!مجاناً ) معبد أبو سمبل",
+  museumDesc: "معبد أبو سمبل هو نصب صخري ضخم في جنوب مصر بناه رمسيس الثاني، ويشتهر بتماثيله العملاقة ومحاذاته المذهلة مع أشعة الشمس.",
+  
+  nile: "دير السيدة العذراء بجبل أسيوط",
+  nileDesc: "دير السيدة العذراء بجبل أسيوط هو موقع مسيحي مقدس يُعتقد أن العائلة المقدسة زارته، ويجذب آلاف الحجاج سنوياً.",
+  
+  karnak: "مقبرة نيانخ خنوم وخنومحتب",
+  karnakDesc: "مقبرة نيانخ خنوم وخنومحتب في سقارة مشهورة بمناظرها الملونة والتصوير الفريد والقريب للرجلين، واللذان يُعتقد أنهما إما أخوان أو زوجان من نفس الجنس.",
+  
+  siwa: "حفريات وادي الحيتان",
+  siwaDesc: "وادي الحيتان هو موقع تراث عالمي لليونسكو في مصر، معروف بأحفوراته الرائعة للحيتان القديمة التي تكشف تطور الحياة من البر إلى البحر.",
+        vrTech: "كيف تعمل تقنية VR الخاصة بنا",
+        vrTechDesc: "جرب مصر كما لم تعرفها من قبل",
+        techDesc1: "يستخدم إيج جايد أحدث تقنيات الواقع الافتراضي 360° لنقلك إلى أشهر المواقع المصرية. قام فريقنا من علماء الآثار والتقنيين بتصوير هذه المواقع بدقة عالية باستخدام التصوير الفوتوغرافي عالي الدقة والمسح ثلاثي الأبعاد والصوت المكاني لخلق تجارب غامرة بالكامل.",
+        techDesc2: "سواء كنت تستخدم سماعة VR أو هاتفاً ذكياً أو كمبيوتر، فإن منصتنا تتكيف مع جهازك لتقديم أكثر التجارب واقعية ممكنة. تمشى في المعابد القديمة، افحص القطع الأثرية عن قرب، واستمع إلى تعليقات الخبراء - كل ذلك من راحة منزلك.",
+        feature1: "غمر كامل",
+        feature1Desc: "مشاهد 360° مع صوت مكاني تخلق إحساساً حقيقياً بالوجود في هذه المواقع القديمة.",
+        feature2: "رواية الخبراء",
+        feature2Desc: "تعلم من علماء المصريات والمؤرخين أثناء استكشافك لكل موقع.",
+        feature3: "أي جهاز",
+        feature3Desc: "يعمل على سماعات VR والهواتف الذكية والأجهزة اللوحية وأجهزة الكمبيوتر.",
+        reviews: "ما يقوله مستخدمونا",
+        reviewsDesc: "استمع إلى مسافرين جربوا مصر عبر VR",
+        review1: "كانت جولة VR للأهرامات مذهلة للغاية! شعرت وكأنني هناك حقاً. التفاصيل كانت لا تصدق، والمعلومات التاريخية قدمت بشكل رائع.",
+        review2: "كشخص قد لا يتمكن أبداً من زيارة مصر شخصياً، كانت هذه التجربة VR هي أفضل بديل. جولة وادي الملوك كانت مؤثرة بشكل خاص.",
+        review3: "استخدمت هذا للتحضير لرحلتي الفعلية إلى مصر، وجعلت التجربة أكثر ثراءً. رؤية المواقع في VR أولاً ساعدني في تقديرها أكثر عندما زرتها شخصياً.",
+        about: "عن إيج جايد",
+        aboutDesc: "إحداث ثورة في كيفية تجربة العالم لمصر من خلال تقنية الواقع الافتراضي الغامرة.",
+        quickLinks: "روابط سريعة",
+        home: "الرئيسية",
+        tours: "جولات VR",
+        pricing: "الأسعار",
+        blog: "المدونة",
+        support: "الدعم",
+        faq: "الأسئلة الشائعة",
+        contact: "اتصل بنا",
+        privacy: "سياسة الخصوصية",
+        terms: "شروط الخدمة",
+        year: "٢٠٢٥",
+        rights: "جميع الحقوق محفوظة",
+        languageName: "العربية",
+        help: "مساعدة",
+        login: "تسجيل الدخول",
+        viewTour: "عرض الجولة",
+        signupTitle: "ابدأ تجربتك المجانية",
+        fullName: "الاسم الكامل",
+        email: "البريد الإلكتروني",
+        password: "كلمة المرور",
+        cancel: "إلغاء",
+        signup: "تسجيل",
+        tourInfo: "معلومات الجولة",
+        avgPrice: "متوسط السعر",
+        bookNow: "احجز الآن",
+        startVirtualTour: "ابدأ الجولة الافتراضية",
+        duration: "المدة",
+        bestTime: "أفضل وقت للزيارة",
+        includes: "يشمل",
+        guide: "مرشد"
+      },
+      es: {
+        welcome: "Descubre Egipto en Realidad Virtual",
+        experience: "Adéntrate en maravillas antiguas sin salir de casa",
+        explore: "Explora Tours VR",
+        freeTrial: "Comienza Prueba Gratis",
+        wonders: "Las Maravillas de Egipto",
+        wondersDesc: "Una civilización que sigue cautivando al mundo",
+        egyptDesc1: "Egipto es un testimonio atemporal del logro humano, donde las maravillas antiguas se encuentran con una belleza natural impresionante. Desde las monumentales pirámides que han resistido milenios hasta el río Nilo que dio vida a la civilización, Egipto ofrece un viaje incomparable a través de la historia, la cultura y la naturaleza.",
+        egyptDesc2: "Nuestra plataforma de realidad virtual te lleva cara a cara con estos tesoros. Camina por el Valle de los Reyes donde descansan los faraones, párate ante los majestuosos templos de Luxor o bucea en los vibrantes arrecifes de coral del Mar Rojo, todo mediante tecnología VR inmersiva que te transporta a estos lugares con un realismo asombroso.",
+        egyptDesc3: "El patrimonio cultural de Egipto abarca más de 5,000 años, incluyendo períodos faraónicos, grecorromanos, coptos e islámicos. Cada era ha dejado su huella, creando un rico tapiz de arte, arquitectura y tradiciones que continúan inspirando asombro hoy en día.",
+        vrExperiences: "Experiencias de Realidad Virtual",
+        vrExperiencesDesc: "Explora los monumentos de Egipto con tecnología VR de vanguardia",
+        pyramids: "Mezquita de Muhammad Ali Pasha",
+  pyramidsDesc: "La Mezquita de Muhammad Ali es una gran mezquita de estilo otomano en El Cairo, famosa por sus muros de alabastro.",
+  
+  valley: "Tumba de Wahty",
+  valleyDesc: "La Tumba de Wahty en Saqqara es una tumba bien conservada de la Dinastía V, conocida por sus vibrantes grabados murales y escenas detalladas de la vida cotidiana en el antiguo Egipto.",
+  
+  museum: "Templo de Abu Simbel",
+  museumDesc: "El Templo de Abu Simbel es un monumento colosal excavado en la roca en el sur de Egipto, construido por Ramsés II, famoso por sus estatuas gigantescas y su impresionante alineación con el sol.",
+  
+  nile: "Convento de la Virgen María en el Monte Asyut",
+  nileDesc: "El Convento de la Virgen María en el Monte Asyut es un lugar sagrado cristiano que se cree fue visitado por la Sagrada Familia, y atrae a miles de peregrinos cada año.",
+  
+  karnak: "Tumba de Niankhkhnum y Khnumhotep (¡Gratis!!)",
+  karnakDesc: "La Tumba de Niankhkhnum y Khnumhotep en Saqqara es conocida por sus coloridas escenas y la representación cercana y única de los dos hombres, que se cree eran hermanos o una pareja del mismo sexo.",
+  
+  siwa: "Fósiles del Valle de las Ballenas",
+  siwaDesc: "Wadi El Hitan, o el Valle de las Ballenas, es un sitio del Patrimonio Mundial de la UNESCO en Egipto, conocido por sus notables fósiles de ballenas prehistóricas que muestran la evolución de la vida de la tierra al mar.",
+        vrTech: "Cómo funciona nuestra tecnología VR",
+        vrTechDesc: "Experimenta Egipto como nunca antes",
+        techDesc1: "EgGuide utiliza tecnología de realidad virtual 360° de vanguardia para transportarte a los lugares más icónicos de Egipto. Nuestro equipo de arqueólogos y tecnólogos ha capturado meticulosamente estos sitios usando fotografía de alta resolución, escaneo 3D y audio espacial para crear experiencias completamente inmersivas.",
+        techDesc2: "Ya sea que uses un visor VR, smartphone o computadora, nuestra plataforma se adapta a tu dispositivo para ofrecer la experiencia más realista posible. Camina por templos antiguos, examina artefactos de cerca y escucha comentarios de expertos, todo desde la comodidad de tu hogar.",
+        feature1: "Inmersión Total",
+        feature1Desc: "Vistas 360° con audio espacial crean una verdadera sensación de presencia en estos sitios antiguos.",
+        feature2: "Narración de Expertos",
+        feature2Desc: "Aprende de egiptólogos e historiadores mientras exploras cada ubicación.",
+        feature3: "Cualquier Dispositivo",
+        feature3Desc: "Funciona en visores VR, smartphones, tablets y computadoras.",
+        reviews: "Lo que dicen nuestros usuarios",
+        reviewsDesc: "Escucha a viajeros que han experimentado Egipto a través de VR",
+        review1: "¡El tour VR de las pirámides fue absolutamente impresionante! Sentí que realmente estaba allí. El detalle era increíble y la información histórica estaba muy bien presentada.",
+        review2: "Como alguien que quizás nunca visite Egipto en persona, esta experiencia VR fue lo más cercano posible. El tour del Valle de los Reyes fue particularmente conmovedor.",
+        review3: "Usé esto para preparar mi viaje real a Egipto, y enriqueció mucho la experiencia. Ver los sitios primero en VR me ayudó a apreciarlos aún más en persona.",
+        about: "Acerca de EgGuide",
+        aboutDesc: "Revolucionando cómo el mundo experimenta Egipto a través de tecnología de realidad virtual inmersiva.",
+        quickLinks: "Enlaces Rápidos",
+        home: "Inicio",
+        tours: "Tours VR",
+        pricing: "Precios",
+        blog: "Blog",
+        support: "Soporte",
+        faq: "Preguntas Frecuentes",
+        contact: "Contáctanos",
+        privacy: "Política de Privacidad",
+        terms: "Términos de Servicio",
+        year: "2025",
+        rights: "Todos los derechos reservados",
+        languageName: "Español",
+        help: "Ayuda",
+        login: "Iniciar Sesión",
+        viewTour: "Ver Tour",
+        signupTitle: "Comienza tu Prueba Gratis",
+        fullName: "Nombre Completo",
+        email: "Correo Electrónico",
+        password: "Contraseña",
+        cancel: "Cancelar",
+        signup: "Registrarse",
+        tourInfo: "Información del Tour",
+        avgPrice: "Precio Promedio",
+        bookNow: "Reservar Ahora",
+        startVirtualTour: "Iniciar Tour Virtual",
+        duration: "Duración",
+        bestTime: "Mejor época para visitar",
+        includes: "Incluye",
+        guide: "Guía"
+      },
+      fr: {
+        welcome: "Découvrez l'Égypte en Réalité Virtuelle",
+        experience: "Plongez dans les merveilles antiques sans quitter votre domicile",
+        explore: "Explorer les Visites VR",
+        freeTrial: "Commencer l'Essai Gratuit",
+        wonders: "Les Merveilles de l'Égypte",
+        wondersDesc: "Une civilisation qui continue de captiver le monde",
+        egyptDesc1: "L'Égypte témoigne de manière intemporelle des réalisations humaines, où les merveilles antiques rencontrent une beauté naturelle à couper le souffle. Des pyramides monumentales qui ont résisté pendant des millénaires au fleuve Nil qui a façonné la civilisation, l'Égypte offre un voyage incomparable à travers l'histoire, la culture et la nature.",
+        egyptDesc2: "Notre plateforme de réalité virtuelle vous met face à face avec ces trésors. Parcourez la Vallée des Rois où reposent les pharaons, tenez-vous devant les majestueux temples de Louxor ou plongez dans les récifs coralliens vibrants de la mer Rouge - le tout grâce à une technologie VR immersive qui vous transporte dans ces lieux avec un réalisme époustouflant.",
+        egyptDesc3: "Le patrimoine culturel de l'Égypte s'étend sur plus de 5 000 ans, englobant les périodes pharaonique, gréco-romaine, copte et islamique. Chaque époque a laissé sa marque, créant une riche tapisserie d'art, d'architecture et de traditions qui continuent d'inspirer l'émerveillement aujourd'hui.",
+        vrExperiences: "Expériences de Réalité Virtuelle",
+        vrExperiencesDesc: "Explorez les monuments égyptiens avec une technologie VR de pointe",
+        pyramids: "Mosquée de Muhammad Ali Pasha",
+  pyramidsDesc: "La Mosquée de Muhammad Ali est une grande mosquée de style ottoman au Caire, célèbre pour ses murs en albâtre.",
+  
+  valley: "Tombeau de Wahty",
+  valleyDesc: "Le Tombeau de Wahty à Saqqara est une tombe bien préservée de la 5e dynastie, connue pour ses fresques vibrantes et ses scènes détaillées de la vie quotidienne dans l'Égypte antique.",
+  
+  museum: "Temple d'Abou Simbel",
+  museumDesc: "Le Temple d'Abou Simbel est un monument massif taillé dans la roche dans le sud de l'Égypte, construit par Ramsès II, célèbre pour ses statues colossales et son impressionnante alignement avec le soleil.",
+  
+  nile: "Monastère de la Vierge Marie au Mont Assiout",
+  nileDesc: "Le Monastère de la Vierge Marie au Mont Assiout est un site chrétien sacré que l'on croit avoir été visité par la Sainte Famille, attirant des milliers de pèlerins chaque année.",
+  
+  karnak: "Tombeau de Niankhkhnum et Khnumhotep (Gratuit!!)",
+  karnakDesc: "Le Tombeau de Niankhkhnum et Khnumhotep à Saqqara est connu pour ses scènes colorées et la représentation unique et intime des deux hommes, qui sont supposés être des frères ou un couple de même sexe.",
+  
+  siwa: "Fossiles du Wadi El Hitan",
+  siwaDesc: "Wadi El Hitan, ou la Vallée des Baleines, est un site du patrimoine mondial de l'UNESCO en Égypte, célèbre pour ses fossiles remarquables de baleines préhistoriques qui révèlent l'évolution de la vie de la terre à la mer.",
+        vrTech: "Comment fonctionne notre technologie VR",
+        vrTechDesc: "Vivez l'Égypte comme jamais auparavant",
+        techDesc1: "EgGuide utilise une technologie de réalité virtuelle 360° de pointe pour vous transporter vers les lieux les plus emblématiques d'Égypte. Notre équipe d'archéologues et de technologues a méticuleusement capturé ces sites en utilisant la photographie haute résolution, la numérisation 3D et l'audio spatial pour créer des expériences totalement immersives.",
+        techDesc2: "Que vous utilisiez un casque VR, un smartphone ou un ordinateur, notre plateforme s'adapte à votre appareil pour offrir l'expérience la plus réaliste possible. Parcourez des temples anciens, examinez des artefacts de près et écoutez les commentaires d'experts - le tout depuis le confort de votre domicile.",
+        feature1: "Immersion Totale",
+        feature1Desc: "Des vues 360° avec un audio spatial créent un véritable sentiment de présence dans ces sites anciens.",
+        feature2: "Narration d'Expert",
+        feature2Desc: "Apprenez des égyptologues et des historiens tout en explorant chaque lieu.",
+        feature3: "Tout Appareil",
+        feature3Desc: "Fonctionne sur les casques VR, smartphones, tablettes et ordinateurs.",
+        reviews: "Ce que disent nos utilisateurs",
+        reviewsDesc: "Écoutez les voyageurs qui ont vécu l'Égypte en VR",
+        review1: "La visite VR des pyramides était absolument époustouflante ! J'avais l'impression d'y être vraiment. Les détails étaient incroyables et les informations historiques très bien présentées.",
+        review2: "En tant que personne qui ne pourra peut-être jamais visiter l'Égypte en personne, cette expérience VR était la meilleure alternative. La visite de la Vallée des Rois était particulièrement émouvante.",
+        review3: "Je l'ai utilisé pour préparer mon vrai voyage en Égypte, et cela a enrichi considérablement l'expérience. Voir d'abord les sites en VR m'a aidé à les apprécier encore plus sur place.",
+        about: "À propos d'EgGuide",
+        aboutDesc: "Révolutionner la façon dont le monde vit l'Égypte grâce à la technologie immersive de réalité virtuelle.",
+        quickLinks: "Liens Rapides",
+        home: "Accueil",
+        tours: "Visites VR",
+        pricing: "Tarifs",
+        blog: "Blog",
+        support: "Support",
+        faq: "FAQ",
+        contact: "Contactez-nous",
+        privacy: "Politique de Confidentialité",
+        terms: "Conditions d'Utilisation",
+        year: "2025",
+        rights: "Tous droits réservés",
+        languageName: "Français",
+        help: "Aide",
+        login: "Connexion",
+        viewTour: "Voir la Visite",
+        signupTitle: "Commencez votre Essai Gratuit",
+        fullName: "Nom Complet",
+        email: "Email",
+        password: "Mot de Passe",
+        cancel: "Annuler",
+        signup: "S'inscrire",
+        tourInfo: "Informations sur la Visite",
+        avgPrice: "Prix Moyen",
+        bookNow: "Réserver Maintenant",
+        startVirtualTour: "Commencer la Visite Virtuelle",
+        duration: "Durée",
+        bestTime: "Meilleure période pour visiter",
+        includes: "Comprend",
+        guide: "Guide"
+      },
+      de: {
+        welcome: "Entdecken Sie Ägypten in Virtual Reality",
+        experience: "Betreten Sie antike Wunder, ohne Ihr Zuhause zu verlassen",
+        explore: "VR-Touren erkunden",
+        freeTrial: "Kostenlose Testversion starten",
+        wonders: "Die Wunder Ägyptens",
+        wondersDesc: "Eine Zivilisation, die die Welt weiterhin fasziniert",
+        egyptDesc1: "Ägypten steht als zeitloses Zeugnis menschlicher Leistung, wo antike Wunder auf atemberaubende natürliche Schönheit treffen. Von den monumentalen Pyramiden, die seit Jahrtausenden stehen, bis zum lebensspendenden Nil, der die Zivilisation prägte, bietet Ägypten eine unvergleichliche Reise durch Geschichte, Kultur und Natur.",
+        egyptDesc2: "Unsere Virtual-Reality-Plattform bringt Sie diesen Schätzen direkt gegenüber. Gehen Sie durch das Tal der Könige, wo Pharaonen beigesetzt wurden, stehen Sie vor den majestätischen Tempeln von Luxor oder tauchen Sie ein in die lebendigen Korallenriffe des Roten Meeres - alles durch immersive VR-Technologie, die Sie mit atemberaubendem Realismus an diese Orte transportiert.",
+        egyptDesc3: "Das kulturelle Erbe Ägyptens erstreckt sich über 5.000 Jahre und umfasst pharaonische, griechisch-römische, koptische und islamische Perioden. Jede Ära hat ihre Spuren hinterlassen und ein reiches Geflecht aus Kunst, Architektur und Traditionen geschaffen, die noch heute Bewunderung erregen.",
+        vrExperiences: "Virtual-Reality-Erlebnisse",
+        vrExperiencesDesc: "Erkunden Sie ägyptische Sehenswürdigkeiten mit modernster VR-Technologie",
+        pyramids: "Muhammad Ali Pasha Moschee",
+  pyramidsDesc: "Die Muhammad Ali Moschee ist eine große Moschee im osmanischen Stil in Kairo, berühmt für ihre alabasternen Wände.",
+  
+  valley: "Wahty Grab",
+  valleyDesc: "Das Wahty Grab in Saqqara ist ein gut erhaltenes Grab der 5. Dynastie, bekannt für seine lebendigen Wandmalereien und detaillierten Szenen aus dem täglichen Leben im alten Ägypten.",
+  
+  museum: "Abu Simbel Tempel",
+  museumDesc: "Der Abu Simbel Tempel ist ein riesiges Felsmonument im Süden Ägyptens, das von Ramses II. erbaut wurde und berühmt für seine kolossalen Statuen und die beeindruckende Ausrichtung zur Sonne ist.",
+  
+  nile: "Kloster der Jungfrau Maria am Berg Assiut",
+  nileDesc: "Das Kloster der Jungfrau Maria am Berg Assiut ist eine heilige christliche Stätte, die von der Heiligen Familie besucht worden sein soll und jedes Jahr Tausende von Pilgern anzieht.",
+  
+  karnak: "Niankhkhnum und Khnumhotep Grab(Kostenlos!!)",
+  karnakDesc: "Das Grab von Niankhkhnum und Khnumhotep in Saqqara ist bekannt für seine farbenfrohen Szenen und die einzigartige, enge Darstellung der beiden Männer, die als Brüder oder gleichgeschlechtliches Paar gelten.",
+  
+  siwa: "Wadi El Hitan Fossilien",
+  siwaDesc: "Wadi El Hitan, auch als Tal der Wale bekannt, ist ein UNESCO-Weltkulturerbe in Ägypten, das für seine bemerkenswerten Fossilien von prähistorischen Walen berühmt ist, die die Evolution des Lebens von Land zu Meer aufzeigen.",
+        vrTech: "Wie unsere VR-Technologie funktioniert",
+        vrTechDesc: "Erleben Sie Ägypten wie nie zuvor",
+        techDesc1: "EgGuide nutzt modernste 360°-Virtual-Reality-Technologie, um Sie zu den bekanntesten Orten Ägyptens zu transportieren. Unser Team aus Archäologen und Technologen hat diese Stätten mit hochauflösender Fotografie, 3D-Scans und räumlichem Sound akribisch erfasst, um vollständig immersive Erlebnisse zu schaffen.",
+        techDesc2: "Egal, ob Sie ein VR-Headset, Smartphone oder Computer verwenden - unsere Plattform passt sich Ihrem Gerät an, um das realistischste Erlebnis zu bieten. Gehen Sie durch antike Tempel, untersuchen Sie Artefakte aus nächster Nähe und hören Sie Expertenkommentare - alles bequem von zu Hause aus.",
+        feature1: "Vollständige Immersion",
+        feature1Desc: "360°-Ansichten mit räumlichem Sound erzeugen ein echtes Präsenzgefühl an diesen antiken Stätten.",
+        feature2: "Expertenkommentar",
+        feature2Desc: "Lernen Sie von Ägyptologen und Historikern, während Sie jeden Ort erkunden.",
+        feature3: "Jedes Gerät",
+        feature3Desc: "Funktioniert mit VR-Headsets, Smartphones, Tablets und Computern.",
+        reviews: "Was unsere Nutzer sagen",
+        reviewsDesc: "Hören Sie von Reisenden, die Ägypten durch VR erlebt haben",
+        review1: "Die VR-Tour zu den Pyramiden war absolut atemberaubend! Ich hatte das Gefühl, wirklich dort zu sein. Die Details waren unglaublich und die historischen Informationen hervorragend präsentiert.",
+        review2: "Als jemand, der Ägypten vielleicht nie persönlich besuchen kann, war dieses VR-Erlebnis das nächstbeste. Die Tour durch das Tal der Könige war besonders bewegend.",
+        review3: "Ich habe dies zur Vorbereitung meiner tatsächlichen Ägyptenreise genutzt, und es hat die Erfahrung viel reicher gemacht. Die Sehenswürdigkeiten zuerst in VR zu sehen, half mir, sie vor Ort noch mehr zu schätzen.",
+        about: "Über EgGuide",
+        aboutDesc: "Revolutionieren, wie die Welt Ägypten durch immersive Virtual-Reality-Technologie erlebt.",
+        quickLinks: "Schnelllinks",
+        home: "Startseite",
+        tours: "VR-Touren",
+        pricing: "Preise",
+        blog: "Blog",
+        support: "Support",
+        faq: "FAQ",
+        contact: "Kontakt",
+        privacy: "Datenschutz",
+        terms: "Nutzungsbedingungen",
+        year: "2025",
+        rights: "Alle Rechte vorbehalten",
+        languageName: "Deutsch",
+        help: "Hilfe",
+        login: "Anmelden",
+        viewTour: "Tour ansehen",
+        signupTitle: "Starten Sie Ihre kostenlose Testversion",
+        fullName: "Vollständiger Name",
+        email: "E-Mail",
+        password: "Passwort",
+        cancel: "Abbrechen",
+        signup: "Registrieren",
+        tourInfo: "Tour-Informationen",
+        avgPrice: "Durchschnittspreis",
+        bookNow: "Jetzt Buchen",
+        startVirtualTour: "Virtuelle Tour Starten",
+        duration: "Dauer",
+        bestTime: "Beste Reisezeit",
+        includes: "Beinhaltet",
+        guide: "Führer"
+      }
+    };
+  
+    // Tour data for each location
+    const toursData = {
+      pyramids: {
+        title: {
+          en: "Muhammed Ali Pasha Mosque",
+          ar: "مسجد محمد علي باشا",
+          es: "Mezquita de Muhammad Ali Pasha",
+          fr: "Mosquée Muhammad Ali Pacha",
+          de: "Muhammad-Ali-Pascha-Moschee"
+        },
+        description: {
+          en: "The Mosque of Muhammad Ali is a large Ottoman-style mosque in Cairo, famous for its alabaster walls.",
+          ar: "مسجد محمد علي هو مسجد كبير على الطراز العثماني في القاهرة، ويشتهر بجدرانه المصنوعة من الألباستر.",
+          es: "La Mezquita de Muhammad Ali es una gran mezquita de estilo otomano en El Cairo, famosa por sus paredes de alabastro.",
+          fr: "La mosquée Muhammad Ali est une grande mosquée de style ottoman au Caire, célèbre pour ses murs en albâtre.",
+          de: "Die Muhammad-Ali-Moschee ist eine große Moschee im osmanischen Stil in Kairo, berühmt für ihre Alabasterwände."
+        },
+        images: ["مسجد1.avif", "مسجد2.jpg", "مسجد3.jpg", "مسجد4.avif"],
+        info: [
+          { 
+            icon: "fas fa-clock", 
+            text: {
+              en: "Duration: 2-3 hours",
+              ar: "المدة: 2-3 ساعات",
+              es: "Duración: 2-3 horas",
+              fr: "Durée: 2-3 heures",
+              de: "Dauer: 2-3 Stunden"
+            }
+          },
+          { 
+            icon: "fas fa-calendar-alt", 
+            text: {
+              en: "Best time: October to April",
+              ar: "أفضل وقت: أكتوبر إلى أبريل",
+              es: "Mejor época: Octubre a Abril",
+              fr: "Meilleure période: Octobre à Avril",
+              de: "Beste Zeit: Oktober bis April"
+            }
+          },
+          { 
+            icon: "fas fa-info-circle", 
+            text: {
+              en: "Includes: Two tall minarets, Large prayer hall",
+              ar: "يشمل: مئذنتان طويلتان، قاعة صلاة كبيرة",
+              es: "Incluye: Dos altos minaretes, Gran sala de oración",
+              fr: "Comprend: Deux grands minarets, Grande salle de prière",
+              de: "Enthält: Zwei hohe Minarette, Großer Gebetsraum"
+            }
+          }
+        ],
+        price: 120,
+        virtualTour: null
+      },
+      valley: {
+        title: {
+          en: "Wahty Tomb",
+          ar: "مقبرة واح تي",
+          es: "Tumba de Wahty",
+          fr: "Tombeau de Wahty",
+          de: "Wahty-Grab"
+        },
+        description: {
+          en: "The Tomb of Wahty in Saqqara is a well-preserved 5th Dynasty tomb known for its vibrant wall carvings and detailed scenes of daily life in ancient Egypt.",
+          ar: "مقبرة واح تي في سقارة هي مقبرة من الأسرة الخامسة محفوظة جيداً وتشتهر بنقوشها الجدارية النابضة بالحياة ومشاهد الحياة اليومية في مصر القديمة.",
+          es: "La Tumba de Wahty en Saqqara es una tumba bien conservada de la 5ª Dinastía, conocida por sus vibrantes tallas en las paredes y escenas detalladas de la vida cotidiana en el antiguo Egipto.",
+          fr: "Le tombeau de Wahty à Saqqarah est un tombeau bien conservé de la 5e dynastie, connu pour ses sculptures murales vibrantes et ses scènes détaillées de la vie quotidienne dans l'Égypte ancienne.",
+          de: "Das Grab von Wahty in Sakkara ist ein gut erhaltenes Grab der 5. Dynastie, bekannt für seine lebendigen Wandreliefs und detaillierten Szenen des täglichen Lebens im alten Ägypten."
+        },
+        images: ["wahty 1.webp", "wahty2.webp", "wahty 3.webp"],
+        info: [
+          { 
+            icon: "fas fa-clock", 
+            text: {
+              en: "Duration: 1-2 hours",
+              ar: "المدة: 1-2 ساعة",
+              es: "Duración: 1-2 horas",
+              fr: "Durée: 1-2 heures",
+              de: "Dauer: 1-2 Stunden"
+            }
+          },
+          { 
+            icon: "fas fa-calendar-alt", 
+            text: {
+              en: "Best time: November to March",
+              ar: "أفضل وقت: نوفمبر إلى مارس",
+              es: "Mejor época: Noviembre a Marzo",
+              fr: "Meilleure période: Novembre à Mars",
+              de: "Beste Zeit: November bis März"
+            }
+          },
+          { 
+            icon: "fas fa-info-circle", 
+            text: {
+              en: "Includes: Hieroglyphic inscriptions, Statues and niches",
+              ar: "يشمل: نقوش هيروغليفية، تماثيل وكرانيش",
+              es: "Incluye: Inscripciones jeroglíficas, Estatuas y nichos",
+              fr: "Comprend: Inscriptions hiéroglyphiques, Statues et niches",
+              de: "Enthält: Hieroglypheninschriften, Statuen und Nischen"
+            }
+          }
+        ],
+        price: 150,
+        virtualTour: null
+      },
+      museum: {
+        title: {
+          en: "Abu Simbel Temple",
+          ar: "معبد أبو سمبل",
+          es: "Templo de Abu Simbel",
+          fr: "Temple d'Abou Simbel",
+          de: "Abu Simbel Tempel"
+        },
+        description: {
+          en: "Abu Simbel Temple is a massive rock-cut monument in southern Egypt built by Ramses II, known for its colossal statues and stunning alignment with the sun.",
+          ar: "معبد أبو سمبل هو نصب صخري ضخم في جنوب مصر بناه رمسيس الثاني، ويشتهر بتماثيله العملاقة ومحاذاته المذهلة مع الشمس.",
+          es: "El Templo de Abu Simbel es un monumento masivo excavado en la roca en el sur de Egipto construido por Ramsés II, conocido por sus estatuas colosales y su impresionante alineación con el sol.",
+          fr: "Le temple d'Abou Simbel est un monument massif taillé dans la roche dans le sud de l'Égypte construit par Ramsès II, connu pour ses statues colossales et son alignement impressionnant avec le soleil.",
+          de: "Der Abu Simbel Tempel ist ein massives, in den Fels gehauenes Denkmal im Süden Ägyptens, das von Ramses II. erbaut wurde und für seine kolossalen Statuen und die beeindruckende Ausrichtung zur Sonne bekannt ist."
+        },
+        images: ["aswan.jpg", "aswan2webp.webp", "aswan3.webp", "aswan4.webp", "aswan1.webp"],
+        info: [
+          { 
+            icon: "fas fa-clock", 
+            text: {
+              en: "Duration: 2-4 hours",
+              ar: "المدة: 2-4 ساعات",
+              es: "Duración: 2-4 horas",
+              fr: "Durée: 2-4 heures",
+              de: "Dauer: 2-4 Stunden"
+            }
+          },
+          { 
+            icon: "fas fa-calendar-alt", 
+            text: {
+              en: "Best time: Open all year",
+              ar: "أفضل وقت: مفتوح طوال العام",
+              es: "Mejor época: Abierto todo el año",
+              fr: "Meilleure période: Ouvert toute l'année",
+              de: "Beste Zeit: Ganzjährig geöffnet"
+            }
+          },
+          { 
+            icon: "fas fa-info-circle", 
+            text: {
+              en: "Includes: Giant statues, Carved pillars, Battle scenes, Sun alignment, Queen temple, Sacred sanctuary",
+              ar: "يشمل: تماثيل عملاقة، أعمدة منحوتة، مشاهد معارك، محاذاة شمسية، معبد الملكة، قدس الأقداس",
+              es: "Incluye: Estatuas gigantes, Pilares tallados, Escenas de batalla, Alineación solar, Templo de la reina, Santuario sagrado",
+              fr: "Comprend: Statues géantes, Piliers sculptés, Scènes de bataille, Alignement solaire, Temple de la reine, Sanctuaire sacré",
+              de: "Enthält: Riesenstatuen, Geschnitzte Säulen, Schlachtszenen, Sonnenausrichtung, Königinnentempel, Heiliges Heiligtum"
+            }
+          },
+          { 
+            icon: "fas fa-user", 
+            text: {
+              en: "Guide: Audio guide available",
+              ar: "مرشد: دليل صوتي متاح",
+              es: "Guía: Audio guía disponible",
+              fr: "Guide: Audio guide disponible",
+              de: "Führung: Audioguide verfügbar"
+            }
+          }
+        ],
+        price: 400,
+        virtualTour: "https://my.matterport.com/show/?m=sgMWWDvdKsV&mpu=497&minimap=1"
+      },
+      nile: {
+        title: {
+          en: "Convent of the Virgin Mary in Mount Assiut",
+          ar: "دير السيدة العذراء بجبل أسيوط",
+          es: "Convento de la Virgen María en el Monte Assiut",
+          fr: "Couvent de la Vierge Marie au Mont Assiout",
+          de: "Kloster der Jungfrau Maria am Berg Assiut"
+        },
+        description: {
+          en: "The Convent of the Virgin Mary in Mount Assiut is a sacred Christian site believed to have been visited by the Holy Family, attracting thousands of pilgrims each year.",
+          ar: "دير السيدة العذراء بجبل أسيوط هو موقع مسيحي مقدس يعتقد أن العائلة المقدسة زارته، ويجذب آلاف الحجاج كل عام.",
+          es: "El Convento de la Virgen María en el Monte Assiut es un sitio cristiano sagrado donde se cree que la Sagrada Familia lo visitó, atrayendo a miles de peregrinos cada año.",
+          fr: "Le couvent de la Vierge Marie au mont Assiout est un site chrétien sacré où la Sainte Famille aurait séjourné, attirant des milliers de pèlerins chaque année.",
+          de: "Das Kloster der Jungfrau Maria am Berg Assiut ist eine heilige christliche Stätte, von der angenommen wird, dass die Heilige Familie sie besucht hat, und zieht jedes Jahr Tausende von Pilgern an."
+        },
+        images: ["deer1.webp", "deer2.webp", "deer3.webp", "deer4.webp", "deer5.webp"],
+        info: [
+          { 
+            icon: "fas fa-clock", 
+            text: {
+              en: "Duration: 2-3 hours",
+              ar: "المدة: 2-3 ساعات",
+              es: "Duración: 2-3 horas",
+              fr: "Durée: 2-3 heures",
+              de: "Dauer: 2-3 Stunden"
+            }
+          },
+          { 
+            icon: "fas fa-calendar-alt", 
+            text: {
+              en: "Best time: All year",
+              ar: "أفضل وقت: طوال العام",
+              es: "Mejor época: Todo el año",
+              fr: "Meilleure période: Toute l'année",
+              de: "Beste Zeit: Ganzjährig"
+            }
+          },
+          { 
+            icon: "fas fa-info-circle", 
+            text: {
+              en: "Includes: Holy cave, Virgin icon, Prayer halls, Pilgrim rooms, Ancient church, Monks cells, Mountain views, Visitor center",
+              ar: "يشمل: مغارة مقدسة، أيقونة العذراء، قاعات صلاة، غرف للحجاج، كنيسة قديمة، صالات الرهبان، إطلالات جبلية، مركز زوار",
+              es: "Incluye: Cueva sagrada, Icono de la Virgen, Salas de oración, Habitaciones de peregrinos, Iglesia antigua, Celdas de monjes, Vistas a la montaña, Centro de visitantes",
+              fr: "Comprend: Grotte sacrée, Icône de la Vierge, Salles de prière, Chambres pour pèlerins, Ancienne église, Cellules de moines, Vues sur la montagne, Centre d'accueil",
+              de: "Enthält: Heilige Höhle, Jungfrau-Ikone, Gebetshallen, Pilgerzimmer, Alte Kirche, Mönchszellen, Bergblick, Besucherzentrum"
+            }
+          }
+        ],
+        price: 190,
+        virtualTour: null
+      },
+      karnak: {
+        title: {
+          en: "Niankh-khnum & Khnumhotep Tomb",
+          ar: "مقبرة نيانخ خنوم وخنوم حتب",
+          es: "Tumba de Niankh-khnum y Khnumhotep",
+          fr: "Tombeau de Niankh-khnum et Khnumhotep",
+          de: "Grab von Niankh-khnum und Khnumhotep"
+        },
+        description: {
+          en: "The Tomb of Niankhkhnum and Khnumhotep in Saqqara is known for its colorful scenes and the unique, close depiction of the two men, believed to be brothers or a same-sex couple.",
+          ar: "مقبرة نيانخ خنوم وخنوم حتب في سقارة مشهورة بمشاهدها الملونة والتصوير الفريد للرجلين، ويعتقد أنهما أخوان أو زوجان من نفس الجنس.",
+          es: "La Tumba de Niankhkhnum y Khnumhotep en Saqqara es conocida por sus coloridas escenas y la representación única y cercana de los dos hombres, que se cree que eran hermanos o una pareja del mismo sexo.",
+          fr: "Le tombeau de Niankhkhnum et Khnumhotep à Saqqarah est connu pour ses scènes colorées et la représentation unique et proche des deux hommes, que l'on croit être des frères ou un couple de même sexe.",
+          de: "Das Grab von Niankhkhnum und Khnumhotep in Sakkara ist bekannt für seine farbenfrohen Szenen und die einzigartige, enge Darstellung der beiden Männer, von denen angenommen wird, dass sie Brüder oder ein gleichgeschlechtliches Paar waren."
+        },
+        images: ["bro1.webp", "bro2.webp", "bro3.webp"],
+        info: [
+          { 
+            icon: "fas fa-clock", 
+            text: {
+              en: "Duration: 1-2 hours",
+              ar: "المدة: 1-2 ساعة",
+              es: "Duración: 1-2 horas",
+              fr: "Durée: 1-2 heures",
+              de: "Dauer: 1-2 Stunden"
+            }
+          },
+          { 
+            icon: "fas fa-calendar-alt", 
+            text: {
+              en: "Best time: October to April",
+              ar: "أفضل وقت: أكتوبر إلى أبريل",
+              es: "Mejor época: Octubre a Abril",
+              fr: "Meilleure période: Octobre à Avril",
+              de: "Beste Zeit: Oktober bis April"
+            }
+          },
+          { 
+            icon: "fas fa-info-circle", 
+            text: {
+              en: "Includes: Offering scenes, Depictions of the two men embracing",
+              ar: "يشمل: مشاهد تقديم القرابين، تصوير الرجلين في وضع معانقة",
+              es: "Incluye: Escenas de ofrendas, Representaciones de los dos hombres abrazándose",
+              fr: "Comprend: Scènes d'offrandes, Représentations des deux hommes s'embrassant",
+              de: "Enthält: Opferszenen, Darstellungen der beiden Männer, die sich umarmen"
+            }
+          }
+        ],
+        price: 180,
+        virtualTour: null
+      },
+      siwa: {
+        title: {
+          en: "Wadi El Hitan Fossils",
+          ar: "حفريات وادي الحيتان",
+          es: "Fósiles de Wadi El Hitan",
+          fr: "Fossiles de Wadi El Hitan",
+          de: "Fossilien von Wadi El Hitan"
+        },
+        description: {
+          en: "Wadi El Hitan, or the Valley of the Whales, is a UNESCO World Heritage site in Egypt known for its remarkable fossils of prehistoric whales that reveal the evolution of life from land to sea.",
+          ar: "وادي الحيتان، أو وادي الحيتان، هو موقع تراث عالمي لليونسكو في مصر معروف بأحفورياته الرائعة للحيتان ما قبل التاريخ التي تكشف تطور الحياة من البر إلى البحر.",
+          es: "Wadi El Hitan, o el Valle de las Ballenas, es un sitio del Patrimonio Mundial de la UNESCO en Egipto conocido por sus notables fósiles de ballenas prehistóricas que revelan la evolución de la vida de la tierra al mar.",
+          fr: "Wadi El Hitan, ou la Vallée des Baleines, est un site du patrimoine mondial de l'UNESCO en Égypte connu pour ses fossiles remarquables de baleines préhistoriques qui révèlent l'évolution de la vie de la terre à la mer.",
+          de: "Wadi El Hitan, oder das Tal der Wale, ist eine UNESCO-Weltkulturerbestätte in Ägypten, die für ihre bemerkenswerten Fossilien prähistorischer Wale bekannt ist, die die Entwicklung des Lebens vom Land zum Meer aufzeigen."
+        },
+        images: ["wady.jpg", "wadii.webp", "wadiii.webp", "wadiiii.webp", "wadiiiii.webp"],
+        info: [
+          { 
+            icon: "fas fa-clock", 
+            text: {
+              en: "Duration: 2-3 hours",
+              ar: "المدة: 2-3 ساعات",
+              es: "Duración: 2-3 horas",
+              fr: "Durée: 2-3 heures",
+              de: "Dauer: 2-3 Stunden"
+            }
+          },
+          { 
+            icon: "fas fa-calendar-alt", 
+            text: {
+              en: "Best time: October to April",
+              ar: "أفضل وقت: أكتوبر إلى أبريل",
+              es: "Mejor época: Octubre a Abril",
+              fr: "Meilleure période: Octobre à Avril",
+              de: "Beste Zeit: Oktober bis April"
+            }
+          },
+          { 
+            icon: "fas fa-info-circle", 
+            text: {
+              en: "Includes: Fossil whales, Desert trail, Museum center, Ancient bones, Walking paths, Info signs, Sand dunes, Viewing spots",
+              ar: "يشمل: حيتان متحجرة، مسار صحراوي، مركز متحفي، عظام قديمة، مسارات مشي، لافتات إرشادية، كثبان رملية، نقاط مشاهدة",
+              es: "Incluye: Ballenas fosilizadas, Sendero desértico, Centro museístico, Huesos antiguos, Senderos, Señales informativas, Dunas de arena, Miradores",
+              fr: "Comprend: Baleines fossiles, Piste désertique, Centre muséal, Os anciens, Sentiers pédestres, Panneaux d'information, Dunes de sable, Points de vue",
+              de: "Enthält: Fossilien von Walen, Wüstenpfad, Museumszentrum, Alte Knochen, Wanderwege, Informationsschilder, Sanddünen, Aussichtspunkte"
+            }
+          }
+        ],
+        price: 150,
+        virtualTour: null
+      }
+    };
+
+
+    // Initialize tour modal functionality   عند الضغط على زر عرض الجولة، يتم فتح نافذة تحتوي على معلومات وتفاصيل الجولات.
+    //هذه المتغيرات تقوم بتخزين المراجع إلى العناصر التي سيتم التفاعل معها داخل نافذة العرض (مثل الصورة، العنوان، الوصف، السعر،
+    function initTourModal() {
+      const tourModal = document.getElementById('tourModal');
+      const tourModalContent = document.querySelector('.tour-modal-content');
+      const closeTourModal = document.getElementById('closeTourModal');
+      const tourModalImage = document.getElementById('tourModalImage');
+      const tourEmbedContainer = document.getElementById('tourEmbedContainer');
+      const tourModalTitle = document.getElementById('tourModalTitle');
+      const tourModalDescription = document.getElementById('tourModalDescription');
+      const tourInfoList = document.getElementById('tourInfoList');
+      const tourPrice = document.getElementById('tourPrice');
+      const tourThumbnails = document.getElementById('tourThumbnails');
+      const tourModalPrev = document.getElementById('tourModalPrev');
+      const tourModalNext = document.getElementById('tourModalNext');
+      const startVirtualTour = document.getElementById('startVirtualTour');
+
+      //الترجمة وتغيير اللغة
+      let currentTour = null;
+      let currentImageIndex = 0;
+      let currentLanguage = localStorage.getItem('preferredLanguage') || 'en';
+
+      // Improved reset function
+      function resetTourModal() {
+        tourEmbedContainer.innerHTML = '';
+        tourModalImage.src = '';
+        tourModalImage.style.display = 'block';
+        tourEmbedContainer.style.display = 'none';
+        currentTour = null;
+        currentImageIndex = 0;
+      }
+
+      // ظهار نافذة العرض عندما يتم الضغط على زر "عرض جولة
+      document.addEventListener('click', function(e) {
+        const tourBtn = e.target.closest('.vr-card .btn-outline[data-tour-id]');
+        if (tourBtn) {
+          e.preventDefault();
+          resetTourModal();
+          const tourId = tourBtn.getAttribute('data-tour-id');
+          openTourModal(tourId);
+        }
+      });
+// فتح نافذة الجولات السياحية:  openTourModal(), نقوم بتحديث المحتوى داخل نافذة العرض بناءً على المعلومات الخاصة
+      function openTourModal(tourId) {
+        currentTour = toursData[tourId];
+        if (!currentTour) return;
+
+        const lang = currentLanguage;
+
+        // Update modal content
+        tourModalTitle.textContent = currentTour.title[lang];
+        tourModalDescription.textContent = currentTour.description[lang];
+        
+        // Update price with translation
+        const priceText = translations[lang].avgPrice;
+        tourPrice.innerHTML = `<span data-translate="avgPrice">${priceText}:</span> $${currentTour.price}`;
+
+        // Update info list with translations
+        tourInfoList.innerHTML = currentTour.info.map(item => {
+          return `<li><i class="${item.icon}"></i><span>${item.text[lang]}</span></li>`;
+        }).join('');
+    
+
+        // Update thumbnails
+        tourThumbnails.innerHTML = currentTour.images.map((img, index) => 
+       `<img src="${img}" alt="${currentTour.title[lang]}" class="tour-modal-thumbnail ${index === 0 ? 'active' : ''}">`
+        ).join('');
+ 
+        // Set up thumbnail click events
+        document.querySelectorAll('.tour-modal-thumbnail').forEach((thumb, index) => {
+          thumb.addEventListener('click', () => {
+            currentImageIndex = index;
+            updateTourImage();
+          });
+        });
+
+        // Show first image
+        currentImageIndex = 0;
+        updateTourImage();
+
+        // Toggle virtual tour button
+        startVirtualTour.style.display = currentTour.virtualTour ? 'inline-flex' : 'none';
+
+        // Show modal with animation
+        tourModal.style.display = 'flex';
+        tourModalContent.style.animation = 'modalFadeIn 0.3s ease';
+      }
+
+      function updateTourImage() {
+        if (!currentTour) return;
+        
+        // Update active thumbnail
+        document.querySelectorAll('.tour-modal-thumbnail').forEach((thumb, index) => {
+          thumb.classList.toggle('active', index === currentImageIndex);
+        });
+
+        // Show current image
+        tourModalImage.src = currentTour.images[currentImageIndex];
+        tourModalImage.style.display = 'block';
+        tourEmbedContainer.style.display = 'none';
+      }
+
+
+      // Navigation buttons  يتم التبديل بين الصور عبر الأزرار السابقة والتالية داخل نافذة العرض:
+      tourModalPrev.addEventListener('click', () => {
+        if (currentTour) {
+          currentImageIndex = (currentImageIndex - 1 + currentTour.images.length) % currentTour.images.length;
+          updateTourImage();
+        }
+      });
+
+      tourModalNext.addEventListener('click', () => {
+        if (currentTour) {
+          currentImageIndex = (currentImageIndex + 1) % currentTour.images.length;
+          updateTourImage();
+        }
+      });
+
+      // Virtual tour button
+      startVirtualTour.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentTour?.virtualTour) {
+          tourModalImage.style.display = 'none';
+          tourEmbedContainer.innerHTML = `<iframe src="${currentTour.virtualTour}" frameborder="0" allowfullscreen></iframe>`;
+          tourEmbedContainer.style.display = 'block';
+        }
+      });
+
+      // Close modal handlers
+      closeTourModal.addEventListener('click', closeModal);
+      tourModal.addEventListener('click', (e) => {
+        if (e.target === tourModal) closeModal();
+      });
+
+      function closeModal() {
+        tourModal.style.display = 'none';
+        resetTourModal();
+      }
+    }
+
+    //change languge 
+    function changeLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      currentLanguage = lang;
+      
+      const elements = document.querySelectorAll('[data-translate]');
+      elements.forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[lang][key]) {
+          element.textContent = translations[lang][key];
+        }
+      });
+      
+      document.querySelector('.language-btn span').textContent = translations[lang].languageName;
+      localStorage.setItem('preferredLanguage', lang);
+      
+      // Update tour modal if open
+      const tourModal = document.getElementById('tourModal');
+      if (tourModal.style.display === 'flex' && currentTour) {
+        const tourId = Object.keys(toursData).find(key => toursData[key].title === document.getElementById('tourModalTitle').textContent);
+        if (tourId) {
+          openTourModal(tourId);
+        }
+      }
+    }
+  
+    // Scroll to top button
+    window.addEventListener('scroll', function() {
+      const backToTop = document.querySelector('.back-to-top');
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('active');
+      } else {
+        backToTop.classList.remove('active');
+      }
+    });
+  
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+  
+    // Initialize everything
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set preferred language
+      const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+      changeLanguage(savedLang);
+      
+      // Set initial background
+      heroSection.style.backgroundImage = `url('${backgroundImages[0]}')`;
+      setInterval(changeBackground, 5000);
+      
+      // Initialize tour system
+      initTourModal();
+      
+      // Smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href'))?.scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      });
+    });
+    
+    
+
+    let userInteracted = false;
+
+// نتحقق من تفاعل المستخدم (مطلوب لتشغيل الصوت تلقائياً)
+document.addEventListener('click', () => userInteracted = true);
+document.addEventListener('scroll', () => userInteracted = true);
+
+// نعرض الإعلان بعد 5 ثواني
+setTimeout(() => {
+  const popup = document.getElementById("centerPopupAd");
+  const sound = document.getElementById("popupSound");
+  popup.style.display = "flex";
+
+  if (userInteracted) {
+    sound.play().catch(e => console.log("لم يتم تشغيل الصوت تلقائيًا:", e));
+  }
+}, 5000);
+
+// زر الإغلاق
+document.getElementById("closePopup").onclick = function() {
+  document.getElementById("centerPopupAd").style.display = "none";
+};
+//Chatbase في موقع ويب. Chatbase هي منصة تحليل محادثات الذكاء الاصطناعي (مثل روبوتات المحادثة).
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};
+window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");
+script.src="https://www.chatbase.co/embed.min.js";script.id="XPHd9wnJ0PDfl2eY7s--J";script.domain="www.chatbase.co";document.body.appendChild(script)};
+if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+  </script>
+</body>
+</html>

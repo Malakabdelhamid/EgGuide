@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EgGuide - Payment</title>
+  <link rel="icon" type="image/png" href="E:\egpr\updates\logoo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #ff6600;
+      --primary-hover: #e65c00;
+      --secondary-color: #333;
+      --light-gray: #f5f5f5;
+      --white: #fff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: var(--light-gray);
+    }
+
+    .payment-container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: var(--white);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .payment-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    input, select {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    .pay-btn {
+      background: var(--primary-color);
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .pay-btn:hover {
+      background: var(--primary-hover);
+    }
+  </style>
+</head>
+<body>
+  <div class="payment-container">
+    <h1>Complete Your Booking</h1>
+
+    <form class="payment-form" id="paymentForm">
+      <input type="text" placeholder="Card Number" required>
+      <input type="text" placeholder="Expiration Date (MM/YY)" required>
+      <input type="text" placeholder="CVC" required>
+      <input type="text" placeholder="Cardholder Name" required>
+      <button type="submit" class="pay-btn">Pay Now</button>
+    </form>
+  </div>
+
+<script>
+document.getElementById('paymentForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const bookingData = {
+    tourName: "Pyramids Tour", // استبدل بالبيانات الديناميكية
+    image: "pyramids.jpg", // رابط الصورة
+    date: new Date().toLocaleDateString(),
+    guests: 2,
+    status: "Confirmed"
+  };
+
+  // جلب المستخدم الحالي من localStorage
+  const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+  if (currentUser) {
+    // إضافة الحجز إلى المستخدم الحالي
+    currentUser.bookings = currentUser.bookings || [];
+    currentUser.bookings.push(bookingData);
+
+    // تحديث بيانات المستخدم في localStorage
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+    // تحديث بيانات جميع المستخدمين
+    const users = JSON.parse(localStorage.getItem('egguide_users')) || [];
+    const userIndex = users.findIndex(u => u.email === currentUser.email);
+    if (userIndex !== -1) {
+      users[userIndex] = currentUser;
+      localStorage.setItem('egguide_users', JSON.stringify(users));
+    }
+
+    // إعادة التوجيه إلى الصفحة الشخصية
+    window.location.href = 'profile.html';
+  } else {
+    alert('Error processing booking');
+  }
+});
+</script>
+</body>
+</html>

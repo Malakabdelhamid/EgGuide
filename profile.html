@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | EgGuide</title>
+  <link rel="icon" type="image/png" href="E:\egpr\updates\logoo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #ff6600;
+      --primary-hover: #e65c00;
+      --secondary-color: #333;
+      --light-gray: #f5f5f5;
+      --medium-gray: #e0e0e0;
+      --dark-gray: #555;
+      --error-color: #e74c3c;
+      --success-color: #2ecc71;
+      --dark-bg: #222;
+      --white: #fff;
+      --text-color: #444;
+      --gold: #ffc107;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--light-gray);
+      color: var(--secondary-color);
+      line-height: 1.6;
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      padding: 15px 5%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .navbar .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    
+    .dropdown-menu {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background-color: white;
+      min-width: 180px;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      display: none;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+      z-index: 999;
+      padding: 10px 0;
+    }
+
+    .dropdown-menu.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    
+    .dropdown-menu a {
+      color: var(--text-color);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    
+    .dropdown-menu a:hover {
+      background-color: var(--light-gray);
+      color: var(--primary-color);
+    }
+    
+    .profile-container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 30px;
+    }
+    
+    .profile-sidebar {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      padding: 30px;
+      height: fit-content;
+    }
+    
+    .profile-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: bold;
+      margin: 0 auto 20px;
+      overflow: hidden;
+    }
+    
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .profile-info h2 {
+      text-align: center;
+      margin: 0 0 10px;
+      color: var(--secondary-color);
+    }
+    
+    .profile-info p {
+      text-align: center;
+      color: var(--dark-gray);
+      margin: 0 0 20px;
+    }
+    
+    .profile-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .profile-nav li {
+      margin-bottom: 10px;
+    }
+    
+    .profile-nav a {
+      display: block;
+      padding: 10px 15px;
+      color: var(--text-color);
+      text-decoration: none;
+      border-radius: 5px;
+      transition: all 0.3s;
+    }
+    
+    .profile-nav a:hover, .profile-nav a.active {
+      background-color: var(--light-gray);
+      color: var(--primary-color);
+    }
+    
+    .profile-nav a i {
+      width: 20px;
+      text-align: center;
+      margin-right: 10px;
+    }
+    
+    .profile-content {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      padding: 30px;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      margin: 0 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--medium-gray);
+      color: var(--secondary-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .section-title .btn {
+      padding: 8px 15px;
+      font-size: 0.9rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+    
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+    }
+    
+    .btn-outline:hover {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .btn-danger {
+      background: #e74c3c;
+      padding: 8px 15px;
+    }
+    
+    .btn-danger:hover {
+      background-color: #c0392b;
+    }
+    
+    .btn-success {
+      background-color: var(--success-color);
+    }
+    
+    .btn-success:hover {
+      background-color: #27ae60;
+    }
+    
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+    
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .info-item {
+      margin-bottom: 15px;
+    }
+    
+    .info-item label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--dark-gray);
+    }
+    
+    .info-item p {
+      margin: 0;
+      padding: 10px;
+      background-color: var(--light-gray);
+      border-radius: 5px;
+    }
+    
+    .tours-grid {
+      display: grid;
+      gap: 20px;
+    }
+    
+    .tour-card {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    
+    .tour-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+    
+    .tour-image {
+      width: 120px;
+      height: 80px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .tour-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .tour-info h4 {
+      margin: 0 0 5px;
+      color: var(--secondary-color);
+    }
+    
+    .tour-meta {
+      display: flex;
+      gap: 15px;
+      color: var(--dark-gray);
+      font-size: 0.9rem;
+    }
+    
+    .tour-meta span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .tour-status {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .status-confirmed {
+      background-color: rgba(46, 204, 113, 0.2);
+      color: var(--success-color);
+    }
+    
+    .status-pending {
+      background-color: rgba(243, 156, 18, 0.2);
+      color: #f39c12;
+    }
+    
+    .status-cancelled {
+      background-color: rgba(231, 76, 60, 0.2);
+      color: var(--error-color);
+    }
+    
+    .tour-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 120px;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--dark-gray);
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      color: var(--medium-gray);
+      margin-bottom: 20px;
+    }
+    
+    .empty-state p {
+      margin: 0;
+    }
+    
+    /* Payment Form */
+    .payment-form {
+      background-color: var(--light-gray);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 30px;
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: var(--dark-gray);
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--medium-gray);
+      border-radius: 5px;
+      font-family: inherit;
+      transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.1);
+    }
+    
+    .card-icons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .card-icon {
+      width: 40px;
+      height: 25px;
+      object-fit: contain;
+      opacity: 0.5;
+      transition: all 0.3s;
+    }
+    
+    .card-icon.active {
+      opacity: 1;
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .form-row .form-group {
+      flex: 1;
+    }
+    
+    .saved-cards {
+      margin-top: 30px;
+    }
+    
+    .card-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px;
+      background-color: white;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .card-details {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .card-type {
+      width: 40px;
+      height: 25px;
+      object-fit: contain;
+    }
+    
+    .card-number {
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .modal-content {
+      background-color: white;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 10px;
+      overflow: hidden;
+      animation: modalFadeIn 0.3s ease;
+    }
+    
+    .modal-header {
+      padding: 15px 20px;
+      background-color: var(--primary-color);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .modal-header h3 {
+      margin: 0;
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    .modal-body {
+      padding: 20px;
+    }
+    
+    .modal-footer {
+      padding: 15px 20px;
+      background-color: var(--light-gray);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Language Switcher */
+    .language-switcher {
+      position: relative;
+    }
+    
+    .language-btn {
+      background: none;
+      border: 1px solid #ddd;
+      color: var(--text-color);
+      padding: 8px 15px;
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+    
+    .language-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+    
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: var(--white);
+      min-width: 160px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .language-switcher:hover .dropdown-content {
+      display: block;
+    }
+    
+    .dropdown-content a {
+      color: var(--text-color);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    
+    .dropdown-content a:hover {
+      background-color: var(--light-gray);
+      color: var(--primary-color);
+    }
+    
+    /* Help Button */
+    .help-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 30px;
+      text-decoration: none;
+      color: var(--text-color);
+      transition: all 0.3s;
+    }
+    
+    .help-btn:hover {
+      color: var(--primary-color);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .profile-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .profile-sidebar {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 20px;
+        align-items: center;
+      }
+      
+      .profile-avatar {
+        width: 100px;
+        height: 100px;
+        margin: 0;
+      }
+      
+      .profile-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      
+      .profile-nav li {
+        margin: 0;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .tour-card {
+        grid-template-columns: 1fr;
+      }
+      
+      .tour-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .profile-sidebar {
+        grid-template-columns: 1fr;
+      }
+      
+      .profile-nav {
+        flex-direction: column;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .navbar {
+        padding: 15px;
+      }
+      
+      .navbar .logo {
+        font-size: 1.5rem;
+      }
+      
+      .user-name {
+        display: none;
+      }
+      
+      .tour-meta {
+        flex-direction: column;
+        gap: 5px;
+      }
+      
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="index.html" class="logo">𓅓 EgGuide</a>
+    <div class="user-menu">
+      <!-- Language Switcher -->
+      <div class="language-switcher">
+        <button class="language-btn">
+          <i class="fas fa-globe"></i>
+          <span data-translate="languageName">English</span>
+        </button>
+        <div class="dropdown-content">
+          <a href="#" onclick="changeLanguage('en')">
+            <i class="fas fa-language"></i>
+            <span>English</span>
+          </a>
+          <a href="#" onclick="changeLanguage('ar')">
+            <i class="fas fa-language"></i>
+            <span>العربية</span>
+          </a>
+          <a href="#" onclick="changeLanguage('es')">
+            <i class="fas fa-language"></i>
+            <span>Español</span>
+          </a>
+          <a href="#" onclick="changeLanguage('fr')">
+            <i class="fas fa-language"></i>
+            <span>Français</span>
+          </a>
+          <a href="#" onclick="changeLanguage('de')">
+            <i class="fas fa-language"></i>
+            <span>Deutsch</span>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Help Button -->
+      <a href="help.html" class="btn btn-outline" data-translate="help">
+        <i class="fas fa-question-circle"></i>
+        <span>Help</span>
+      </a>
+      
+      <div class="user-profile">
+        <div class="user-avatar" id="userAvatar">JD</div>
+        <span data-translate="welcome">Welcome, <span id="welcome-name">User</span></span>
+        <div class="dropdown-menu" id="userDropdown">
+          <a href="profile.html" data-translate="profile"><i class="fas fa-user"></i> Profile</a>
+          <a href="settings.html" data-translate="settings"><i class="fas fa-cog"></i> Settings</a>
+          <a href="#" id="logoutBtn" data-translate="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Profile Content -->
+  <div class="profile-container">
+    <!-- Sidebar -->
+    <aside class="profile-sidebar">
+      <div class="profile-avatar" id="profileAvatar"></div>
+      <div class="profile-info">
+        <h2 id="profileName" data-translate="yourName">Your Name</h2>
+        <p id="profileEmail">your@email.com</p>
+        <ul class="profile-nav">
+          <li><a href="#" class="active" data-translate="personalInfo"><i class="fas fa-user"></i> Personal Info</a></li>
+          <li><a href="#bookings" data-translate="myBookings"><i class="fas fa-calendar-check"></i> My Bookings</a></li>
+        </ul>
+      </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="profile-content">
+      <!-- Personal Information Section -->
+      <section id="personal-info">
+        <div class="section-title">
+          <h2 data-translate="personalInfo">Personal Information</h2>
+          <button class="btn btn-outline" id="editProfileBtn" data-translate="editProfile">Edit Profile</button>
+        </div>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <label data-translate="fullName">Full Name</label>
+            <p id="userFullName">John Doe</p>
+          </div>
+          <div class="info-item">
+            <label data-translate="emailAddress">Email Address</label>
+            <p id="userEmail">john.doe@example.com</p>
+          </div>
+          <div class="info-item">
+            <label data-translate="phoneNumber">Phone Number</label>
+            <p id="userPhone">+1 (555) 123-4567</p>
+          </div>
+          <div class="info-item">
+            <label data-translate="country">Country</label>
+            <p id="userCountry">United States</p>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Booked Tours Section -->
+      <section id="bookings">
+        <div class="section-title">
+          <h2 data-translate="myBookings">My Booked Tours</h2>
+          <a href="dashboard.html" class="btn btn-outline" data-translate="browseTours">Browse Tours</a>
+        </div>
+        
+        <div class="tours-grid">
+          <!-- سيتم عرض الحجوزات الديناميكية هنا -->
+        </div>
+        
+        <div class="empty-state" id="noBookings">
+          <i class="fas fa-calendar-times"></i>
+          <p data-translate="noBookingsText">You haven't booked any tours yet.</p>
+          <a href="tours.html" class="btn" data-translate="browseTours">Browse Tours</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <!-- Edit Profile Modal -->
+  <div class="modal" id="editProfileModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 data-translate="editProfile">Edit Profile</h3>
+        <button class="modal-close" id="closeEditModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="profileForm">
+          <div class="form-group">
+            <label for="editFirstName" data-translate="firstName">First Name</label>
+            <input type="text" id="editFirstName" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="editLastName" data-translate="lastName">Last Name</label>
+            <input type="text" id="editLastName" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="editEmail" data-translate="email">Email</label>
+            <input type="email" id="editEmail" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="editPhone" data-translate="phone">Phone</label>
+            <input type="tel" id="editPhone" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="editCountry" data-translate="country">Country</label>
+            <select id="editCountry" class="form-control">
+              <option value="US" data-translate="us">United States</option>
+              <option value="UK" data-translate="uk">United Kingdom</option>
+              <option value="CA" data-translate="ca">Canada</option>
+              <option value="AU" data-translate="au">Australia</option>
+              <option value="EG" data-translate="eg">Egypt</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="cancelEditBtn" data-translate="cancel">Cancel</button>
+        <button class="btn" id="saveProfileBtn" data-translate="saveChanges">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Translations
+    const translations = {
+      en: {
+        welcome: "Welcome,",
+        profile: "Profile",
+        settings: "Settings",
+        logout: "Logout",
+        yourName: "Your Name",
+        personalInfo: "Personal Info",
+        myBookings: "My Bookings",
+        paymentMethods: "Payment Methods",
+        fullName: "Full Name",
+        emailAddress: "Email Address",
+        phoneNumber: "Phone Number",
+        country: "Country",
+        editProfile: "Edit Profile",
+        browseTours: "Browse Tours",
+        tourDate: "June 15, 2025",
+        tourGuests: "2 Adults",
+        confirmed: "Confirmed",
+        pendingPayment: "Pending Payment",
+        cancelled: "Cancelled",
+        viewDetails: "View Details",
+        cancel: "Cancel",
+        rebook: "Re-book",
+        noBookingsText: "You haven't booked any tours yet.",
+        selectDate: "Select Date",
+        remove: "Remove",
+        bookNow: "Book Now",
+        cardNumber: "Card Number",
+        expiryDate: "Expiration Date",
+        cvv: "CVV",
+        saveCard: "Save this card for future payments",
+        saveCardBtn: "Save Card",
+        savedPayments: "Saved Payment Methods",
+        noPaymentsText: "No saved payment methods.",
+        firstName: "First Name",
+        lastName: "Last Name",
+        email: "Email",
+        phone: "Phone",
+        saveChanges: "Save Changes",
+        us: "United States",
+        uk: "United Kingdom",
+        ca: "Canada",
+        au: "Australia",
+        eg: "Egypt",
+        languageName: "English",
+        help: "Help"
+      },
+      ar: {
+        welcome: "مرحباً،",
+        profile: "الملف الشخصي",
+        settings: "الإعدادات",
+        logout: "تسجيل الخروج",
+        yourName: "اسمك",
+        personalInfo: "المعلومات الشخصية",
+        myBookings: "حجوزاتي",
+        paymentMethods: "طرق الدفع",
+        fullName: "الاسم الكامل",
+        emailAddress: "البريد الإلكتروني",
+        phoneNumber: "رقم الهاتف",
+        country: "البلد",
+        editProfile: "تعديل الملف",
+        browseTours: "تصفح الجولات",
+        tourDate: "١٥ يونيو ٢٠٢٥",
+        tourGuests: "٢ بالغين",
+        confirmed: "تم التأكيد",
+        pendingPayment: "بانتظار الدفع",
+        cancelled: "ملغية",
+        viewDetails: "عرض التفاصيل",
+        cancel: "إلغاء",
+        rebook: "إعادة الحجز",
+        noBookingsText: "ليس لديك أي حجوزات حتى الآن.",
+        selectDate: "اختر تاريخاً",
+        remove: "إزالة",
+        bookNow: "احجز الآن",
+        addPaymentMethod: "إضافة طريقة دفع",
+        cardName: "الاسم على البطاقة",
+        cardNumber: "رقم البطاقة",
+        expiryDate: "تاريخ الانتهاء",
+        cvv: "CVV",
+        saveCard: "حفظ هذه البطاقة للمدفوعات المستقبلية",
+        saveCardBtn: "حفظ البطاقة",
+        savedPayments: "طرق الدفع المحفوظة",
+        noPaymentsText: "لا توجد طرق دفع محفوظة.",
+        firstName: "الاسم الأول",
+        lastName: "الاسم الأخير",
+        email: "البريد الإلكتروني",
+        phone: "الهاتف",
+        saveChanges: "حفظ التغييرات",
+        us: "الولايات المتحدة",
+        uk: "المملكة المتحدة",
+        ca: "كندا",
+        au: "أستراليا",
+        eg: "مصر",
+        languageName: "العربية",
+        help: "مساعدة"
+      },
+      es: {
+        welcome: "Bienvenido,",
+        profile: "Perfil",
+        settings: "Configuración",
+        logout: "Cerrar sesión",
+        yourName: "Tu nombre",
+        personalInfo: "Información personal",
+        myBookings: "Mis reservas",
+        paymentMethods: "Métodos de pago",
+        fullName: "Nombre completo",
+        emailAddress: "Correo electrónico",
+        phoneNumber: "Número de teléfono",
+        country: "País",
+        editProfile: "Editar perfil",
+        browseTours: "Explorar tours",
+        tourDate: "15 de junio de 2025",
+        tourGuests: "2 Adultos",
+        confirmed: "Confirmado",
+        pendingPayment: "Pago pendiente",
+        cancelled: "Cancelado",
+        viewDetails: "Ver detalles",
+        cancel: "Cancelar",
+        rebook: "Volver a reservar",
+        noBookingsText: "No tienes reservas todavía.",
+        selectDate: "Seleccionar fecha",
+        remove: "Eliminar",
+        bookNow: "Reservar ahora",
+        addPaymentMethod: "Agregar método de pago",
+        cardName: "Nombre en la tarjeta",
+        cardNumber: "Número de tarjeta",
+        expiryDate: "Fecha de expiración",
+        cvv: "CVV",
+        saveCard: "Guardar esta tarjeta para pagos futuros",
+        saveCardBtn: "Guardar tarjeta",
+        savedPayments: "Métodos de pago guardados",
+        noPaymentsText: "No hay métodos de pago guardados.",
+        firstName: "Nombre",
+        lastName: "Apellido",
+        email: "Correo electrónico",
+        phone: "Teléfono",
+        saveChanges: "Guardar cambios",
+        us: "Estados Unidos",
+        uk: "Reino Unido",
+        ca: "Canadá",
+        au: "Australia",
+        eg: "Egipto",
+        languageName: "Español",
+        help: "Ayuda"
+      },
+      fr: {
+        welcome: "Bienvenue,",
+        profile: "Profil",
+        settings: "Paramètres",
+        logout: "Déconnexion",
+        yourName: "Votre nom",
+        personalInfo: "Informations personnelles",
+        myBookings: "Mes réservations",
+        paymentMethods: "Moyens de paiement",
+        fullName: "Nom complet",
+        emailAddress: "Adresse e-mail",
+        phoneNumber: "Numéro de téléphone",
+        country: "Pays",
+        editProfile: "Modifier le profil",
+        browseTours: "Parcourir les visites",
+        tourDate: "15 juin 2025",
+        tourGuests: "2 Adultes",
+        confirmed: "Confirmé",
+        pendingPayment: "Paiement en attente",
+        cancelled: "Annulé",
+        viewDetails: "Voir les détails",
+        cancel: "Annuler",
+        rebook: "Réserver à nouveau",
+        noBookingsText: "Vous n'avez aucune réservation pour le moment.",
+        selectDate: "Sélectionner une date",
+        remove: "Supprimer",
+        bookNow: "Réserver maintenant",
+        addPaymentMethod: "Ajouter un moyen de paiement",
+        expiryDate: "Date d'expiration",
+        cvv: "CVV",
+        saveCard: "Enregistrer cette carte pour les paiements futurs",
+        saveCardBtn: "Enregistrer la carte",
+        savedPayments: "Moyens de paiement enregistrés",
+        noPaymentsText: "Aucun moyen de paiement enregistré.",
+        firstName: "Prénom",
+        lastName: "Nom",
+        email: "E-mail",
+        phone: "Téléphone",
+        saveChanges: "Enregistrer les modifications",
+        us: "États-Unis",
+        uk: "Royaume-Uni",
+        ca: "Canada",
+        au: "Australie",
+        eg: "Égypte",
+        languageName: "Français",
+        help: "Aide"
+      },
+      de: {
+        welcome: "Willkommen,",
+        profile: "Profil",
+        settings: "Einstellungen",
+        logout: "Abmelden",
+        yourName: "Ihr Name",
+        personalInfo: "Persönliche Informationen",
+        myBookings: "Meine Buchungen",
+        paymentMethods: "Zahlungsmethoden",
+        fullName: "Vollständiger Name",
+        emailAddress: "E-Mail-Adresse",
+        phoneNumber: "Telefonnummer",
+        country: "Land",
+        editProfile: "Profil bearbeiten",
+        browseTours: "Touren durchsuchen",
+        tourDate: "15. Juni 2025",
+        tourGuests: "2 Erwachsene",
+        confirmed: "Bestätigt",
+        pendingPayment: "Ausstehende Zahlung",
+        cancelled: "Storniert",
+        viewDetails: "Details anzeigen",
+        cancel: "Stornieren",
+        rebook: "Erneut buchen",
+        noBookingsText: "Sie haben noch keine Buchungen.",
+        selectDate: "Datum auswählen",
+        remove: "Entfernen",
+        bookNow: "Jetzt buchen",
+        addPaymentMethod: "Zahlungsmethode hinzufügen",
+        cardName: "Name auf der Karte",
+        cardNumber: "Kartennummer",
+        expiryDate: "Ablaufdatum",
+        cvv: "CVV",
+        saveCard: "Diese Karte für zukünftige Zahlungen speichern",
+        saveCardBtn: "Karte speichern",
+        savedPayments: "Gespeicherte Zahlungsmethoden",
+        noPaymentsText: "Keine gespeicherten Zahlungsmethoden.",
+        firstName: "Vorname",
+        lastName: "Nachname",
+        email: "E-Mail",
+        phone: "Telefon",
+        saveChanges: "Änderungen speichern",
+        us: "Vereinigte Staaten",
+        uk: "Vereinigtes Königreich",
+        ca: "Kanada",
+        au: "Australien",
+        eg: "Ägypten",
+        languageName: "Deutsch",
+        help: "Hilfe"
+      }
+    };
+
+    // Current language
+    let currentLanguage = localStorage.getItem('preferredLanguage') || 'en';
+
+    // Function to change language
+    function changeLanguage(lang) {
+      currentLanguage = lang;
+      localStorage.setItem('preferredLanguage', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      
+      // Update all elements with data-translate attribute
+      const elements = document.querySelectorAll('[data-translate]');
+      elements.forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[lang][key]) {
+          if (element.tagName === 'INPUT' || element.tagName === 'SELECT') {
+            element.placeholder = translations[lang][key];
+          } else {
+            element.textContent = translations[lang][key];
+          }
+        }
+      });
+      
+      // Update language button
+      document.querySelector('.language-btn span').textContent = translations[lang].languageName;
+    }
+
+    // Load user data and set up event listeners
+    document.addEventListener('DOMContentLoaded', function() {
+      loadUserData();
+      setupEventListeners();
+      
+      // Set initial language
+      changeLanguage(currentLanguage);
+    });
+
+    // تحميل بيانات المستخدم من localStorage
+    function loadUserData() {
+  const userData = JSON.parse(localStorage.getItem('currentUser'));
+  
+  if (!userData) {
+    window.location.href = 'login.html';
+    return;
+  }
+  
+  // تعبئة البيانات في الصفحة
+  document.getElementById('profileName').textContent = `${userData.firstName} ${userData.lastName}`;
+  document.getElementById('profileEmail').textContent = userData.email;
+  document.getElementById('userFullName').textContent = `${userData.firstName} ${userData.lastName}`;
+  document.getElementById('userEmail').textContent = userData.email;
+  document.getElementById('userPhone').textContent = userData.phone || '+1 (555) 123-4567';
+  document.getElementById('userCountry').textContent = getCountryName(userData.country) || 'United States';
+  document.getElementById('welcome-name').textContent = userData.firstName;
+  
+  // الأحرف الأولى للصورة الرمزية
+  const initials = userData.firstName.charAt(0).toUpperCase() + userData.lastName.charAt(0).toUpperCase();
+  document.getElementById('profileAvatar').textContent = initials;
+  document.getElementById('userAvatar').textContent = initials;
+  
+  // تعبئة بيانات النموذج في المودال
+  if (document.getElementById('editFirstName')) {
+    document.getElementById('editFirstName').value = userData.firstName;
+    document.getElementById('editLastName').value = userData.lastName;
+    document.getElementById('editEmail').value = userData.email;
+    document.getElementById('editPhone').value = userData.phone || '';
+    document.getElementById('editCountry').value = userData.country || 'US';
+  }
+
+  // ------ كود عرض الحجوزات تم نقله هنا داخل الدالة ------
+  if (userData.bookings && userData.bookings.length > 0) {
+    const bookingsContainer = document.querySelector('.tours-grid');
+    bookingsContainer.innerHTML = userData.bookings.map(booking => `
+      <div class="tour-card">
+        <div class="tour-image">
+          <img src="${booking.image}" alt="${booking.tourName}">
+        </div>
+        <div class="tour-info">
+          <h4>${booking.tourName}</h4>
+          <div class="tour-meta">
+            <span><i class="fas fa-calendar-alt"></i> ${booking.date}</span>
+            <span><i class="fas fa-users"></i> ${booking.guests} Guests</span>
+            <span class="tour-status status-${booking.status.toLowerCase()}">${booking.status}</span>
+          </div>
+        </div>
+        <div class="tour-actions">
+          <button class="btn btn-danger btn-sm" onclick="cancelBooking('${booking.tourName}')">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+// دالة إلغاء الحجز
+function cancelBooking(tourName) {
+  const userData = JSON.parse(localStorage.getItem('currentUser'));
+  userData.bookings = userData.bookings.filter(b => b.tourName !== tourName);
+  localStorage.setItem('currentUser', JSON.stringify(userData));
+  loadUserData(); // إعادة تحميل البيانات
+}
+// نهاية الدالة الصحيحة
+    // إعداد مستمعي الأحداث
+    function setupEventListeners() {
+      // فتح نافذة تعديل الملف الشخصي
+      document.getElementById('editProfileBtn').addEventListener('click', function() {
+        document.getElementById('editProfileModal').style.display = 'flex';
+      });
+      
+      // إغلاق نافذة التعديل
+      document.getElementById('closeEditModal').addEventListener('click', closeEditModal);
+      document.getElementById('cancelEditBtn').addEventListener('click', closeEditModal);
+      
+      // حفظ التعديلات
+      document.getElementById('saveProfileBtn').addEventListener('click', saveProfileChanges);
+      
+      // تسجيل الخروج
+      document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        logout();
+      });
+      
+      // القائمة المنسدلة للمستخدم
+      const profileBtn = document.querySelector('.user-profile');
+      const dropdownMenu = document.getElementById('userDropdown');
+      
+      profileBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle('show');
+      });
+      
+      document.addEventListener('click', function() {
+        dropdownMenu.classList.remove('show');
+      });
+      
+      dropdownMenu.addEventListener('click', function(e) {
+        e.stopPropagation();
+      });
+
+      // Toggle payment form
+      document.getElementById('addPaymentBtn').addEventListener('click', function() {
+        document.getElementById('paymentForm').style.display = 'block';
+      });
+
+      document.getElementById('cancelPaymentBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('paymentForm').style.display = 'none';
+      });
+    }
+
+    // حفظ التعديلات على الملف الشخصي
+    function saveProfileChanges() {
+      const firstName = document.getElementById('editFirstName').value.trim();
+      const lastName = document.getElementById('editLastName').value.trim();
+      const email = document.getElementById('editEmail').value.trim();
+      const phone = document.getElementById('editPhone').value.trim();
+      const country = document.getElementById('editCountry').value;
+      
+      if (!firstName || !lastName || !email) {
+        alert('Please fill in all required fields');
+        return;
+      }
+      
+      // تحديث بيانات المستخدم
+      const updatedUser = {
+        firstName,
+        lastName,
+        email,
+        phone,
+        country
+      };
+      
+      // حفظ البيانات المحدثة في localStorage
+      localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+      
+      // إعادة تحميل البيانات لعرض التحديثات
+      loadUserData();
+      
+      // إغلاق النافذة المنبثقة
+      closeEditModal();
+      
+      alert('Profile updated successfully!');
+    }
+
+    // إغلاق نافذة التعديل
+    function closeEditModal() {
+      document.getElementById('editProfileModal').style.display = 'none';
+    }
+
+    // تسجيل الخروج
+    function logout() {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'login.html';
+    }
+    // تحويل رمز الدولة إلى اسم الدولة
+    function getCountryName(code) {
+      const countries = {
+        'US': translations[currentLanguage].us || 'United States',
+        'UK': translations[currentLanguage].uk || 'United Kingdom',
+        'CA': translations[currentLanguage].ca || 'Canada',
+        'AU': translations[currentLanguage].au || 'Australia',
+        'EG': translations[currentLanguage].eg || 'Egypt'
+      };
+      return countries[code] || code;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EgGuide - Governorate Details</title>
+  <link rel="icon" type="image/png" href="E:\egpr\updates\logoo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reuse the same CSS variables from dashboard.html */
+    :root {
+      --primary-color: #ff6600;
+      --primary-hover: #e65c00;
+      --secondary-color: #333;
+      --light-gray: #f5f5f5;
+      --medium-gray: #e0e0e0;
+      --dark-gray: #555;
+      --error-color: #e74c3c;
+      --success-color: #2ecc71;
+      --dark-bg: #222;
+      --white: #fff;
+      --text-color: #444;
+      --gold: #ffc107;
+    }
+
+    /* Reuse the same body styling */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--light-gray);
+      color: var(--secondary-color);
+      line-height: 1.6;
+    }
+
+    /* Reuse navbar styling from dashboard */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      padding: 15px 5%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .navbar .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background-color: white;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .user-profile:hover .dropdown-menu {
+      display: block;
+    }
+    
+    .dropdown-menu a {
+      color: var(--text-color);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    
+    .dropdown-menu a:hover {
+      background-color: var(--light-gray);
+      color: var(--primary-color);
+    }
+
+    /* Governorate header section */
+    .governorate-header {
+      position: relative;
+      width: 100%;
+      height: 50vh;
+      min-height: 400px;
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 40px;
+    }
+    
+    .governorate-header-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white;
+      padding: 100px 5% 40px;
+    }
+    
+    .governorate-header h1 {
+      font-size: 2.5rem;
+      margin: 0 0 10px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+    
+    .governorate-header p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0;
+      opacity: 0.9;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* Main content container */
+    .governorate-container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto 60px;
+    }
+
+    /* Attractions section */
+    .attractions-section {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .section-header h2 {
+      color: var(--secondary-color);
+      margin: 0 0 10px;
+      font-size: 2rem;
+    }
+    
+    .section-header p {
+      color: var(--dark-gray);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .attractions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .attraction-card {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      background-color: white;
+    }
+    
+    .attraction-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .attraction-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .attraction-info {
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .attraction-info h3 {
+      margin: 0 0 15px;
+      color: var(--secondary-color);
+    }
+
+    /* Reuse footer styling from dashboard */
+    .footer {
+      background-color: var(--dark-bg);
+      color: var(--white);
+      padding: 60px 5% 30px;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-column h3 {
+      color: var(--white);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary-color);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      color: var(--white);
+      background-color: rgba(255, 255, 255, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background-color: var(--primary-color);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      z-index: 999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-3px);
+    }
+
+    /* Add these styles to governorate.html before media queries */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border: 2px solid var(--primary-color);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+
+    /* Tour Modal Styles - Add these */
+    .tour-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0,0,0,0.8);
+      z-index: 1001;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .tour-modal-content {
+      background-color: var(--white);
+      width: 90%;
+      max-width: 1000px;
+      border-radius: 10px;
+      overflow: hidden;
+      animation: modalFadeIn 0.3s ease;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-height: 90vh;
+    }
+
+    .tour-modal-left {
+      position: relative;
+      height: 100%;
+      min-height: 400px;
+    }
+
+    .tour-modal-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tour-modal-right {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .tour-modal-title {
+      color: var(--secondary-color);
+      margin-bottom: 15px;
+    }
+
+    .tour-modal-description {
+      color: var(--text-color);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .tour-modal-info {
+      margin-bottom: 25px;
+    }
+
+    .tour-modal-info h4 {
+      color: var(--secondary-color);
+      margin-bottom: 10px;
+    }
+
+    .tour-modal-info ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .tour-modal-info li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tour-modal-info i {
+      color: var(--primary-color);
+      width: 20px;
+      text-align: center;
+    }
+
+    .tour-modal-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .tour-modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: rgba(0,0,0,0.7);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .tour-modal-prev, .tour-modal-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .tour-modal-prev {
+      left: 15px;
+    }
+
+    .tour-modal-next {
+      right: 15px;
+    }
+
+    .tour-modal-thumbnails {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .tour-modal-thumbnail {
+      width: 60px;
+      height: 60px;
+      border-radius: 5px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .tour-modal-thumbnail:hover, .tour-modal-thumbnail.active {
+      border-color: var(--primary-color);
+    }
+
+    .price-tag {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .embed-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .embed-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .tour-modal-content {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+      }
+      
+      .tour-modal-left {
+        height: 300px;
+      }
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .governorate-header {
+        height: 40vh;
+        min-height: 350px;
+      }
+      
+      .governorate-header h1 {
+        font-size: 2rem;
+      }
+      
+      .governorate-header p {
+        font-size: 1rem;
+      }
+      
+      .attractions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .governorate-header {
+        height: 35vh;
+        min-height: 300px;
+      }
+      
+      .governorate-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .navbar .logo {
+        font-size: 1.5rem;
+      }
+    }
+    
+  </style>
+</head>
+<body>
+
+  <!-- Navbar (same as dashboard) -->
+  <div class="navbar">
+    <div class="logo">𓅓 EgGuide</div>
+    <div class="user-menu">
+      <div class="user-profile">
+        <div class="user-avatar" id="userAvatar">JD</div>
+        <span class="user-name" id="userName">Welcome, John</span>
+        <div class="dropdown-menu">
+          <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+          <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+          <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+
+
+  <!-- Governorate Header -->
+  <div class="governorate-header" id="governorateHeader">
+    <div class="governorate-header-content">
+      <h1 id="governorateTitle">Governorate</h1>
+      <p id="governorateDescription">Explore the wonders of this region</p>
+    </div>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="governorate-container">
+    <!-- Attractions Section -->
+    <section class="attractions-section">
+      <div class="section-header">
+        <h2>Top Attractions</h2>
+        <p>Discover the must-see places in this governorate</p>
+      </div>
+      
+      <div class="attractions-grid" id="attractionsGrid">
+        <!-- Attractions will be populated by JavaScript -->
+      </div>
+    </section>
+  </div>
+  
+  <!-- Footer (same as dashboard) -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>About EgGuide</h3>
+        <p>Your comprehensive guide to exploring Egypt's rich history, culture, and natural wonders.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="destinations.html"><i class="fas fa-chevron-right"></i> Destinations</a></li>
+          <li><a href="experiences.html"><i class="fas fa-chevron-right"></i> Experiences</a></li>
+          <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Travel Blog</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Support</h3>
+        <ul class="footer-links">
+          <li><a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2025 EgGuide | Egypt Tourism | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <!-- Add this before Back to Top Button in governorate.html -->
+  <!-- Tour Modal -->
+  <div class="tour-modal" id="tourModal">
+    <div class="tour-modal-content">
+      <button class="tour-modal-close" id="closeTourModal">&times;</button>
+      
+      <div class="tour-modal-left">
+        <div class="embed-container" id="tourEmbedContainer">
+          <!-- سيتم إضافة iframe هنا للجولات الافتراضية -->
+        </div>
+        <img src="" alt="" class="tour-modal-image" id="tourModalImage">
+        <button class="tour-modal-prev" id="tourModalPrev">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="tour-modal-next" id="tourModalNext">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <div class="tour-modal-thumbnails" id="tourThumbnails">
+          <!-- سيتم إضافة الصور المصغرة هنا -->
+        </div>
+      </div>
+      
+      <div class="tour-modal-right">
+        <h3 class="tour-modal-title" id="tourModalTitle"></h3>
+        <p class="tour-modal-description" id="tourModalDescription"></p>
+        
+        <div class="tour-modal-info">
+          <h4>Tour Information</h4>
+          <ul id="tourInfoList">
+            
+            <!-- سيتم إضافة معلومات الجولة هنا -->
+          </ul>
+        </div>
+        
+        <div class="price-tag" id="tourPrice">
+          Average Price: $120
+        </div>
+        
+        <div class="tour-modal-nav">
+          <a href="#" class="btn btn-outline" id="bookNowBtn">Book Now</a>
+          <a href="#" class="btn btn-primary" id="startVirtualTour">Start Virtual Tour</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script>
+    // Governorate data
+    const governoratesData = {
+      cairo: {
+        name: "Cairo",
+        description: "The vibrant capital of Egypt, home to ancient wonders and modern marvels",
+        image: "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+        attractions: [
+          {
+            name: "Museum Of Islamic Art",
+            image: "https://upload.wikimedia.org/wikipedia/commons/d/da/GD-EG-Caire-Mus%C3%A9eIslam001.JPG",
+            description: "The Museum of Islamic Art in Cairo showcases rare Islamic artifatcs and artistic treasures from across the Muslim world.",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+              "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/d5/d1/60/an-outdoor-setting-at.jpg?w=2000&h=-1&s=1",
+              "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/d5/d1/08/decorative-weapons-the.jpg?w=1400&h=-1&s=1",
+              "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/d5/d0/9c/many-many-hours-of-craftsmansh.jpg?w=1400&h=-1&s=1",
+              "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/d5/d0/7c/beautifully-constructed.jpg?w=1400&h=-1&s=1",
+              "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/df/06/97/photo7jpg.jpg?w=1000&h=-1&s=1",
+              "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/df/06/96/photo6jpg.jpg?w=1000&h=-1&s=1",
+              "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/1c/88/25/photo8jpg.jpg?w=2000&h=-1&s=1",
+              "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/51/57/f4/museum-of-islamic-arts.jpg?w=2000&h=-1&s=1",
+              "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/5f/f0/dd/the-king.jpg?w=1400&h=-1&s=1",
+              "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/8a/a8/61/qibla-compass.jpg?w=1100&h=-1&s=1"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 1-2 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Glassware, Textiles, Architectural Elements "},
+                
+              ],
+              price: 120,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=GLcinPBnEet"
+            }
+            
+          },
+          {
+            name: "The Tree of Virgin Mary",
+            image: "شجره.webp",
+            description: "The Tree of the Virgin Mary in Matareya, Cairo, is a revered sycamore believed to have sheltered the Holy Family during their flight into Egypt, making it a sacred pilgrimage site for both Christians and Muslims.",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+"شجره.webp",
+"شجره 2.webp",
+"شجره11.webp",
+"شجرخ.webp"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: All year round "},
+                {icon: "fas fa-info-circle", text: "Includes:Historic sycamore tree, Holy water spring, Religious icons and paintings"},
+
+              ],
+              price: 80,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=b8Uubm5vuAj"
+            }
+          },
+          {
+            name: "Muhammed Ali Pasha Mosque",
+            image: "https://upload.wikimedia.org/wikipedia/commons/4/49/%D8%AC%D8%A7%D9%85%D8%B9_%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%8A.JPG",
+            description: "The Mosque of Muhammad Ali is a large Ottoman-style mosque in Cairo, famous for its alabaster walls.",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+              " مسجد1.avif",
+                "مسجد2.jpg",
+                "مسجد3.jpg",
+                "مسجد4.avif"
+
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hour"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: All year round "},
+                {icon: "fas fa-info-circle", text: "Includes: Two tall minarets, Large prayer hall"},
+
+              ],
+              price: 90,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=CqL3QB3dh7N "
+            }
+          },
+
+          {
+            name: "The Coptic Museum",
+            image: "قبطي.webp",
+            description: "The Coptic Museum in Cairo holds the largest collection of Coptic Christian art and artifacts in the world.",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+              "قبطي.webp",
+              "قبطي3.webp",
+              "قبطي4.webp"
+
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 1-2 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Coptic manuscripts, Old Bibles, Metal and ceramic items "},
+                
+              ],
+              price: 120,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=yMMHWqMJZbY "
+            }
+            
+          },
+          {
+            name: "Gayer-Anderson Museum",
+            image: "جير.webp",
+            description: "The Gayer-Anderson Museum in Cairo is a beautifully preserved 17th-century house filled with Islamic art, antique furniture, and personal collections from Major Gayer-Anderson, offering a glimpse into historic Egyptian domestic life.",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+                "جير.webp",
+                "جير2.webp",
+                "جير1.webp",
+                "جير4.webp",
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-4 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Historic 17th-century Islamic house, Antique furniture and decor, Islamic art and calligraphy, Personal collections of Gayer-Anderson"},
+                
+              ],
+              price: 200,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=vrWe4j1FC65"
+            }
+          },
+          {
+            name: "Historical Church of the Blessed Virgin Mary",
+            image: "مر.webp",
+            description: "The Church of the Virgin Mary in Zeitoun, Cairo, is renowned for the reported Marian apparitions that began in 1968, attracting thousands of witnesses and establishing it as a significant pilgrimage site.",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+
+              "مر.webp",
+              "مرر.webp",
+              "مررر.webp"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-4 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes:Icon of the Virgin Mary, Space for mass and services"},
+              ],
+              price: 120,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=tDavtrcJg2j "
+            }
+          },
+        ]
+      }, 
+      giza: {
+        name: "Giza",
+        description: "Giza is home to Egypt’s most iconic monuments, including the Great Pyramids and the Sphinx, representing the ancient glory of the Pharaohs.",
+        image: "dgiza.avif",
+        attractions: [
+        {
+            name: "Wahty Tomb",
+            image: "Wahty Tomb.webp",
+            description: "The Tomb of Wahty in Saqqara is a well-preserved 5th Dynasty tomb known for its vibrant wall carvings and detailed scenes of daily life in ancient Egypt.",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+                "wahty 1.webp", 
+                "wahty2.webp",
+                "wahty 3.webp"
+             ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 1-2 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Hieroglyphic inscriptions, Statues and niches "},
+                
+              ],
+              price: 120,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=uyKdheX9SAQ"
+            }  
+          },
+          {
+            name: "Mehu Tomb",
+            image: "mahu.webp",
+            description: "The Tomb of Mehu, located in Saqqara, is a remarkably preserved 6th Dynasty tomb belonging to Vizier Mehu, featuring vibrant wall reliefs that depict scenes of daily life, rituals, and craftsmanship in ancient Egypt.",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+                "mahu2.webp",
+                "mahu1.webp",
+                "mahu3.webp"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March "},
+                {icon: "fas fa-info-circle", text: "Includes: Burial chamber, Scenes of daily life *dancing, fishing, farming*"},
+
+              ],
+              price: 180,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=JuHk3h8Gfcx "
+            }
+          },
+          {
+            name: "Niankh-khnum & Khnumhotep Tomb",
+            image: "bro.webp",
+            description: "The Tomb of Niankhkhnum and Khnumhotep in Saqqara is known for its colorful scenes and the unique, close depiction of the two men, believed to be brothers or a same-sex couple.",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+                "bro1.webp",
+                "bro2.webp",
+                "bro3.webp",
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 1-2 hour"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: All year round "},
+                {icon: "fas fa-info-circle", text: "Includes: Offering scenes, Depictions of the two men embracing "},
+
+              ],
+              price: 180,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=CwRgpfTMpbx "
+            }
+          },
+
+          {
+            name: "Funerary Complex of King Unas",
+            image: "unas.webp",
+            description: "The Funerary Complex of King Unas in Saqqara is famous for containing the earliest known **Pyramid Texts**, offering deep insights into ancient Egyptian beliefs about the afterlife.",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+                "unas1.webp",
+                "unas2.webp",
+                "unas3.webp"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 1-2 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Causeway with carved scenes, Inner corridors and chambers"},
+                
+              ],
+              price: 120,
+              virtualTour: "https://my.matterport.com/show/?m=o5Ex5Xo7UkE "
+            }
+            
+          },
+          {
+            name: "Zoological Museum-Giza Zoo",
+            image: "zoo.webp",
+            description: "The Zoological Museum at Giza Zoo is one of the oldest natural history museums in the Middle East, established in 1906. It houses a diverse collection of over 1,300 preserved birds, numerous mammals, reptiles, skulls, and skeletons, serving both educational and research purposes. ",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+                "zoo1.webp",
+                "zoo2.webp",
+                "zoo3.webp",
+                "zoo4.webp"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-4 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes:Mummified animals and birds, Rare skeletons of mammals and reptiles"},
+                
+              ],
+              price: 150,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=RoHBmR8xG44"
+            }
+          },
+        ]
+      },
+
+      Beheira: {
+        name: "Beheira",
+        description: "Beheira Governorate, located in Egypt's Nile Delta with Damanhur as its capital, is renowned for its rich agricultural lands, significant historical sites, and vital industries, making it a key region in the country's cultural and economic landscape.",
+        image: "bheraa.webp",
+        attractions: [
+        {
+            name: "Monastery of Saint Bishoy",
+            image: "der.webp",
+            description: "The Monastery of Saint Bishoy, located in Wadi El Natrun, Egypt, is a 4th-century Coptic Orthodox monastery founded by Saint Bishoy, renowned for its historical significance, spiritual heritage, and as the final resting place of several prominent religious figures",
+            // إضافة بيانات الجولة الكاملة مثل ملف Eg.html
+            tourData: {
+              images: [
+                "der1.webp",
+                "der2.webp",
+                "der3.webp",
+                "der4.webp"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Stone mill, Ancient walls, Historic churches"},
+                
+              ],
+              price: 220,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=36pNLJyrUN8"
+            }
+          },
+          
+          {
+            name: "Rashid Castle / Saint Julines Fortress",
+            image: "rashid.webp",
+            description: "Rashid Castle, or Fort Julien, is a 15th-century fort near Rosetta where the Rosetta Stone was found in 1799, helping decode ancient Egyptian hieroglyphs.",
+            tourData: {
+              images: [
+                "rashid.webp",
+                "rashid1.webp",
+                "rashid2.webp",
+                "rashid3.webp"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Mamluk architecture, Stone walls, Watchtowers, Rosetta Stone site"},
+                
+              ],
+              price: 220,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=wQgTqqaCiRR "
+            }
+          },
+
+          {
+            name: "St Macarius Monastery",
+            image: "st.webp",
+            description: "St. Macarius Monastery, founded in 360 AD in Wadi El-Natrun, is one of Egypt’s oldest Coptic monasteries and a living center of monastic life and worship.",
+            tourData: {
+              images: [
+                "st.webp",
+                "sd1.webp",
+                "st2.webp",
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Old churches, Monks’ cells, Prayer halls, Ancient fortress"},
+                
+              ],
+              price: 120,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=Fp2Qtu5gq5H "
+            }
+          },
+        ]
+      },
+
+      aswan: {
+        name: "Aswan",
+        description: "Aswan is a historic city in southern Egypt, famous for its Nile River scenery, ancient monuments, and Nubian heritage.",
+        image: "aswan.jpg",
+        attractions: [
+        {
+            name: "Abu Simbel Temple",
+            image: "aswan1.webp",
+            description: "Abu Simbel Temple is a massive rock-cut monument in southern Egypt built by Ramses II, known for its colossal statues and stunning alignment with the sun.",
+            tourData: {
+              images: [
+                "aswan.jpg",  
+                "aswan2webp.webp",          
+                "aswan3.webp",
+                "aswan4.webp",
+                "aswan1.webp",        
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-4 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Giant statues, Carved pillars, Battle scenes, Sun alignment, Queen temple, Sacred sanctuary"},
+                
+              ],
+              price: 400,
+              virtualTour: "https://my.matterport.com/show/?m=sgMWWDvdKsV&mpu=497&minimap=1  "
+            }
+          },
+          {
+            name: "The Temple of Horus at Edfu",
+            image: "Edfu1.jpg",
+            description: "The Temple of Horus at Edfu is one of Egypt’s best-preserved ancient temples, dedicated to the falcon god Horus and showcasing impressive Ptolemaic architecture.",
+            tourData: {
+              images: [ 
+                "Edfu1.jpg", 
+                "edfu2.jpg",
+                "Edfu3.jpg",
+                "edfu4jpg.jpg",
+                "edfu.jpg"         
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-4 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Massive pylons, Hypostyle hall,Inner sanctuary, Wall carvings, Sacred boat, Horus statues, Ritual rooms, Stone reliefs"},
+                
+              ],
+              price: 450,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=Am9w6un4Pof"
+            }
+          },
+
+        ]
+      },
+      southsinai: {
+        name: "South Sinai",
+        description: "South Sinai is a stunning region in Egypt known for its Red Sea beaches, desert mountains, and sacred religious sites like Mount Sinai and Saint Catherine’s Monastery.",
+        image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2076&q=80",
+        attractions: [
+          {
+            name: "Mount Sinai Holy Summit",
+            image: "sinaa.jpg",
+            description: "Mount Sinai, also known as the Holy Summit, is a sacred mountain in Egypt where tradition says Prophet Moses received the Ten Commandments.",
+            tourData: {
+              images: [ 
+                "sinaa.jpg",
+                "sina2.webp",
+                "sina3.webp",
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 1-2 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Stone steps, Sunrise view, Moses’ cave, Prayer spots, Panoramic views"},
+                
+              ],
+              price: 140,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=YjzyYPqMvD1 "
+            }
+          },            
+
+          {
+            name: "Saint Catherine’s Monastery and the Chapel of the Holy Bush",
+            image: "Holy.webp",
+            description: "Saint Catherine’s Monastery, located at the foot of Mount Sinai, is one of the world’s oldest Christian monasteries and houses the Chapel of the Holy Bush, believed to be where Moses saw the Burning Bush.",
+            tourData: {
+              images: [ 
+                "holy1.webp",
+                "holy2.webp",
+                "holy3.webp",
+                'holy4.webp'
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes:Holy bush, Ancient chapel, Icon gallery, Old manuscripts, Bell tower, Moses’ well, Stone church, Monks’ quarters "},
+                
+              ],
+              price: 190,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=KNT61ydsJmi"
+            }
+          },   
+        ]
+      },
+      Assiut: {
+        name: "Assiut",
+        description: "Assiut is a major city in Upper Egypt, known for its ancient history, Christian heritage, and vibrant role in education and agriculture.",
+        image: "assuit.jpg",
+        attractions: [
+          {
+            name: "Convent of the Virgin Mary in Mount Assiut",
+            image: "deer.webp",
+            description: "The Convent of the Virgin Mary in Mount Assiut is a sacred Christian site believed to have been visited by the Holy Family, attracting thousands of pilgrims each year",
+            tourData: {
+              images: [ 
+                "deer1.webp",
+                "deer2.webp",
+                "deer3.webp",
+                "deer4.webp",
+                "deer5.webp"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Holy cave, Virgin icon, Prayer halls, Pilgrim rooms, Ancient church, Monks cells, Mountain views, Visitor center "},
+                
+              ],
+              price: 190,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=JdN21cXf51z"
+            }
+          },
+          {
+            name: "Monastery of the Blessed Virgin Mary (Muharraq)",
+            image: "muh.webp",
+            description: "The Monastery of the Blessed Virgin Mary at Muharraq is a sacred Coptic site believed to be where the Holy Family stayed during their journey through Egypt.",
+            tourData: {
+              images: [ 
+                "muh4.webp",
+                "muh2.webp",
+                "muh3.webp",
+                "muh1.webp",
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Ancient church, Holy cave, Historic altar, Monastic library, Fortified keep, Pilgrim housing, Multiple churches, Prayer halls "},
+                
+              ],
+              price: 210,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=NM9mXjkTf5a "
+            }
+          },
+        ]
+      },
+
+      kafrElShaikh: {
+        name: "Kafr El-Shaikh",
+        description: "Kafr El-Shaikh is a northern Egyptian governorate known for its rich agricultural land, especially rice and cotton fields, as well as its growing role in education and fish farming.",
+        image: "kfrr.jpeg",
+        attractions: [
+          {
+            name: "Church of the Blessed Virgin Mary in Sakha archeological",
+            image: "ثخا.webp",
+            description: "The Church of the Blessed Virgin Mary in Sakha, located in Kafr El-Shaikh, is an important archaeological and religious site believed to have been visited by the Holy Family during their journey through Egypt, and is known for the sacred footprint of the infant Jesus engraved in stone.",
+            tourData: {
+              images: [ 
+                "04سخا0.webp",
+                "ثخا1.webp",
+                "ثخا2.webp",
+                "ثخا 3.webp",
+                "ثخا4webp.webp"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Holy footprint, Ancient stone, Prayer hall, Virgin icon, Pilgrims’ area, Historic altar, Sacred relics, Peaceful courtyard."},
+                
+              ],
+              price: 150,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=4fGsT9ZM4F1 "
+            }
+          },
+        ]
+      },
+
+      Gharbia: {
+        name: "Gharbia",
+        description: "Gharbia is a central Nile Delta governorate in Egypt, known for its fertile lands, textile industry, and the cultural city of Tanta.",
+        image: "غربيه.jpg",
+        attractions: [
+          {
+            name: "Church and Monastery of the Virgin Mary and Saint Abanoub in Samannoud",
+            image: "ابانوب.webp",
+            description: "The Church and Monastery of the Virgin Mary and Saint Abanoub in Samannoud is a revered Coptic site believed to have been visited by the Holy Family, known for its spiritual significance and historical relics.",
+            tourData: {
+              images: [ 
+                "ابانوب0.webp",
+                "ابانوب1.webp",
+                "ابانوب2.webp",
+                "ابانوب3.webp"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes:Holy well, Ancient altar, Relic room, Prayer hall, Virgin icon, Pilgrims’ area, Saint shrine, Historic church. "},
+                
+              ],
+              price: 150,
+              virtualTour: " https://my.matterport.com/show?play=1&lang=en-US&m=yJsvXcwY5j6 "
+            }
+          },
+        ]
+      },
+      Faiyum: {
+        name: "Faiyum",
+        description: "Faiyum is a historic region in Egypt known for its lush oasis, ancient ruins, natural lakes, and a mix of Pharaonic, Greco-Roman, and Islamic heritage.",
+        image: "fyy.jpg",
+        attractions: [
+          {
+            name: "Wadi El Hitan Fossils",
+            image: "wady.jpg",
+            description: "Wadi El Hitan, or the Valley of the Whales, is a UNESCO World Heritage site in Egypt known for its remarkable fossils of prehistoric whales that reveal the evolution of life from land to sea.",
+            tourData: {
+              images: [ 
+                "wady.jpg",
+                "wadii.webp",
+                "wadiii.webp",
+                "wadiiii.webp",
+                "wadiiiii.webp"
+              ],
+              info: [
+                {icon: "fas fa-clock", text: "Duration: 2-3 hours"},
+                {icon: "fas fa-calendar-alt", text: "Best time to visit: October to March"},
+                {icon: "fas fa-info-circle", text: "Includes: Fossil whales, Desert trail, Museum center, Ancient bones, Walking paths, Info signs, Sand dunes, Viewing spots."}
+              ],
+              price: 150,
+              virtualTour: "https://my.matterport.com/show?play=1&lang=en-US&m=XgwoZeSbZy5"
+            }
+          },
+        ]
+      }
+
+
+
+
+
+
+
+
+    };
+
+    // Get governorate ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const governorateId = urlParams.get('id');
+    
+    // Load governorate data
+    // Update the loadGovernorateData function in governorate.html
+    function loadGovernorateData() {
+      if (governorateId && governoratesData[governorateId]) {
+        const governorate = governoratesData[governorateId];
+        
+        document.title = `EgGuide - ${governorate.name}`;
+        document.getElementById('governorateTitle').textContent = governorate.name;
+        document.getElementById('governorateDescription').textContent = governorate.description;
+        document.getElementById('governorateHeader').style.backgroundImage = `url('${governorate.image}')`;
+        
+        const attractionsGrid = document.getElementById('attractionsGrid');
+        attractionsGrid.innerHTML = '';
+        
+        governorate.attractions.forEach(attraction => {
+          const attractionCard = document.createElement('div');
+          attractionCard.className = 'attraction-card';
+          attractionCard.innerHTML = `
+            <div class="attraction-image" style="background-image: url('${attraction.image}')"></div>
+            <div class="attraction-info">
+              <h3>${attraction.name}</h3>
+              <p>${attraction.description}</p>
+              <a href="#" class="btn btn-outline view-tour-btn" data-attraction='${JSON.stringify(attraction).replace(/'/g, "\\'")}'>
+                <i class="fas fa-vr-cardboard"></i>
+                <span>View Tour</span>
+              </a>
+            </div>
+          `;
+          attractionsGrid.appendChild(attractionCard);
+        });
+      } else {
+        window.location.href = 'dashboard.html';
+      }
+    }
+    
+    // Scroll to top function
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+    
+    // Back to top button visibility
+    window.addEventListener('scroll', function() {
+      const backToTop = document.querySelector('.back-to-top');
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('active');
+      } else {
+        backToTop.classList.remove('active');
+      }
+    });
+    
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      loadGovernorateData();
+      
+      // Check if user is logged in
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (!currentUser) {
+        window.location.href = 'login.html';
+      } else {
+        // Update user welcome message
+        document.getElementById('userName').textContent = `Welcome, ${currentUser.firstName}`;
+        document.getElementById('userAvatar').textContent = 
+          (currentUser.firstName.charAt(0) + (currentUser.lastName?.charAt(0) || '').toUpperCase());
+      }
+      
+      // Logout functionality
+      document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      });
+    });
+
+    // Add this to governorate.html before closing script tag
+
+    // Tour Modal Functionality
+    function initTourModal() {
+      const tourModal = document.getElementById('tourModal');
+      const tourModalContent = document.querySelector('.tour-modal-content');
+      const closeTourModal = document.getElementById('closeTourModal');
+      const tourModalImage = document.getElementById('tourModalImage');
+      const tourEmbedContainer = document.getElementById('tourEmbedContainer');
+      const tourModalTitle = document.getElementById('tourModalTitle');
+      const tourModalDescription = document.getElementById('tourModalDescription');
+      const tourInfoList = document.getElementById('tourInfoList');
+      const tourPrice = document.getElementById('tourPrice');
+      const tourThumbnails = document.getElementById('tourThumbnails');
+      const tourModalPrev = document.getElementById('tourModalPrev');
+      const tourModalNext = document.getElementById('tourModalNext');
+      const startVirtualTour = document.getElementById('startVirtualTour');
+
+      let currentTour = null;
+      let currentImageIndex = 0;
+
+      function resetTourModal() {
+        tourEmbedContainer.innerHTML = '';
+        tourModalImage.src = '';
+        tourModalImage.style.display = 'block';
+        tourEmbedContainer.style.display = 'none';
+        currentTour = null;
+        currentImageIndex = 0;
+      }
+
+      // Handle View Tour button clicks
+      document.addEventListener('click', function(e) {
+        const viewTourBtn = e.target.closest('.view-tour-btn');
+        if (viewTourBtn) {
+          e.preventDefault();
+          resetTourModal();
+          
+          const attraction = JSON.parse(viewTourBtn.getAttribute('data-attraction'));
+          openTourModal(attraction);
+        }
+      });
+
+      function openTourModal(attraction) {
+        if (!attraction.tourData) {
+          attraction.tourData = {
+            images: [attraction.image],
+            info: [],
+            price: 0,
+            virtualTour: null
+          };
+        }
+
+        currentTour = attraction.tourData;
+        
+        // تحديث محتوى النافذة
+        document.getElementById('tourModalTitle').textContent = attraction.name;
+        document.getElementById('tourModalDescription').textContent = attraction.description;
+        
+        // عرض الصور
+        const thumbnailsContainer = document.getElementById('tourThumbnails');
+        thumbnailsContainer.innerHTML = currentTour.images.map((img, index) => 
+          `<img src="${img}" class="tour-modal-thumbnail ${index === 0 ? 'active' : ''}">`
+        ).join('');
+        
+        // تحديث الصورة الرئيسية
+        updateTourImage();
+        
+        // عرض معلومات الجولة
+        const infoList = document.getElementById('tourInfoList');
+        infoList.innerHTML = currentTour.info.map(item => 
+          `<li><i class="${item.icon}"></i><span>${item.text}</span></li>`
+        ).join('');
+        
+        // عرض السعر
+        document.getElementById('tourPrice').textContent = `Average Price: $${currentTour.price}`;
+        
+        // ضبط زر الجولة الافتراضية
+        const startVirtualTour = document.getElementById('startVirtualTour');
+        if (currentTour.virtualTour) {
+          startVirtualTour.style.display = 'inline-flex';
+          startVirtualTour.onclick = function(e) {
+            e.preventDefault();
+            document.getElementById('tourModalImage').style.display = 'none';
+            const embedContainer = document.getElementById('tourEmbedContainer');
+            embedContainer.innerHTML = `<iframe src="${currentTour.virtualTour}" frameborder="0" allowfullscreen></iframe>`;
+            embedContainer.style.display = 'block';
+          };
+        } else {
+          startVirtualTour.style.display = 'none';
+        }
+        
+        // عرض النافذة المنبثقة
+        document.getElementById('tourModal').style.display = 'flex';
+      }
+
+      function updateTourImage() {
+        if (!currentTour || !currentTour.images.length) return;
+        const imgElement = document.getElementById('tourModalImage');
+        imgElement.src = currentTour.images[currentImageIndex];
+        imgElement.style.display = 'block';
+        document.getElementById('tourEmbedContainer').style.display = 'none';
+        
+        // تحديث الصور المصغرة النشطة
+        document.querySelectorAll('.tour-modal-thumbnail').forEach((thumb, index) => {
+          thumb.classList.toggle('active', index === currentImageIndex);
+        });
+      }
+
+      // Navigation buttons
+      // tourModalPrev.addEventListener('click', () => {
+      //   if (currentTour) {
+      //     // For demo, we only have one image so this will just loop
+      //     currentImageIndex = (currentImageIndex - 1 + 1) % 1;
+      //     updateTourImage();
+      //   }
+      // });
+
+
+
+      // tourModalNext.addEventListener('click', () => {
+      //   if (currentTour) {
+      //     // For demo, we only have one image so this will just loop
+      //     currentImageIndex = (currentImageIndex + 1) % 1;
+      //     updateTourImage();
+      //   }
+      // });
+
+      tourModalPrev.addEventListener('click', () => {
+        if (currentTour) {
+         currentImageIndex = (currentImageIndex - 1 + currentTour.images.length) % currentTour.images.length;
+         updateTourImage();
+        }
+      });
+
+      tourModalNext.addEventListener('click', () => {
+        if (currentTour) {
+         currentImageIndex = (currentImageIndex + 1) % currentTour.images.length;
+         updateTourImage();
+        }
+      });
+
+
+
+
+      // Close modal handlers
+      closeTourModal.addEventListener('click', closeModal);
+      tourModal.addEventListener('click', (e) => {
+        if (e.target === tourModal) closeModal();
+      });
+
+      function closeModal() {
+        tourModal.style.display = 'none';
+        resetTourModal();
+      }
+    }
+
+    // Initialize tour modal when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      initTourModal();
+    });
+  
+    document.addEventListener('DOMContentLoaded', function () {
+    const bookNowBtn = document.getElementById('bookNowBtn');
+
+    if (bookNowBtn) {
+      bookNowBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.location.href = 'payment.html';
+      });
+    } else {
+      console.error("زر Book Now غير موجود في الصفحة.");
+    }
+  });
+  const bookingData = {
+  tourName: selectedTour.name,   // اسم الجولة
+  price: selectedTour.price,
+  images: selectedTour.images,
+  virtualTourLink: selectedTour.virtualTourLink  // لو عندك رابط الجولة الافتراضية
+};
+
+localStorage.setItem('currentBooking', JSON.stringify(bookingData));
+document.getElementById('startVirtualTour').addEventListener('click', function(e) {
+  e.preventDefault();
+
+  const bookingData = JSON.parse(localStorage.getItem('currentBooking'));
+
+  if (!bookingData || !bookingData.tourName) {
+    alert("No tour selected.");
+    return;
+  }
+
+  const paymentStatus = localStorage.getItem(`paymentCompleted_${bookingData.tourName}`);
+
+  if (paymentStatus === 'true') {
+    // يفتح الجولة الافتراضية لو موجودة
+    if (bookingData.virtualTourLink) {
+      window.location.href = bookingData.virtualTourLink;
+    } else {
+      alert("No virtual tour link available.");
+    }
+  } else {
+    alert('You need to complete the payment before starting the virtual tour.');
+  }
+});
+// مثال عند النقر على زر الحجز
+function bookTour(tourName, guests) {
+  localStorage.setItem('currentBooking', JSON.stringify({
+    tourName: tourName,
+    guests: guests,
+    image: 'tour-image.jpg'
+  }));
+  window.location.href = 'payment.html';
+}
+  </script>  
+</body>
+</html>

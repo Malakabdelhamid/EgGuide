@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EgGuide - Auth</title>
+  <link rel="icon" type="image/png" href="E:\egpr\updates\logoo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #ff6600;
+      --primary-hover: #e65c00;
+      --secondary-color: #333;
+      --light-gray: #f5f5f5;
+      --medium-gray: #e0e0e0;
+      --dark-gray: #555;
+      --error-color: #e74c3c;
+      --success-color: #2ecc71;
+      --dark-bg: #222;
+      --white: #fff;
+      --text-color: #444;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--light-gray);
+      color: var(--secondary-color);
+      line-height: 1.6;
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      padding: 15px 5%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .navbar .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .navbar .help-button {
+      font-size: 1rem;
+      text-decoration: none;
+      color: var(--primary-color);
+      font-weight: 600;
+      background-color: transparent;
+      border: 2px solid var(--primary-color);
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+    
+    .navbar .help-button:hover {
+      background-color: var(--primary-color);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Language Switcher */
+    .language-switcher {
+      position: relative;
+      margin-right: 15px;
+    }
+    
+    .language-btn {
+      background: none;
+      border: 1px solid #ddd;
+      color: var(--text-color);
+      padding: 8px 15px;
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+    
+    .language-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+    
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: var(--white);
+      min-width: 160px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .language-switcher:hover .dropdown-content {
+      display: block;
+    }
+    
+    .dropdown-content a {
+      color: var(--text-color);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    
+    .dropdown-content a:hover {
+      background-color: var(--light-gray);
+      color: var(--primary-color);
+    }
+    
+    .auth-header {
+      background: linear-gradient(135deg, #ff9a44 0%, var(--primary-color) 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      margin-bottom: 40px;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    }
+    
+    .auth-header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      animation: fadeInDown 0.8s ease;
+    }
+    
+    .auth-header p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 15px auto 0;
+      opacity: 0.9;
+    }
+    
+    .auth-container {
+      width: 100%;
+      max-width: fit-content;
+      margin: 0 auto 60px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .form-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+      /* min-height: 750px; */  /* شيله أو علّق السطر */
+      width: 100%;
+      max-width: 500px; /* خلي دي تناسب العرض المطلوب */
+      margin: auto;     /* علشان يفضل في النص */
+    }
+
+    .form-container_in {
+      background-color: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+      /* min-height: 600px; */
+    }
+    
+    .form-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary-color), #ff9a44);
+    }
+    
+    h2 {
+      text-align: center;
+      color: var(--secondary-color);
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+      position: relative;
+    }
+    
+    h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--primary-color);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+    
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .form-row .input-container {
+      flex: 1;
+    }
+    
+    .input-container {
+      position: relative;
+    }
+    
+    .input-container label {
+      display: block;
+      font-weight: 600;
+      color: var(--dark-gray);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    
+    .input-container input, 
+    .input-container select {
+      width: 100%;
+      padding: 14px 15px;
+      border: 2px solid var(--medium-gray);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      background-color: var(--light-gray);
+    }
+    
+    .input-container input:focus, 
+    .input-container select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.2);
+      outline: none;
+      background-color: white;
+    }
+    
+    .input-container .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 40px;
+      cursor: pointer;
+      color: var(--dark-gray);
+    }
+    
+    .auth-btn {
+      width: 100%;
+      padding: 15px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+    
+    .auth-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+    }
+    
+    .auth-btn:active {
+      transform: translateY(-1px);
+    }
+    
+    .toggle-links {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 0.95rem;
+    }
+    
+    .toggle-links a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 5px;
+      transition: all 0.3s;
+      position: relative;
+    }
+    
+    .toggle-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary-color);
+      transition: width 0.3s;
+    }
+    
+    .toggle-links a:hover::after {
+      width: 100%;
+    }
+    
+    .error-message {
+      color: var(--error-color);
+      font-size: 0.85rem;
+      margin-top: 5px;
+      display: block;
+      animation: shake 0.3s ease;
+    }
+    
+    .success-message {
+      color: var(--success-color);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      text-align: center;
+      display: block;
+    }
+    
+    /* Animation for form switching */
+    .form-switch {
+      position: relative;
+    }
+    
+    .form-page {
+      display: none;
+    }
+
+    .form-page.active {
+      display: block;
+    }
+    
+    
+    .form-page.inactive {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-20px);
+    }
+    
+    /* Footer Styles - Updated to match previous page */
+    .footer {
+      background-color: var(--dark-bg);
+      color: var(--white);
+      padding: 60px 5% 30px;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-column h3 {
+      color: var(--white);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary-color);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      color: var(--white);
+      background-color: rgba(255, 255, 255, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    
+    /* Custom alert style */
+    .custom-alert {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--success-color);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      z-index: 1001;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideDown 0.5s ease, fadeOut 0.5s ease 2.5s forwards;
+    }
+    
+    .custom-alert.error {
+      background-color: var(--error-color);
+    }
+    
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background-color: var(--primary-color);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      z-index: 999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-3px);
+    }
+    
+    @keyframes slideDown {
+      from { top: -50px; opacity: 0; }
+      to { top: 20px; opacity: 1; }
+    }
+    
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    
+    /* RTL Support */
+    [dir="rtl"] {
+      direction: rtl;
+      text-align: right;
+    }
+    
+    [dir="rtl"] .navbar {
+      flex-direction: row-reverse;
+    }
+    
+    [dir="rtl"] .form-row {
+      flex-direction: row-reverse;
+    }
+    
+    [dir="rtl"] .toggle-links a {
+      margin-left: 0;
+      margin-right: 5px;
+    }
+    
+    [dir="rtl"] .input-container .password-toggle {
+      right: auto;
+      left: 15px;
+    }
+    
+    [dir="rtl"] .footer-links a i {
+      transform: rotate(180deg);
+    }
+
+    [dir="rtl"] .dropdown-content {
+      right: auto;
+      left: 0;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+      }
+      
+      .auth-header {
+        padding: 40px 20px;
+        clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+      }
+      
+      .auth-header h1 {
+        font-size: 2rem;
+      }
+      
+      .form-container {
+        padding: 30px 20px;
+      }
+      
+      #signUpPage {
+        min-height: 800px;
+      }
+      
+      #signInPage {
+        min-height: 650px;
+      }
+      
+      .form-row {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .navbar .logo {
+        font-size: 1.5rem;
+      }
+      
+      .auth-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .auth-header p {
+        font-size: 1rem;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      #signUpPage {
+        min-height: 850px;
+      }
+      
+      .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">𓅓 EgGuide</div>
+    <div style="display: flex; align-items: center;">
+      <div class="language-switcher">
+        <button class="language-btn">
+          <i class="fas fa-globe"></i>
+          <span data-translate="languageName">English</span>
+        </button>
+        <div class="dropdown-content">
+          <a href="#" onclick="changeLanguage('en')">
+            <i class="fas fa-language"></i>
+            <span>English</span>
+          </a>
+          <a href="#" onclick="changeLanguage('ar')">
+            <i class="fas fa-language"></i>
+            <span>العربية</span>
+          </a>
+          <a href="#" onclick="changeLanguage('es')">
+            <i class="fas fa-language"></i>
+            <span>Español</span>
+          </a>
+          <a href="#" onclick="changeLanguage('fr')">
+            <i class="fas fa-language"></i>
+            <span>Français</span>
+          </a>
+          <a href="#" onclick="changeLanguage('de')">
+            <i class="fas fa-language"></i>
+            <span>Deutsch</span>
+          </a>
+        </div>
+      </div>
+      <a href="contact.html" class="help-button" data-translate="help">Help</a>
+    </div>
+  </div>
+  
+  <!-- Header -->
+  <header class="auth-header">
+    <h1 data-translate="welcome">Welcome to EgGuide</h1>
+    <p data-translate="description">Join us on a journey to discover Egypt's most famous landmarks using virtual reality</p>
+  </header>
+  
+  <!-- Auth Container -->
+  <div class="auth-container">
+    <div class="form-container">
+      <div class="form-switch">
+        <!-- Sign Up Form -->
+        <div id="signUpPage" class="form-page">
+          <h2 data-translate="createAccount">Create Account</h2>
+          <form id="signUpForm" class="auth-form">
+            <div class="form-row">
+              <div class="input-container">
+                <label for="firstName" data-translate="firstName">First Name</label>
+                <input type="text" id="firstName" required data-translate-placeholder="enterFirstName" placeholder="Enter your first name">
+              </div>
+              <div class="input-container">
+                <label for="lastName" data-translate="lastName">Last Name</label>
+                <input type="text" id="lastName" required data-translate-placeholder="enterLastName" placeholder="Enter your last name">
+              </div>
+            </div>
+            
+            <div class="input-container">
+              <label for="country" data-translate="country">Country</label>
+              <select id="country" required>
+                <option value="" disabled selected data-translate="selectCountry">Select your country</option>
+                <option value="Germany">Germany</option>
+                <option value="France">France</option>
+                <option value="Italy">Italy</option>
+                <option value="Spain">Spain</option>
+                <option value="Sweden">Sweden</option>
+                <option value="Netherlands">Netherlands</option>
+                <option value="Norway">Norway</option>
+                <option value="Poland">Poland</option>
+                <option value="Greece">Greece</option>
+                <option value="Austria">Austria</option>
+              </select>
+            </div>
+
+            <div class="input-container">
+              <label for="signupPhone" data-translate="phone">Phone Number</label>
+              <input type="tel" id="signupPhone" required data-translate-placeholder="enterPhone" placeholder="Enter your phone number">
+            </div>
+          
+            <div class="input-container">
+              <label for="signupAge" data-translate="age">Age</label>
+              <input type="number" id="signupAge" required min="10" max="100" data-translate-placeholder="enterAge" placeholder="Enter your age">
+            </div>
+
+            <div class="input-container">
+              <label for="signupEmail" data-translate="email">Email Address</label>
+              <input type="email" id="signupEmail" required data-translate-placeholder="enterEmail" placeholder="Enter your email">
+              <span id="emailError" class="error-message"></span>
+            </div>
+            
+            <div class="input-container">
+              <label for="signupPassword" data-translate="password">Password</label>
+              <input type="password" id="signupPassword" required data-translate-placeholder="createPassword" placeholder="Create a password">
+              <span class="password-toggle" onclick="togglePassword('signupPassword')">𓂀</span>
+              <span id="passwordError" class="error-message"></span>
+            </div>
+            
+            <div class="input-container">
+              <label for="confirmPassword" data-translate="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" required data-translate-placeholder="confirmPasswordPlaceholder" placeholder="Confirm your password">
+              <span class="password-toggle" onclick="togglePassword('confirmPassword')">𓂀</span>
+            </div>
+            
+            <button type="button" class="auth-btn" onclick="validateSignUp()" data-translate="signUp">Sign Up</button>
+            
+            <div class="toggle-links">
+              <span data-translate="haveAccount">Already have an account?</span>
+              <a href="#" id="toSignIn" data-translate="signInLink">Sign In</a>
+            </div>
+          </form>
+        </div>
+        
+        <!-- Sign In Form -->
+        <div id="signInPage" class="form-page active">
+          <h2 data-translate="signIn">Sign In</h2>
+          <form id="signInForm" class="auth-form">
+            <div class="input-container">
+              <label for="signinEmail" data-translate="email">Email Address</label>
+              <input type="email" id="signinEmail" required data-translate-placeholder="enterEmail" placeholder="Enter your email">
+            </div>
+            
+            <div class="input-container">
+              <label for="signinPassword" data-translate="password">Password</label>
+              <input type="password" id="signinPassword" required data-translate-placeholder="enterPassword" placeholder="Enter your password">
+              <span class="password-toggle" onclick="togglePassword('signinPassword')">𓂀</span>
+              <span id="signinError" class="error-message"></span>
+            </div>
+            
+            <button type="button" class="auth-btn" onclick="validateSignIn()" data-translate="signIn">Sign In</button>
+            
+            <div class="toggle-links">
+              <span data-translate="noAccount">Don't have an account?</span>
+              <a href="#" id="toSignUp" data-translate="signUpLink">Sign Up</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer - Updated to match previous page -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3 data-translate="aboutUs">About EgGuide</h3>
+        <p data-translate="aboutDesc">Bringing Egypt's rich history and culture to you through immersive virtual reality experiences.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3 data-translate="quickLinks">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#" data-translate="home"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="#" data-translate="tours"><i class="fas fa-chevron-right"></i> Virtual Tours</a></li>
+          <li><a href="#" data-translate="pricing"><i class="fas fa-chevron-right"></i> Pricing</a></li>
+          <li><a href="#" data-translate="blog"><i class="fas fa-chevron-right"></i> Blog</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3 data-translate="support">Support</h3>
+        <ul class="footer-links">
+          <li><a href="contact.html" data-translate="help"><i class="fas fa-chevron-right"></i> Help</a></li>
+          <li><a href="#" data-translate="contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+          <li><a href="#" data-translate="privacy"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="#" data-translate="terms"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; <span data-translate="year">2025</span> EgGuide | <span data-translate="virtualTourism">Virtual Tourism</span> | <span data-translate="rights">All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script>
+    // تخزين بيانات المستخدمين في Local Storage
+    let users = JSON.parse(localStorage.getItem('egguide_users')) || [];
+    
+    // ترجمات متعددة للغة
+    const translations = {
+      en: {
+        welcome: "Welcome to EgGuide",
+        description: "Join us on a journey to discover Egypt's most famous landmarks using virtual reality",
+        help: "Help",
+        createAccount: "Create Account",
+        firstName: "First Name",
+        enterFirstName: "Enter your first name",
+        lastName: "Last Name",
+        enterLastName: "Enter your last name",
+        country: "Country",
+        selectCountry: "Select your country",
+        phone: "Phone Number",
+        enterPhone: "Enter your phone number",
+        age: "Age",
+        enterAge: "Enter your age",
+        email: "Email Address",
+        enterEmail: "Enter your email",
+        password: "Password",
+        createPassword: "Create a password",
+        confirmPassword: "Confirm Password",
+        confirmPasswordPlaceholder: "Confirm your password",
+        signUp: "Sign Up",
+        haveAccount: "Already have an account?",
+        signInLink: "Sign In",
+        signIn: "Sign In",
+        enterPassword: "Enter your password",
+        noAccount: "Don't have an account?",
+        signUpLink: "Sign Up",
+        aboutUs: "About EgGuide",
+        aboutDesc: "Bringing Egypt's rich history and culture to you through immersive virtual reality experiences.",
+        quickLinks: "Quick Links",
+        home: "Home",
+        tours: "Virtual Tours",
+        pricing: "Pricing",
+        blog: "Blog",
+        support: "Support",
+        contact: "Contact Us",
+        privacy: "Privacy Policy",
+        terms: "Terms of Service",
+        year: "2025",
+        virtualTourism: "Virtual Tourism",
+        rights: "All Rights Reserved",
+        languageName: "English",
+        emailError: "Please enter a valid email address",
+        passwordError: "Password must be at least 8 characters with uppercase, lowercase and a number",
+        passwordMatchError: "Passwords do not match",
+        requiredFields: "Please fill in all required fields",
+        userExists: "User with this email already exists",
+        userNotFound: "User not found. Please check your email",
+        wrongPassword: "Incorrect password. Please try again",
+        signupSuccess: "Account created successfully!",
+        loginSuccess: "Login successful! Welcome back, "
+      },
+      ar: {
+        welcome: "مرحبًا بكم في إيج جايد",
+        description: "انضم إلينا في رحلة لاكتشاف أشهر المعالم المصرية باستخدام الواقع الافتراضي",
+        help: "مساعدة",
+        createAccount: "إنشاء حساب",
+        firstName: "الاسم الأول",
+        enterFirstName: "أدخل اسمك الأول",
+        lastName: "الاسم الأخير",
+        enterLastName: "أدخل اسمك الأخير",
+        country: "البلد",
+        selectCountry: "اختر بلدك",
+        phone: "رقم الهاتف",
+        enterPhone: "أدخل رقم هاتفك",
+        age: "العمر",
+        enterAge: "أدخل عمرك",
+        email: "البريد الإلكتروني",
+        enterEmail: "أدخل بريدك الإلكتروني",
+        password: "كلمة المرور",
+        createPassword: "إنشاء كلمة مرور",
+        confirmPassword: "تأكيد كلمة المرور",
+        confirmPasswordPlaceholder: "تأكيد كلمة المرور الخاصة بك",
+        signUp: "تسجيل",
+        haveAccount: "هل لديك حساب بالفعل؟",
+        signInLink: "تسجيل الدخول",
+        signIn: "تسجيل الدخول",
+        enterPassword: "أدخل كلمة المرور الخاصة بك",
+        noAccount: "ليس لديك حساب؟",
+        signUpLink: "تسجيل",
+        aboutUs: "عن إيج جايد",
+        aboutDesc: "نقدم لك التاريخ والثقافة الغنية لمصر من خلال تجارب الواقع الافتراضي الغامرة.",
+        quickLinks: "روابط سريعة",
+        home: "الرئيسية",
+        tours: "الجولات الافتراضية",
+        pricing: "الأسعار",
+        blog: "المدونة",
+        support: "الدعم",
+        contact: "اتصل بنا",
+        privacy: "سياسة الخصوصية",
+        terms: "شروط الخدمة",
+        year: "٢٠٢٥",
+        virtualTourism: "السياحة الافتراضية",
+        rights: "جميع الحقوق محفوظة",
+        languageName: "العربية",
+        emailError: "الرجاء إدخال عنوان بريد إلكتروني صحيح",
+        passwordError: "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل وتحتوي على حروف كبيرة وصغيرة وأرقام",
+        passwordMatchError: "كلمات المرور غير متطابقة",
+        requiredFields: "الرجاء ملء جميع الحقول المطلوبة",
+        userExists: "هذا البريد الإلكتروني مسجل بالفعل",
+        userNotFound: "المستخدم غير موجود. الرجاء التحقق من البريد الإلكتروني",
+        wrongPassword: "كلمة المرور غير صحيحة. الرجاء المحاولة مرة أخرى",
+        signupSuccess: "تم إنشاء الحساب بنجاح!",
+        loginSuccess: "تم تسجيل الدخول بنجاح! أهلاً بعودتك، "
+      }
+    };
+
+    // دالة تغيير اللغة
+    function changeLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      
+      // تحديث النصوص
+      const elements = document.querySelectorAll('[data-translate]');
+      elements.forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[lang][key]) {
+          element.textContent = translations[lang][key];
+        }
+      });
+      
+      // تحديث النصوص البديلة
+      const placeholderElements = document.querySelectorAll('[data-translate-placeholder]');
+      placeholderElements.forEach(element => {
+        const key = element.getAttribute('data-translate-placeholder');
+        if (translations[lang][key]) {
+          element.setAttribute('placeholder', translations[lang][key]);
+        }
+      });
+      
+      localStorage.setItem('preferredLanguage', lang);
+    }
+    
+    // دالة عرض الرسائل
+    function showAlert(message, isError = false) {
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `custom-alert ${isError ? 'error' : ''}`;
+      alertDiv.innerHTML = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        ${message}
+      `;
+      document.body.appendChild(alertDiv);
+      
+      setTimeout(() => {
+        alertDiv.remove();
+      }, 3000);
+    }
+    
+    // دالة تبديل عرض كلمة المرور
+    function togglePassword(id) {
+      const input = document.getElementById(id);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+    
+    // دالة التحقق من صحة الإيميل
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+    
+    // دالة التحقق من صحة كلمة المرور
+    function validatePassword(password) {
+      // على الأقل 8 أحرف، حرف كبير، حرف صغير، رقم
+      const re = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
+      return re.test(password);
+    }
+    
+    // دالة التحقق من التسجيل
+    function validateSignUp() {
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const country = document.getElementById('country').value;
+      const phone = document.getElementById('signupPhone').value.trim();
+      const age = document.getElementById('signupAge').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const userExists = users.some(user => user.email === email);
+      if (userExists) {
+      showAlert(translations[lang].userExists, true);
+      return;
+    }
+      const emailError = document.getElementById('emailError');
+      const passwordError = document.getElementById('passwordError');
+      
+      const lang = document.documentElement.lang || 'en';
+      
+      let isValid = true;
+      
+      // Reset errors
+      emailError.textContent = '';
+      passwordError.textContent = '';
+      
+      // Validate required fields
+      if (!firstName || !lastName || !country || !phone || !age) {
+        showAlert(translations[lang].requiredFields, true);
+        isValid = false;
+      }
+      
+      // Validate email
+      if (!validateEmail(email)) {
+        emailError.textContent = translations[lang].emailError;
+        isValid = false;
+      }
+      
+      // Validate password
+      if (!validatePassword(password)) {
+        passwordError.textContent = translations[lang].passwordError;
+        isValid = false;
+      }
+      
+      // Check password match
+      if (password !== confirmPassword) {
+        passwordError.textContent = passwordError.textContent 
+          ? passwordError.textContent + ' | ' + translations[lang].passwordMatchError 
+          : translations[lang].passwordMatchError;
+        isValid = false;
+      }
+      
+      if (isValid) {
+        signUp();
+      }
+    }
+    
+    // دالة التحقق من تسجيل الدخول
+    function validateSignIn() {
+      const email = document.getElementById('signinEmail').value.trim();
+      const password = document.getElementById('signinPassword').value;
+      const errorElement = document.getElementById('signinError');
+      
+      const lang = document.documentElement.lang || 'en';
+      
+      // Reset error
+      errorElement.textContent = '';
+      
+      // Validate email
+      if (!validateEmail(email)) {
+        errorElement.textContent = translations[lang].emailError;
+        return;
+      }
+      
+      // Check password
+      if (password.length < 6) {
+        errorElement.textContent = translations[lang].passwordError;
+        return;
+      }
+      
+      signIn();
+    }
+    
+    // دالة التسجيل
+    function signUp() {
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const country = document.getElementById('country').value;
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const phone = document.getElementById('signupPhone').value.trim();
+      const age = document.getElementById('signupAge').value.trim();
+
+      const lang = document.documentElement.lang || 'en';
+      
+      // التحقق من وجود المستخدم مسبقًا
+      const userExists = users.some(user => user.email === email);
+      if (userExists) {
+        document.getElementById('emailError').textContent = translations[lang].userExists;
+        showAlert(translations[lang].userExists, true);
+        return;
+      }
+      
+      // إنشاء مستخدم جديد مع جميع البيانات المطلوبة للبروفايل
+      const newUser = {
+        firstName,
+        lastName,
+        country,
+        phone,
+        age,
+        email,
+        password,
+        // إضافة بيانات إضافية قد تظهر في البروفايل
+        avatar: '', // يمكن إضافة صورة لاحقًا
+        bookings: [],
+        paymentMethods: []
+      };
+
+      // حفظ المستخدم في مصفوفة المستخدمين
+      users.push(newUser);
+      localStorage.setItem('egguide_users', JSON.stringify(users));
+      
+      // حفظ بيانات المستخدم الحالي
+      localStorage.setItem('currentUser', JSON.stringify(newUser));
+      
+      showAlert(translations[lang].signupSuccess);
+      
+      // توجيه المستخدم إلى صفحة البروفايل بعد التسجيل
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 200);
+    }
+    
+    // دالة تسجيل الدخول
+    function signIn() {
+    const email = document.getElementById('signinEmail').value.trim();
+    const password = document.getElementById('signinPassword').value;
+    const errorElement = document.getElementById('signinError');
+    
+    // تحديث بيانات المستخدمين من localStorage
+    users = JSON.parse(localStorage.getItem('egguide_users')) || [];
+    
+    const lang = document.documentElement.lang || 'en';
+    
+    const user = users.find(user => user.email === email);
+    
+    if (!user) {
+      errorElement.textContent = translations[lang].userNotFound;
+      showAlert(translations[lang].userNotFound, true);
+      return;
+    }
+    
+      
+       // التحقق من كلمة المرور المحدثة
+    if (user.password !== password) {
+      errorElement.textContent = translations[lang].wrongPassword;
+      showAlert(translations[lang].wrongPassword, true);
+      return;
+    }
+    
+    // حفظ بيانات المستخدم الحالي
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    
+    showAlert(translations[lang].loginSuccess + user.firstName);
+    
+    setTimeout(() => {
+      window.location.href = 'dashboard.html';
+    }, 200);
+  }
+    // تبديل بين نماذج التسجيل وتسجيل الدخول
+    document.addEventListener('DOMContentLoaded', function() {
+      const toSignUpLink = document.getElementById('toSignUp');
+      const toSignInLink = document.getElementById('toSignIn');
+      
+      toSignUpLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('signInPage').classList.remove('active');
+        document.getElementById('signInPage').classList.add('inactive');
+        document.getElementById('signUpPage').classList.remove('inactive');
+        document.getElementById('signUpPage').classList.add('active');
+        
+        // مسح رسائل الخطأ عند التبديل
+        document.getElementById('signinError').textContent = '';
+        document.getElementById('emailError').textContent = '';
+        document.getElementById('passwordError').textContent = '';
+      });
+      
+      toSignInLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('signUpPage').classList.remove('active');
+        document.getElementById('signUpPage').classList.add('inactive');
+        document.getElementById('signInPage').classList.remove('inactive');
+        document.getElementById('signInPage').classList.add('active');
+        
+        // مسح رسائل الخطأ عند التبديل
+        document.getElementById('signinError').textContent = '';
+        document.getElementById('emailError').textContent = '';
+        document.getElementById('passwordError').textContent = '';
+      });
+      
+      // Set preferred language on load
+      const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+      changeLanguage(savedLang);
+      
+      // Back to top button functionality
+      window.addEventListener('scroll', function() {
+        const backToTop = document.querySelector('.back-to-top');
+        if (window.pageYOffset > 300) {
+          backToTop.classList.add('active');
+        } else {
+          backToTop.classList.remove('active');
+        }
+      });
+    });
+    
+    // دالة التمرير إلى الأعلى
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+</script>
+</body>
+</html>

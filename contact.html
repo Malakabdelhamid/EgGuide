@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - EgGuide</title>
+  <link rel="icon" type="image/png" href="E:\egpr\updates\logoo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #ff6600;
+      --primary-hover: #e65c00;
+      --secondary-color: #333;
+      --light-gray: #f5f5f5;
+      --dark-bg: #222;
+      --white: #fff;
+      --text-color: #444;
+      --text-light: #777;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light-gray);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--white);
+      padding: 15px 5%;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      text-decoration: none;
+    }
+    
+    .logo i {
+      color: var(--primary-color);
+    }
+    
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    /* Language Switcher */
+    .language-switcher {
+      position: relative;
+    }
+    
+    .language-btn {
+      background: none;
+      border: 1px solid #ddd;
+      color: var(--text-color);
+      padding: 8px 15px;
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+    
+    .language-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+    
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: var(--white);
+      min-width: 160px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .language-switcher:hover .dropdown-content {
+      display: block;
+    }
+    
+    .dropdown-content a {
+      color: var(--text-color);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    
+    .dropdown-content a:hover {
+      background-color: var(--light-gray);
+      color: var(--primary-color);
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      gap: 8px;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border: 2px solid var(--primary-color);
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+    }
+    
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+    
+    .btn-outline:hover {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+    
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    /* Section Titles */
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--secondary-color);
+      margin-bottom: 30px;
+      position: relative;
+      padding-bottom: 15px;
+      text-align: center;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--primary-color);
+      border-radius: 2px;
+    }
+    
+    /* FAQ Section */
+    .faq-section {
+      background-color: var(--white);
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 40px;
+    }
+    
+    .faq-section h2 {
+      font-size: 1.8rem;
+      color: var(--secondary-color);
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    
+    .faq-item {
+      margin-bottom: 25px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 20px;
+    }
+    
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    
+    .faq-item h3 {
+      font-size: 1.3rem;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .faq-item h3 i {
+      margin-right: 10px;
+    }
+    
+    .faq-item p {
+      color: var(--text-light);
+      margin-left: 30px;
+    }
+    
+    /* Help Center Button */
+    .help-center-btn {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 40px;
+      padding: 12px 30px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      text-align: center;
+    }
+    
+    .help-center-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+    }
+    
+    /* Contact Form */
+    .contact-form {
+      background-color: var(--white);
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--secondary-color);
+      margin-bottom: 10px;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary-color);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.2);
+    }
+    
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+    
+    .submit-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 20px;
+    }
+    
+    .submit-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+    }
+    
+    /* Success Message */
+    .success-message {
+      display: none;
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      animation: fadeIn 0.5s;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: var(--dark-bg);
+      color: var(--white);
+      padding: 60px 5% 30px;
+      margin-top: 60px;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-column h3 {
+      color: var(--white);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary-color);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      color: var(--white);
+      background-color: rgba(255, 255, 255, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .faq-section,
+      .contact-form {
+        padding: 25px;
+      }
+      
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+      }
+      
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .faq-item h3 {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span>𓅓 EgGuide</span>
+    </a>
+    
+    <div class="nav-links">
+      <div class="language-switcher">
+        <button class="language-btn">
+          <i class="fas fa-globe"></i>
+          <span data-translate="languageName">English</span>
+        </button>
+        <div class="dropdown-content">
+          <a href="#" onclick="changeLanguage('en')">
+            <i class="fas fa-language"></i>
+            <span>English</span>
+          </a>
+          <a href="#" onclick="changeLanguage('ar')">
+            <i class="fas fa-language"></i>
+            <span>العربية</span>
+          </a>
+          <a href="#" onclick="changeLanguage('es')">
+            <i class="fas fa-language"></i>
+            <span>Español</span>
+          </a>
+          <a href="#" onclick="changeLanguage('fr')">
+            <i class="fas fa-language"></i>
+            <span>Français</span>
+          </a>
+          <a href="#" onclick="changeLanguage('de')">
+            <i class="fas fa-language"></i>
+            <span>Deutsch</span>
+          </a>
+        </div>
+      </div>
+      
+      <a href="login.html" class="btn btn-primary" data-translate="login">
+        <i class="fas fa-sign-in-alt"></i>
+        <span>Login</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="section-title" data-translate="contactTitle">Contact Us</h1>
+    
+    <!-- FAQ Section -->
+    <div class="faq-section">
+      <h2><i class="fas fa-question-circle"></i> <span data-translate="faqTitle">Frequently Asked Questions</span></h2>
+      
+      <div class="faq-item">
+        <h3><i class="fas fa-play"></i> <span data-translate="faq1">How do I start a virtual tour?</span></h3>
+        <p data-translate="faq1Answer">Simply sign in to your account and select your desired tour from our extensive collection on the homepage. You can browse by location, historical period, or popularity.</p>
+      </div>
+      
+      <div class="faq-item">
+        <h3><i class="fas fa-mobile-alt"></i> <span data-translate="faq2">Is there a mobile version?</span></h3>
+        <p data-translate="faq2Answer">Yes, EgGuide is fully responsive and works perfectly on both desktop and mobile devices. For the best VR experience, we recommend using our mobile app with a VR headset.</p>
+      </div>
+      
+      <div class="faq-item">
+        <h3><i class="fas fa-headset"></i> <span data-translate="faq3">How do I contact support?</span></h3>
+        <p data-translate="faq3Answer">Our support team is available 24/7. You can contact us via email at support@egguide.com, through our live chat feature, or by filling out the contact form below.</p>
+      </div>
+    </div>
+    
+    <a href="helpcenter.html" class="help-center-btn" data-translate="helpCenterBtn">
+      <i class="fas fa-life-ring"></i> <span>Visit Help Center</span>
+    </a>
+    
+    <!-- Contact Form -->
+    <div class="contact-form">
+      <h2 class="section-title" data-translate="messageTitle">Send Us a Message</h2>
+      
+      <div class="success-message" id="successMessage" data-translate="successMessage">
+        <i class="fas fa-check-circle"></i> <span>Your message has been sent successfully! We'll get back to you soon.</span>
+      </div>
+      
+      <form action="submit-form.php" method="POST" onsubmit="event.preventDefault(); showSuccessMessage();">
+        <div class="form-group">
+          <label for="name" data-translate="nameLabel">Your Name</label>
+          <input type="text" id="name" name="name" required data-translate="namePlaceholder" placeholder="Enter your full name">
+        </div>
+        
+        <div class="form-group">
+          <label for="email" data-translate="emailLabel">Email Address</label>
+          <input type="email" id="email" name="email" required data-translate="emailPlaceholder" placeholder="Enter your email address">
+        </div>
+        
+        <div class="form-group">
+          <label for="topic" data-translate="topicLabel">What can we help you with?</label>
+          <select id="topic" name="topic" required>
+            <option value="" disabled selected data-translate="selectTopic">Select a topic</option>
+            <option value="technical" data-translate="techSupport">Technical Support</option>
+            <option value="account" data-translate="accountIssues">Account Issues</option>
+            <option value="tours" data-translate="tourInfo">Tour Information</option>
+            <option value="feedback" data-translate="feedback">Feedback & Suggestions</option>
+            <option value="other" data-translate="other">Other</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="message" data-translate="messageLabel">Your Message</label>
+          <textarea id="message" name="message" required data-translate="messagePlaceholder" placeholder="Please describe your question or issue in detail"></textarea>
+        </div>
+        
+        <button type="submit" class="submit-btn" data-translate="sendBtn">
+          <i class="fas fa-paper-plane"></i> <span>Send Message</span>
+        </button>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3 data-translate="about">About EgGuide</h3>
+        <p data-translate="aboutDesc">Bringing Egypt's rich history and culture to you through immersive virtual reality experiences.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3 data-translate="quickLinks">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html" data-translate="home"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="tours.html" data-translate="tours"><i class="fas fa-chevron-right"></i> Virtual Tours</a></li>
+          <li><a href="pricing.html" data-translate="pricing"><i class="fas fa-chevron-right"></i> Pricing</a></li>
+          <li><a href="blog.html" data-translate="blog"><i class="fas fa-chevron-right"></i> Blog</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3 data-translate="support">Support</h3>
+        <ul class="footer-links">
+          <li><a href="faq.html" data-translate="faq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          <li><a href="contact.html" data-translate="contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+          <li><a href="privacy.html" data-translate="privacy"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="terms.html" data-translate="terms"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; <span data-translate="year">2025</span> EgGuide. <span data-translate="rights">All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // Translations
+    const translations = {
+      en: {
+        contactTitle: "Contact Us",
+        faqTitle: "Frequently Asked Questions",
+        faq1: "How do I start a virtual tour?",
+        faq1Answer: "Simply sign in to your account and select your desired tour from our extensive collection on the homepage. You can browse by location, historical period, or popularity.",
+        faq2: "Is there a mobile version?",
+        faq2Answer: "Yes, EgGuide is fully responsive and works perfectly on both desktop and mobile devices. For the best VR experience, we recommend using our mobile app with a VR headset.",
+        faq3: "How do I contact support?",
+        faq3Answer: "Our support team is available 24/7. You can contact us via email at support@egguide.com, through our live chat feature, or by filling out the contact form below.",
+        helpCenterBtn: "Visit Help Center",
+        messageTitle: "Send Us a Message",
+        nameLabel: "Your Name",
+        namePlaceholder: "Enter your full name",
+        emailLabel: "Email Address",
+        emailPlaceholder: "Enter your email address",
+        topicLabel: "What can we help you with?",
+        selectTopic: "Select a topic",
+        techSupport: "Technical Support",
+        accountIssues: "Account Issues",
+        tourInfo: "Tour Information",
+        feedback: "Feedback & Suggestions",
+        other: "Other",
+        messageLabel: "Your Message",
+        messagePlaceholder: "Please describe your question or issue in detail",
+        sendBtn: "Send Message",
+        successMessage: "Your message has been sent successfully! We'll get back to you soon.",
+        about: "About EgGuide",
+        aboutDesc: "Bringing Egypt's rich history and culture to you through immersive virtual reality experiences.",
+        quickLinks: "Quick Links",
+        home: "Home",
+        tours: "Virtual Tours",
+        pricing: "Pricing",
+        blog: "Blog",
+        support: "Support",
+        faq: "FAQ",
+        contact: "Contact Us",
+        privacy: "Privacy Policy",
+        terms: "Terms of Service",
+        year: "2025",
+        rights: "All Rights Reserved",
+        languageName: "English",
+        login: "Login"
+      },
+      ar: {
+        contactTitle: "اتصل بنا",
+        faqTitle: "أسئلة شائعة",
+        faq1: "كيف أبدأ جولة افتراضية؟",
+        faq1Answer: "ما عليك سوى تسجيل الدخول إلى حسابك واختيار الجولة التي تريدها من مجموعتنا الواسعة على الصفحة الرئيسية. يمكنك التصفح حسب الموقع أو الفترة التاريخية أو الشعبية.",
+        faq2: "هل هناك نسخة محمولة؟",
+        faq2Answer: "نعم، يعمل EgGuide بشكل كامل على أجهزة الكمبيوتر المكتبية والأجهزة المحمولة. للحصول على أفضل تجربة VR، نوصي باستخدام تطبيقنا المحمول مع سماعة VR.",
+        faq3: "كيف يمكنني الاتصال بالدعم؟",
+        faq3Answer: "فريق الدعم لدينا متاح على مدار الساعة. يمكنك الاتصال بنا عبر البريد الإلكتروني على support@egguide.com، أو من خلال ميزة الدردشة الحية، أو عن طريق ملء نموذج الاتصال أدناه.",
+        helpCenterBtn: "زيارة مركز المساعدة",
+        messageTitle: "أرسل لنا رسالة",
+        nameLabel: "اسمك",
+        namePlaceholder: "أدخل اسمك الكامل",
+        emailLabel: "عنوان البريد الإلكتروني",
+        emailPlaceholder: "أدخل عنوان بريدك الإلكتروني",
+        topicLabel: "كيف يمكننا مساعدتك؟",
+        selectTopic: "اختر موضوعًا",
+        techSupport: "الدعم الفني",
+        accountIssues: "مشاكل الحساب",
+        tourInfo: "معلومات الجولة",
+        feedback: "ملاحظات واقتراحات",
+        other: "أخرى",
+        messageLabel: "رسالتك",
+        messagePlaceholder: "يرجى وصف سؤالك أو مشكلتك بالتفصيل",
+        sendBtn: "إرسال الرسالة",
+        successMessage: "تم إرسال رسالتك بنجاح! سنتواصل معك قريبًا.",
+        about: "حول EgGuide",
+        aboutDesc: "نقدم لك التاريخ والثقافة الغنية لمصر من خلال تجارب الواقع الافتراضي الغامرة.",
+        quickLinks: "روابط سريعة",
+        home: "الرئيسية",
+        tours: "الجولات الافتراضية",
+        pricing: "الأسعار",
+        blog: "المدونة",
+        support: "الدعم",
+        faq: "الأسئلة الشائعة",
+        contact: "اتصل بنا",
+        privacy: "سياسة الخصوصية",
+        terms: "شروط الخدمة",
+        year: "٢٠٢٥",
+        rights: "جميع الحقوق محفوظة",
+        languageName: "العربية",
+        login: "تسجيل الدخول"
+      },
+      es: {
+        contactTitle: "Contáctenos",
+        faqTitle: "Preguntas frecuentes",
+        faq1: "¿Cómo inicio un tour virtual?",
+        faq1Answer: "Simplemente inicie sesión en su cuenta y seleccione el tour que desee de nuestra extensa colección en la página de inicio. Puede navegar por ubicación, período histórico o popularidad.",
+        faq2: "¿Hay una versión móvil?",
+        faq2Answer: "Sí, EgGuide es completamente adaptable y funciona perfectamente tanto en dispositivos de escritorio como móviles. Para la mejor experiencia de VR, recomendamos usar nuestra aplicación móvil con un visor VR.",
+        faq3: "¿Cómo contacto al soporte?",
+        faq3Answer: "Nuestro equipo de soporte está disponible 24/7. Puede contactarnos por correo electrónico a support@egguide.com, a través de nuestra función de chat en vivo o completando el formulario de contacto a continuación.",
+        helpCenterBtn: "Visitar el Centro de ayuda",
+        messageTitle: "Envíenos un mensaje",
+        nameLabel: "Su nombre",
+        namePlaceholder: "Ingrese su nombre completo",
+        emailLabel: "Dirección de correo electrónico",
+        emailPlaceholder: "Ingrese su dirección de correo electrónico",
+        topicLabel: "¿Con qué podemos ayudarle?",
+        selectTopic: "Seleccione un tema",
+        techSupport: "Soporte técnico",
+        accountIssues: "Problemas de cuenta",
+        tourInfo: "Información del tour",
+        feedback: "Comentarios y sugerencias",
+        other: "Otro",
+        messageLabel: "Su mensaje",
+        messagePlaceholder: "Describa su pregunta o problema en detalle",
+        sendBtn: "Enviar mensaje",
+        successMessage: "¡Tu mensaje ha sido enviado con éxito! Nos pondremos en contacto contigo pronto.",
+        about: "Acerca de EgGuide",
+        aboutDesc: "Llevándote la rica historia y cultura de Egipto a través de experiencias inmersivas de realidad virtual.",
+        quickLinks: "Enlaces rápidos",
+        home: "Inicio",
+        tours: "Tours virtuales",
+        pricing: "Precios",
+        blog: "Blog",
+        support: "Soporte",
+        faq: "Preguntas frecuentes",
+        contact: "Contáctenos",
+        privacy: "Política de privacidad",
+        terms: "Términos de servicio",
+        year: "2025",
+        rights: "Todos los derechos reservados",
+        languageName: "Español",
+        login: "Iniciar sesión"
+      },
+      fr: {
+        contactTitle: "Contactez-nous",
+        faqTitle: "Questions fréquemment posées",
+        faq1: "Comment commencer une visite virtuelle ?",
+        faq1Answer: "Connectez-vous simplement à votre compte et sélectionnez la visite de votre choix dans notre vaste collection sur la page d'accueil. Vous pouvez parcourir par lieu, période historique ou popularité.",
+        faq2: "Existe-t-il une version mobile ?",
+        faq2Answer: "Oui, EgGuide est entièrement réactif et fonctionne parfaitement sur les appareils de bureau et mobiles. Pour la meilleure expérience VR, nous recommandons d'utiliser notre application mobile avec un casque VR.",
+        faq3: "Comment contacter le support ?",
+        faq3Answer: "Notre équipe de support est disponible 24h/24 et 7j/7. Vous pouvez nous contacter par e-mail à support@egguide.com, via notre fonction de chat en direct ou en remplissant le formulaire de contact ci-dessous.",
+        helpCenterBtn: "Visiter le centre d'aide",
+        messageTitle: "Envoyez-nous un message",
+        nameLabel: "Votre nom",
+        namePlaceholder: "Entrez votre nom complet",
+        emailLabel: "Adresse e-mail",
+        emailPlaceholder: "Entrez votre adresse e-mail",
+        topicLabel: "Comment pouvons-nous vous aider ?",
+        selectTopic: "Sélectionnez un sujet",
+        techSupport: "Support technique",
+        accountIssues: "Problèmes de compte",
+        tourInfo: "Informations sur les visites",
+        feedback: "Commentaires et suggestions",
+        other: "Autre",
+        messageLabel: "Votre message",
+        messagePlaceholder: "Veuillez décrire votre question ou problème en détail",
+        sendBtn: "Envoyer le message",
+        successMessage: "Votre message a été envoyé avec succès! Nous vous contacterons bientôt.",
+        about: "À propos d'EgGuide",
+        aboutDesc: "Faire découvrir l'histoire et la culture riches de l'Égypte à travers des expériences immersives de réalité virtuelle.",
+        quickLinks: "Liens rapides",
+        home: "Accueil",
+        tours: "Visites virtuelles",
+        pricing: "Tarifs",
+        blog: "Blog",
+        support: "Support",
+        faq: "FAQ",
+        contact: "Contactez-nous",
+        privacy: "Politique de confidentialité",
+        terms: "Conditions d'utilisation",
+        year: "2025",
+        rights: "Tous droits réservés",
+        languageName: "Français",
+        login: "Connexion"
+      },
+      de: {
+        contactTitle: "Kontaktieren Sie uns",
+        faqTitle: "Häufig gestellte Fragen",
+        faq1: "Wie starte ich eine virtuelle Tour?",
+        faq1Answer: "Melden Sie sich einfach in Ihrem Konto an und wählen Sie Ihre gewünschte Tour aus unserer umfangreichen Sammlung auf der Startseite. Sie können nach Standort, historischer Periode oder Beliebtheit suchen.",
+        faq2: "Gibt es eine mobile Version?",
+        faq2Answer: "Ja, EgGuide ist vollständig responsiv und funktioniert perfekt auf Desktop- und Mobilgeräten. Für das beste VR-Erlebnis empfehlen wir die Verwendung unserer mobilen App mit einem VR-Headset.",
+        faq3: "Wie kontaktiere ich den Support?",
+        faq3Answer: "Unser Support-Team ist 24/7 erreichbar. Sie können uns per E-Mail an support@egguide.com, über unsere Live-Chat-Funktion oder durch Ausfüllen des Kontaktformulars unten kontaktieren.",
+        helpCenterBtn: "Hilfezentrum besuchen",
+        messageTitle: "Senden Sie uns eine Nachricht",
+        nameLabel: "Ihr Name",
+        namePlaceholder: "Geben Sie Ihren vollständigen Namen ein",
+        emailLabel: "E-Mail-Adresse",
+        emailPlaceholder: "Geben Sie Ihre E-Mail-Adresse ein",
+        topicLabel: "Womit können wir Ihnen helfen?",
+        selectTopic: "Thema auswählen",
+        techSupport: "Technischer Support",
+        accountIssues: "Kontoprobleme",
+        tourInfo: "Tour-Informationen",
+        feedback: "Feedback & Vorschläge",
+        other: "Andere",
+        messageLabel: "Ihre Nachricht",
+        messagePlaceholder: "Bitte beschreiben Sie Ihre Frage oder Ihr Problem ausführlich",
+        sendBtn: "Nachricht senden",
+        successMessage: "Ihre Nachricht wurde erfolgreich gesendet! Wir werden uns bald bei Ihnen melden.",
+        about: "Über EgGuide",
+        aboutDesc: "Ägyptens reiche Geschichte und Kultur durch immersive Virtual-Reality-Erlebnisse erleben.",
+        quickLinks: "Schnelllinks",
+        home: "Startseite",
+        tours: "Virtuelle Touren",
+        pricing: "Preise",
+        blog: "Blog",
+        support: "Support",
+        faq: "FAQ",
+        contact: "Kontakt",
+        privacy: "Datenschutz",
+        terms: "Nutzungsbedingungen",
+        year: "2025",
+        rights: "Alle Rechte vorbehalten",
+        languageName: "Deutsch",
+        login: "Anmelden"
+      }
+    };
+
+    // Function to change language
+    function changeLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      
+      // Update all elements with data-translate attribute
+      const elements = document.querySelectorAll('[data-translate]');
+      elements.forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key]) {
+          if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+            element.placeholder = translations[lang][key];
+          } else if (element.tagName === 'OPTION') {
+            element.textContent = translations[lang][key];
+          } else {
+            element.textContent = translations[lang][key];
+          }
+        }
+      });
+      
+      // Update language button text
+      document.querySelector('.language-btn span').textContent = translations[lang].languageName;
+      
+      // Update success message if visible
+      const successMessage = document.getElementById('successMessage');
+      if (successMessage.style.display === 'block') {
+        successMessage.querySelector('span').textContent = translations[lang].successMessage;
+      }
+      
+      // Save preferred language to localStorage
+      localStorage.setItem('preferredLanguage', lang);
+    }
+
+    // Function to show success message
+    function showSuccessMessage() {
+      const form = document.querySelector('.contact-form form');
+      const successMessage = document.getElementById('successMessage');
+      
+      // Here you can add actual form submission code using AJAX if you want
+      
+      form.reset();
+      successMessage.style.display = 'block';
+      
+      // Hide message after 5 seconds
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+      }, 5000);
+    }
+
+    // Initialize with saved language or default to English
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+      changeLanguage(savedLang);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EgGuide - Dashboard</title>
+  <link rel="icon" type="image/png" href="E:\egpr\updates\logoo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #ff6600;
+      --primary-hover: #e65c00;
+      --secondary-color: #333;
+      --light-gray: #f5f5f5;
+      --medium-gray: #e0e0e0;
+      --dark-gray: #555;
+      --error-color: #e74c3c;
+      --success-color: #2ecc71;
+      --dark-bg: #222;
+      --white: #fff;
+      --text-color: #444;
+      --gold: #ffc107;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--light-gray);
+      color: var(--secondary-color);
+      line-height: 1.6;
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      padding: 15px 5%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .navbar .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background-color: white;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .user-profile:hover .dropdown-menu {
+      display: block;
+    }
+    
+    .dropdown-menu a {
+      color: var(--text-color);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    
+    .dropdown-menu a:hover {
+      background-color: var(--light-gray);
+      color: var(--primary-color);
+    }
+    
+    /* Language Switcher */
+    .language-switcher {
+      position: relative;
+    }
+    
+    .language-btn {
+      background: none;
+      border: 1px solid #ddd;
+      color: var(--text-color);
+      padding: 8px 15px;
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+    
+    .language-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+    
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: var(--white);
+      min-width: 160px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .language-switcher:hover .dropdown-content {
+      display: block;
+    }
+    
+    .dropdown-content a {
+      color: var(--text-color);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    
+    .dropdown-content a:hover {
+      background-color: var(--light-gray);
+      color: var(--primary-color);
+    }
+    
+    /* Help Button */
+    .help-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+    
+    .help-btn:hover {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+
+    /* Hero Slider */
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      min-height: 500px;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+    
+    .slide.active {
+      opacity: 1;
+    }
+    
+    .slide-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white;
+      padding: 100px 5% 40px;
+    }
+    
+    .slide-content h2 {
+      font-size: 2.5rem;
+      margin: 0 0 10px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+    
+    .slide-content p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0;
+      opacity: 0.9;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+    
+    .slider-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    
+    .slider-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .slider-dot.active {
+      background-color: var(--white);
+      transform: scale(1.2);
+    }
+    
+    .dashboard-container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto 60px;
+    }
+    
+    /* Testimonials Section */
+    .testimonials-section {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .section-header h2 {
+      color: var(--secondary-color);
+      margin: 0 0 10px;
+      font-size: 2rem;
+    }
+    
+    .section-header p {
+      color: var(--dark-gray);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .testimonial-card {
+      background-color: var(--light-gray);
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .testimonial-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+    
+    .testimonial-user h4 {
+      margin: 0 0 5px;
+      color: var(--secondary-color);
+    }
+    
+    .testimonial-rating {
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+    
+    .testimonial-text {
+      color: var(--text-color);
+      font-style: italic;
+      position: relative;
+      padding-left: 20px;
+    }
+    
+    .testimonial-text::before {
+      content: '"';
+      font-size: 3rem;
+      color: rgba(0,0,0,0.1);
+      position: absolute;
+      left: -10px;
+      top: -20px;
+    }
+    
+    /* Governorates Section */
+    .governorates-section {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    
+    .governorates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    
+    .governorate-card {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      background-color: white;
+    }
+    
+    .governorate-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .governorate-image {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .governorate-info {
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .governorate-info h3 {
+      margin: 0 0 15px;
+      color: var(--secondary-color);
+    }
+    
+    .explore-btn {
+      display: inline-block;
+      padding: 10px 25px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .explore-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+    
+    /* Footer Styles */
+    .footer {
+      background-color: var(--dark-bg);
+      color: var(--white);
+      padding: 60px 5% 30px;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-column h3 {
+      color: var(--white);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary-color);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      color: var(--white);
+      background-color: rgba(255, 255, 255, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background-color: var(--primary-color);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      z-index: 999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-3px);
+    }
+    
+    /* Help Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .modal-content {
+      background-color: white;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 10px;
+      overflow: hidden;
+      animation: modalFadeIn 0.3s ease;
+    }
+    
+    .modal-header {
+      padding: 15px 20px;
+      background-color: var(--primary-color);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .modal-header h3 {
+      margin: 0;
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    .modal-body {
+      padding: 20px;
+    }
+    
+    .modal-footer {
+      padding: 15px 20px;
+      background-color: var(--light-gray);
+      display: flex;
+      justify-content: flex-end;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero-slider {
+        height: 60vh;
+      }
+      
+      .slide-content h2 {
+        font-size: 2rem;
+      }
+      
+      .slide-content p {
+        font-size: 1rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+      }
+      
+      .hero-slider {
+        height: 50vh;
+        min-height: 400px;
+      }
+      
+      .slide-content {
+        padding: 80px 20px 30px;
+      }
+      
+      .slide-content h2 {
+        font-size: 1.8rem;
+      }
+      
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .governorates-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero-slider {
+        height: 40vh;
+        min-height: 350px;
+      }
+      
+      .slide-content h2 {
+        font-size: 1.5rem;
+      }
+      
+      .navbar .logo {
+        font-size: 1.5rem;
+      }
+      
+      .user-name {
+        display: none;
+      }
+      
+      .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+      
+      .governorates-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">𓅓 EgGuide</div>
+    <div class="user-menu">
+      <div class="language-switcher">
+        <button class="language-btn">
+          <i class="fas fa-globe"></i>
+          <span data-translate="languageName">English</span>
+        </button>
+        <div class="dropdown-content">
+          <a href="#" onclick="changeLanguage('en')">
+            <i class="fas fa-language"></i>
+            <span>English</span>
+          </a>
+          <a href="#" onclick="changeLanguage('ar')">
+            <i class="fas fa-language"></i>
+            <span>العربية</span>
+          </a>
+          <a href="#" onclick="changeLanguage('es')">
+            <i class="fas fa-language"></i>
+            <span>Español</span>
+          </a>
+          <a href="#" onclick="changeLanguage('fr')">
+            <i class="fas fa-language"></i>
+            <span>Français</span>
+          </a>
+        </div>
+      </div>
+      
+      <a href="#" class="help-btn" id="helpBtn">
+        <i class="fas fa-question-circle"></i>
+        <span data-translate="help">Help</span>
+      </a>
+      
+      <div class="user-profile">
+        <div class="user-avatar" id="userAvatar">JD</div>
+        <span class="user-name" id="userName">Welcome, John</span>
+        <div class="dropdown-menu">
+          <a href="profile.html"><i class="fas fa-user"></i> <span data-translate="profile">Profile</span></a>
+          <a href="settings.html"><i class="fas fa-cog"></i> <span data-translate="settings">Settings</span></a>
+          <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span data-translate="logout">Logout</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Hero Image Slider -->
+  <div class="hero-slider">
+    <div class="slide active" style="background-image: url('dgiza.avif');">
+      <div class="slide-content">
+        <h2 data-translate="slide1Title">Explore the Great Pyramids of Giza</h2>
+        <p data-translate="slide1Desc">Discover the last remaining wonder of the ancient world</p>
+      </div>
+    </div>
+    
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1932&q=80');">
+      <div class="slide-content">
+        <h2 data-translate="slide2Title">Cruise the Majestic Nile River</h2>
+        <p data-translate="slide2Desc">Experience life along the world's longest river</p>
+      </div>
+    </div>
+    
+    <div class="slide" style="background-image: url('لوفاavif.avif');">
+      <div class="slide-content">
+        <h2 data-translate="slide3Title">Uncover the Valley of the Kings</h2>
+        <p data-translate="slide3Desc">Walk among the tombs of ancient pharaohs</p>
+      </div>
+    </div>
+    
+    <div class="slide" style="background-image: url('muh.webp');">
+      <div class="slide-content">
+        <h2 data-translate="slide4Title">Marvel at Karnak Temple Complex</h2>
+        <p data-translate="slide4Desc">The largest ancient religious site in the world</p>
+      </div>
+    </div>
+    
+    <div class="slide" style="background-image: url('aswan1.webp');">
+      <div class="slide-content">
+        <h2 data-translate="slide5Title">Discover Abu Simbel Temples</h2>
+        <p data-translate="slide5Desc">Monumental rock-cut temples of Ramses II</p>
+      </div>
+    </div>
+    
+    <div class="slider-dots">
+      <div class="slider-dot active" data-index="0"></div>
+      <div class="slider-dot" data-index="1"></div>
+      <div class="slider-dot" data-index="2"></div>
+      <div class="slider-dot" data-index="3"></div>
+      <div class="slider-dot" data-index="4"></div>
+    </div>
+  </div>
+  
+  <!-- Dashboard Content -->
+  <div class="dashboard-container">
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+      <div class="section-header">
+        <h2 data-translate="testimonialsTitle">Visitor Experiences</h2>
+        <p data-translate="testimonialsDesc">What travelers are saying about Egypt</p>
+      </div>
+      
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah Johnson" class="testimonial-avatar">
+            <div class="testimonial-user">
+              <h4>Sarah Johnson</h4>
+              <div class="testimonial-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="testimonial-text" data-translate="testimonial1">The pyramids exceeded all my expectations! Our guide was incredibly knowledgeable and made the history come alive. A must-visit for anyone coming to Egypt.</p>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Michael Chen" class="testimonial-avatar">
+            <div class="testimonial-user">
+              <h4>Michael Chen</h4>
+              <div class="testimonial-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </div>
+          <p class="testimonial-text" data-translate="testimonial2">The Nile cruise was the highlight of our trip. Waking up to sunrise over the river with ancient temples in the distance was magical. The crew was exceptionally friendly.</p>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Amina Al-Farsi" class="testimonial-avatar">
+            <div class="testimonial-user">
+              <h4>Amina Al-Farsi</h4>
+              <div class="testimonial-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="testimonial-text" data-translate="testimonial3">The Egyptian Museum in Cairo is a treasure trove! So many artifacts in one place - we spent an entire day there and could have stayed longer. The Tutankhamun exhibit is breathtaking.</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Governorates Section -->
+    <section class="governorates-section">
+      <div class="section-header">
+        <h2 data-translate="governoratesTitle">Explore Egypt's Governorates</h2>
+        <p data-translate="governoratesDesc">Each region offers unique cultural and historical experiences</p>
+      </div>
+      
+      <div class="governorates-grid">
+        <!-- Cairo -->
+        <div class="governorate-card">
+          <div class="governorate-image" style="background-image: url('https://images.unsplash.com/photo-1572252009286-268acec5ca0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+          <div class="governorate-info">
+            <h3>Cairo</h3>
+            <a href="governorate.html?id=cairo" class="explore-btn" data-translate="exploreBtn">Explore</a>
+          </div>
+        </div>
+      
+        <!-- Giza -->
+        <div class="governorate-card">
+          <div class="governorate-image" style="background-image: url('dgiza.avif');"></div>
+          <div class="governorate-info">
+            <h3>Giza</h3>
+            <a href="governorate.html?id=giza" class="explore-btn" data-translate="exploreBtn">Explore</a>
+          </div>
+        </div>
+ 
+        <!-- Beheira-->
+        <div class="governorate-card">
+          <div class="governorate-image" style="background-image: url('bheraa.webp');"></div>
+          <div class="governorate-info">
+            <h3>Beheira</h3>
+            <a href="governorate.html?id=Beheira" class="explore-btn" data-translate="exploreBtn">Explore</a>
+          </div>
+        </div>
+        
+        <!-- Aswan -->
+        <div class="governorate-card">
+          <div class="governorate-image" style="background-image: url('aswan.jpg');"></div>
+          <div class="governorate-info">
+            <h3>Aswan</h3>
+            <a href="governorate.html?id=aswan" class="explore-btn" data-translate="exploreBtn">Explore</a>
+          </div>
+        </div>
+
+        <!-- South Sinai -->
+        <div class="governorate-card">
+          <div class="governorate-image" style="background-image: url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2076&q=80');"></div>
+          <div class="governorate-info">
+            <h3>South Sinai</h3>
+            <a href="governorate.html?id=southsinai" class="explore-btn" data-translate="exploreBtn">Explore</a>
+          </div>
+        </div>
+        
+        
+        <!-- Assiut -->
+        <div class="governorate-card">
+          <div class="governorate-image" style="background-image: url('assuit.jpg');"></div>
+          <div class="governorate-info">
+            <h3>Assiut</h3>
+            <a href="governorate.html?id=Assiut" class="explore-btn" data-translate="exploreBtn">Explore</a>
+          </div>
+        </div>
+        
+        <!-- Kafr El-Shaikh -->
+        <div class="governorate-card">
+          <div class="governorate-image" style="background-image: url('kfrr.jpeg');"></div>
+          <div class="governorate-info">
+            <h3>Kafr El-Shaikh</h3>
+            <a href="governorate.html?id=kafrElShaikh" class="explore-btn" data-translate="exploreBtn">Explore</a>
+          </div>
+        </div>
+        
+        <!-- Gharbia  -->
+        <div class="governorate-card">
+          <div class="governorate-image" style="background-image: url('غربيه.jpg');"></div>
+          <div class="governorate-info">
+            <h3>Gharbia</h3>
+            <a href="governorate.html?id=Gharbia" class="explore-btn" data-translate="exploreBtn">Explore</a>
+          </div>
+        </div>       
+
+        <!-- Faiyum -->
+        <div class="governorate-card">
+          <div class="governorate-image" style="background-image: url('fyy.jpg');"></div>
+          <div class="governorate-info">
+            <h3>Faiyum</h3>
+            <a href="governorate.html?id=Faiyum" class="explore-btn" data-translate="exploreBtn">Explore</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3 data-translate="aboutTitle">About EgGuide</h3>
+        <p data-translate="aboutDesc">Your comprehensive guide to exploring Egypt's rich history, culture, and natural wonders.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3 data-translate="quickLinksTitle">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="homeLink">Home</span></a></li>
+          <li><a href="destinations.html"><i class="fas fa-chevron-right"></i> <span data-translate="destinationsLink">Destinations</span></a></li>
+          <li><a href="experiences.html"><i class="fas fa-chevron-right"></i> <span data-translate="experiencesLink">Experiences</span></a></li>
+          <li><a href="blog.html"><i class="fas fa-chevron-right"></i> <span data-translate="blogLink">Travel Blog</span></a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3 data-translate="supportTitle">Support</h3>
+        <ul class="footer-links">
+          <li><a href="faq.html"><i class="fas fa-chevron-right"></i> <span data-translate="faqLink">FAQ</span></a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <span data-translate="contactLink">Contact Us</span></a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="privacyLink">Privacy Policy</span></a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> <span data-translate="termsLink">Terms of Service</span></a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; <span data-translate="copyrightYear">2025</span> EgGuide | <span data-translate="egyptTourism">Egypt Tourism</span> | <span data-translate="allRights">All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <!-- Help Modal -->
+  <div class="modal" id="helpModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 data-translate="helpTitle">Need Help?</h3>
+        <button class="modal-close" id="closeHelpModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p data-translate="helpText1">If you need assistance with your account or have questions about our services, please don't hesitate to contact our support team.</p>
+        <p data-translate="helpText2">You can reach us via email at support@egguide.com or by phone at +20 123 456 7890.</p>
+        <p data-translate="helpText3">Our support team is available 24/7 to assist you with any questions or concerns.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="explore-btn" id="closeHelpBtn" data-translate="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script>
+    // Image Slider Functionality
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    
+    function showSlide(index) {
+      // Hide all slides
+      slides.forEach(slide => slide.classList.remove('active'));
+      dots.forEach(dot => dot.classList.remove('active'));
+      
+      // Show the selected slide
+      slides[index].classList.add('active');
+      dots[index].classList.add('active');
+      currentSlide = index;
+    }
+    
+    function nextSlide() {
+      let newIndex = (currentSlide + 1) % slides.length;
+      showSlide(newIndex);
+    }
+    
+    // Auto-rotate slides every 5 seconds
+    let slideInterval = setInterval(nextSlide, 5000);
+    
+    // Pause on hover
+    const slider = document.querySelector('.hero-slider');
+    slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+    slider.addEventListener('mouseleave', () => {
+      slideInterval = setInterval(nextSlide, 5000);
+    });
+    
+    // Dot navigation
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        clearInterval(slideInterval);
+        showSlide(parseInt(dot.getAttribute('data-index')));
+        slideInterval = setInterval(nextSlide, 5000);
+      });
+    });
+    
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+      
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      // Update user info in navbar
+      const initials = (user.firstName.charAt(0) + (user.lastName?.charAt(0) || '').toUpperCase())
+      document.getElementById('userAvatar').textContent = initials;
+      document.getElementById('userName').textContent = `Welcome, ${user.firstName}`;
+      
+      // Logout functionality
+      document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('currentUser');
+        window.location.href = 'login.html';
+      });
+      
+      // Back to top button functionality
+      window.addEventListener('scroll', function() {
+        const backToTop = document.querySelector('.back-to-top');
+        if (window.pageYOffset > 300) {
+          backToTop.classList.add('active');
+        } else {
+          backToTop.classList.remove('active');
+        }
+      });
+      
+      // Initialize slider
+      showSlide(0);
+      
+      // Help modal functionality
+      const helpModal = document.getElementById('helpModal');
+      const helpBtn = document.getElementById('helpBtn');
+      const closeHelpModal = document.getElementById('closeHelpModal');
+      const closeHelpBtn = document.getElementById('closeHelpBtn');
+      
+      helpBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        helpModal.style.display = 'flex';
+      });
+      
+      closeHelpModal.addEventListener('click', function() {
+        helpModal.style.display = 'none';
+      });
+      
+      closeHelpBtn.addEventListener('click', function() {
+        helpModal.style.display = 'none';
+      });
+      
+      window.addEventListener('click', function(event) {
+        if (event.target === helpModal) {
+          helpModal.style.display = 'none';
+        }
+      });
+      
+      // Set initial language
+      const savedLanguage = localStorage.getItem('egguide_language') || 'en';
+      changeLanguage(savedLanguage);
+    });
+    
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+    
+    // Translation functionality
+    const translations = {
+      en: {
+        languageName: "English",
+        help: "Help",
+        profile: "Profile",
+        settings: "Settings",
+        logout: "Logout",
+        slide1Title: "Explore the Great Pyramids of Giza",
+        slide1Desc: "Discover the last remaining wonder of the ancient world",
+        slide2Title: "Cruise the Majestic Nile River",
+        slide2Desc: "Experience life along the world's longest river",
+        slide3Title: "Uncover the Valley of the Kings",
+        slide3Desc: "Walk among the tombs of ancient pharaohs",
+        slide4Title: "Marvel at Karnak Temple Complex",
+        slide4Desc: "The largest ancient religious site in the world",
+        slide5Title: "Discover Abu Simbel Temples",
+        slide5Desc: "Monumental rock-cut temples of Ramses II",
+        testimonialsTitle: "Visitor Experiences",
+        testimonialsDesc: "What travelers are saying about Egypt",
+        testimonial1: "The pyramids exceeded all my expectations! Our guide was incredibly knowledgeable and made the history come alive. A must-visit for anyone coming to Egypt.",
+        testimonial2: "The Nile cruise was the highlight of our trip. Waking up to sunrise over the river with ancient temples in the distance was magical. The crew was exceptionally friendly.",
+        testimonial3: "The Egyptian Museum in Cairo is a treasure trove! So many artifacts in one place - we spent an entire day there and could have stayed longer. The Tutankhamun exhibit is breathtaking.",
+        governoratesTitle: "Explore Egypt's Governorates",
+        governoratesDesc: "Each region offers unique cultural and historical experiences",
+        exploreBtn: "Explore",
+        aboutTitle: "About EgGuide",
+        aboutDesc: "Your comprehensive guide to exploring Egypt's rich history, culture, and natural wonders.",
+        quickLinksTitle: "Quick Links",
+        homeLink: "Home",
+        destinationsLink: "Destinations",
+        experiencesLink: "Experiences",
+        blogLink: "Travel Blog",
+        supportTitle: "Support",
+        faqLink: "FAQ",
+        contactLink: "Contact Us",
+        privacyLink: "Privacy Policy",
+        termsLink: "Terms of Service",
+        copyrightYear: "2025",
+        egyptTourism: "Egypt Tourism",
+        allRights: "All Rights Reserved",
+        helpTitle: "Need Help?",
+        helpText1: "If you need assistance with your account or have questions about our services, please don't hesitate to contact our support team.",
+        helpText2: "You can reach us via email at support@egguide.com or by phone at +20 123 456 7890.",
+        helpText3: "Our support team is available 24/7 to assist you with any questions or concerns.",
+        closeBtn: "Close"
+      },
+      ar: {
+        languageName: "العربية",
+        help: "مساعدة",
+        profile: "الملف الشخصي",
+        settings: "الإعدادات",
+        logout: "تسجيل الخروج",
+        slide1Title: "استكشف أهرامات الجيزة العظيمة",
+        slide1Desc: "اكتشف العجيبة الوحيدة الباقية من عجائب الدنيا السبع",
+        slide2Title: "ابحر في نهر النيل المهيب",
+        slide2Desc: "جرب الحياة على طول أطول نهر في العالم",
+        slide3Title: "اكتشف وادي الملوك",
+        slide3Desc: "تمشى بين مقابر الفراعنة القدماء",
+        slide4Title: "انبهر بمجمع معابد الكرنك",
+        slide4Desc: "أكبر موقع ديني قديم في العالم",
+        slide5Title: "اكتشف معابد أبو سمبل",
+        slide5Desc: "معابد صخرية ضخمة لرمسيس الثاني",
+        testimonialsTitle: "تجارب الزوار",
+        testimonialsDesc: "ما يقوله المسافرون عن مصر",
+        testimonial1: "تجاوزت الأهرامات كل توقعاتي! كان مرشدنا على دراية كبيرة وجعل التاريخ ينبض بالحياة. زيارة ضرورية لأي شخص يأتي إلى مصر.",
+        testimonial2: "كانت رحلة النيل هي أبرز ما في رحلتنا. الاستيقاظ على شروق الشمس فوق النهر مع المعابد القديمة في الأفق كان ساحرًا. كان الطاقم ودودًا للغاية.",
+        testimonial3: "المتحف المصري في القاهرة كنز دفين! الكثير من القطع الأثرية في مكان واحد - قضينا يومًا كاملاً هناك ويمكن أن نمكث لفترة أطول. معرض توت عنخ آمون يأخذ الأنفاس.",
+        governoratesTitle: "استكشف محافظات مصر",
+        governoratesDesc: "كل منطقة تقدم تجارب ثقافية وتاريخية فريدة",
+        exploreBtn: "استكشف",
+        aboutTitle: "عن إيج جايد",
+        aboutDesc: "دليلك الشامل لاكتشاف تاريخ مصر الغني وثقافتها وعجائبها الطبيعية.",
+        quickLinksTitle: "روابط سريعة",
+        homeLink: "الرئيسية",
+        destinationsLink: "الوجهات",
+        experiencesLink: "التجارب",
+        blogLink: "مدونة السفر",
+        supportTitle: "الدعم",
+        faqLink: "الأسئلة الشائعة",
+        contactLink: "اتصل بنا",
+        privacyLink: "سياسة الخصوصية",
+        termsLink: "شروط الخدمة",
+        copyrightYear: "٢٠٢٥",
+        egyptTourism: "السياحة المصرية",
+        allRights: "جميع الحقوق محفوظة",
+        helpTitle: "تحتاج إلى مساعدة؟",
+        helpText1: "إذا كنت بحاجة إلى مساعدة بخصوص حسابك أو لديك أسئلة حول خدماتنا، فلا تتردد في الاتصال بفريق الدعم لدينا.",
+        helpText2: "يمكنك الوصول إلينا عبر البريد الإلكتروني على support@egguide.com أو عبر الهاتف على +20 123 456 7890.",
+        helpText3: "فريق الدعم لدينا متاح على مدار الساعة طوال أيام الأسبوع لمساعدتك في أي استفسارات أو مخاوف.",
+        closeBtn: "إغلاق"
+      },
+      es: {
+        languageName: "Español",
+        help: "Ayuda",
+        profile: "Perfil",
+        settings: "Configuración",
+        logout: "Cerrar sesión",
+        slide1Title: "Explora las Grandes Pirámides de Guiza",
+        slide1Desc: "Descubre la última maravilla del mundo antiguo",
+        slide2Title: "Navega por el majestuoso río Nilo",
+        slide2Desc: "Experimenta la vida a lo largo del río más largo del mundo",
+        slide3Title: "Descubre el Valle de los Reyes",
+        slide3Desc: "Camina entre las tumbas de los antiguos faraones",
+        slide4Title: "Maravíllate con el complejo de templos de Karnak",
+        slide4Desc: "El sitio religioso antiguo más grande del mundo",
+        slide5Title: "Descubre los templos de Abu Simbel",
+        slide5Desc: "Monumentales templos excavados en la roca de Ramsés II",
+        testimonialsTitle: "Experiencias de visitantes",
+        testimonialsDesc: "Lo que dicen los viajeros sobre Egipto",
+        testimonial1: "¡Las pirámides superaron todas mis expectativas! Nuestro guía era increíblemente conocedor y hacía que la historia cobrara vida. Una visita obligada para cualquiera que venga a Egipto.",
+        testimonial2: "El crucero por el Nilo fue lo más destacado de nuestro viaje. Despertarse con el amanecer sobre el río con templos antiguos a lo lejos fue mágico. La tripulación era excepcionalmente amable.",
+        testimonial3: "¡El Museo Egipcio en El Cairo es un tesoro! Tantos artefactos en un solo lugar: pasamos todo un día allí y podríamos haber permanecido más tiempo. La exhibición de Tutankamón es impresionante.",
+        governoratesTitle: "Explora las gobernaciones de Egipto",
+        governoratesDesc: "Cada región ofrece experiencias culturales e históricas únicas",
+        exploreBtn: "Explorar",
+        aboutTitle: "Acerca de EgGuide",
+        aboutDesc: "Tu guía completa para explorar la rica historia, cultura y maravillas naturales de Egipto.",
+        quickLinksTitle: "Enlaces rápidos",
+        homeLink: "Inicio",
+        destinationsLink: "Destinos",
+        experiencesLink: "Experiencias",
+        blogLink: "Blog de viajes",
+        supportTitle: "Soporte",
+        faqLink: "Preguntas frecuentes",
+        contactLink: "Contáctenos",
+        privacyLink: "Política de privacidad",
+        termsLink: "Términos de servicio",
+        copyrightYear: "2025",
+        egyptTourism: "Turismo en Egipto",
+        allRights: "Todos los derechos reservados",
+        helpTitle: "¿Necesitas ayuda?",
+        helpText1: "Si necesita ayuda con su cuenta o tiene preguntas sobre nuestros servicios, no dude en ponerse en contacto con nuestro equipo de soporte.",
+        helpText2: "Puede comunicarse con nosotros por correo electrónico a support@egguide.com o por teléfono al +20 123 456 7890.",
+        helpText3: "Nuestro equipo de soporte está disponible 24/7 para ayudarlo con cualquier pregunta o inquietud.",
+        closeBtn: "Cerrar"
+      },
+      fr: {
+        languageName: "Français",
+        help: "Aide",
+        profile: "Profil",
+        settings: "Paramètres",
+        logout: "Déconnexion",
+        slide1Title: "Explorez les grandes pyramides de Gizeh",
+        slide1Desc: "Découvrez la dernière merveille du monde antique",
+        slide2Title: "Naviguez sur le majestueux Nil",
+        slide2Desc: "Vivez la vie le long du plus long fleuve du monde",
+        slide3Title: "Découvrez la Vallée des Rois",
+        slide3Desc: "Marchez parmi les tombes des anciens pharaons",
+        slide4Title: "Émerveillez-vous devant le complexe du temple de Karnak",
+        slide4Desc: "Le plus grand site religieux antique du monde",
+        slide5Title: "Découvrez les temples d'Abou Simbel",
+        slide5Desc: "Temples monumentaux taillés dans la roche de Ramsès II",
+        testimonialsTitle: "Expériences des visiteurs",
+        testimonialsDesc: "Ce que les voyageurs disent de l'Égypte",
+        testimonial1: "Les pyramides ont dépassé toutes mes attentes ! Notre guide était incroyablement compétent et a fait revivre l'histoire. Une visite incontournable pour quiconque vient en Égypte.",
+        testimonial2: "La croisière sur le Nil a été le point culminant de notre voyage. Se réveiller au lever du soleil sur le fleuve avec des temples anciens au loin était magique. L'équipage était exceptionnellement sympathique.",
+        testimonial3: "Le Musée égyptien du Caire est un véritable trésor ! Tant d'artefacts en un seul endroit - nous y avons passé toute une journée et aurions pu rester plus longtemps. L'exposition Toutankhamon est à couper le souffle.",
+        governoratesTitle: "Explorez les gouvernorats d'Égypte",
+        governoratesDesc: "Chaque région offre des expériences culturelles et historiques uniques",
+        exploreBtn: "Explorer",
+        aboutTitle: "À propos d'EgGuide",
+        aboutDesc: "Votre guide complet pour explorer la riche histoire, la culture et les merveilles naturelles de l'Égypte.",
+        quickLinksTitle: "Liens rapides",
+        homeLink: "Accueil",
+        destinationsLink: "Destinations",
+        experiencesLink: "Expériences",
+        blogLink: "Blog de voyage",
+        supportTitle: "Support",
+        faqLink: "FAQ",
+        contactLink: "Contactez-nous",
+        privacyLink: "Politique de confidentialité",
+        termsLink: "Conditions d'utilisation",
+        copyrightYear: "2025",
+        egyptTourism: "Tourisme en Égypte",
+        allRights: "Tous droits réservés",
+        helpTitle: "Besoin d'aide?",
+        helpText1: "Si vous avez besoin d'aide avec votre compte ou avez des questions sur nos services, n'hésitez pas à contacter notre équipe d'assistance.",
+        helpText2: "Vous pouvez nous joindre par e-mail à support@egguide.com ou par téléphone au +20 123 456 7890.",
+        helpText3: "Notre équipe d'assistance est disponible 24h/24 et 7j/7 pour vous aider avec toutes vos questions ou préoccupations.",
+        closeBtn: "Fermer"
+      }
+    };
+    
+    function changeLanguage(lang) {
+      // Update HTML lang attribute and direction for RTL languages
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      
+      // Save language preference
+      localStorage.setItem('egguide_language', lang);
+      
+      // Update all elements with data-translate attribute
+      const elements = document.querySelectorAll('[data-translate]');
+      elements.forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key]) {
+          element.textContent = translations[lang][key];
+        }
+      });
+      
+      // Update language button text
+      document.querySelector('.language-btn span').textContent = translations[lang].languageName;
+    }
+  </script>
+</body>
+</html>

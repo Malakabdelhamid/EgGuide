@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Help Center - EgGuide</title>
+  <link rel="icon" type="image/png" href="E:\egpr\updates\logoo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #ff6600;
+      --primary-hover: #e65c00;
+      --secondary-color: #333;
+      --light-gray: #f5f5f5;
+      --dark-bg: #222;
+      --white: #fff;
+      --text-color: #444;
+      --text-light: #777;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light-gray);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--white);
+      padding: 15px 5%;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      text-decoration: none;
+    }
+    
+    .logo i {
+      color: var(--primary-color);
+    }
+    
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    /* Language Switcher */
+    .language-switcher {
+      position: relative;
+    }
+    
+    .language-btn {
+      background: none;
+      border: 1px solid #ddd;
+      color: var(--text-color);
+      padding: 8px 15px;
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+    
+    .language-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+    
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: var(--white);
+      min-width: 160px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .language-switcher:hover .dropdown-content {
+      display: block;
+    }
+    
+    .dropdown-content a {
+      color: var(--text-color);
+      padding: 12px 16px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    
+    .dropdown-content a:hover {
+      background-color: var(--light-gray);
+      color: var(--primary-color);
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      gap: 8px;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border: 2px solid var(--primary-color);
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+    }
+    
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+    
+    .btn-outline:hover {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+    
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    /* Hero Section */
+    .help-hero {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .help-hero h1 {
+      font-size: 2.8rem;
+      color: var(--secondary-color);
+      margin-bottom: 20px;
+    }
+    
+    .help-hero p {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+    
+    /* Search Bar */
+    .search-container {
+      max-width: 600px;
+      margin: 0 auto 50px;
+      position: relative;
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: 15px 20px;
+      padding-right: 50px;
+      font-size: 1rem;
+      border-radius: 30px;
+      border: 1px solid #ddd;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .search-btn {
+      position: absolute;
+      right: 5px;
+      top: 5px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .search-btn:hover {
+      background-color: var(--primary-hover);
+    }
+    
+    /* Help Categories */
+    .help-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    
+    .category-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .category-icon {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+    
+    .category-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--secondary-color);
+    }
+    
+    .category-card p {
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+    
+    /* FAQ Section */
+    .faq-section {
+      margin-bottom: 60px;
+    }
+    
+    .section-title {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--secondary-color);
+      position: relative;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--primary-color);
+      border-radius: 2px;
+    }
+    
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .faq-item {
+      background-color: var(--white);
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+    
+    .faq-question {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .faq-question:hover {
+      background-color: #f9f9f9;
+    }
+    
+    .faq-question i {
+      transition: transform 0.3s;
+    }
+    
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, padding 0.3s ease;
+    }
+    
+    .faq-item.active .faq-question {
+      background-color: #f9f9f9;
+    }
+    
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+    
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+      padding: 0 20px 20px;
+    }
+    
+    /* Contact Card */
+    .contact-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .contact-card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: var(--secondary-color);
+    }
+    
+    .contact-card p {
+      color: var(--text-light);
+      margin-bottom: 30px;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 2000;
+      overflow-y: auto;
+    }
+    
+    .modal-content {
+      background-color: var(--white);
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 800px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+      position: relative;
+      animation: modalopen 0.4s;
+    }
+    
+    @keyframes modalopen {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 1.5rem;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    
+    .close-modal:hover {
+      color: var(--primary-color);
+    }
+    
+    .modal-header {
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .modal-header h2 {
+      color: var(--primary-color);
+      font-size: 1.8rem;
+    }
+    
+    .article-list {
+      list-style: none;
+    }
+    
+    .article-item {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+      transition: background-color 0.3s;
+    }
+    
+    .article-item:last-child {
+      border-bottom: none;
+    }
+    
+    .article-item:hover {
+      background-color: var(--light-gray);
+    }
+    
+    .article-item a {
+      color: var(--secondary-color);
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+    }
+    
+    .article-item p {
+      color: var(--text-light);
+      margin-top: 5px;
+      font-size: 0.9rem;
+    }
+    
+    /* Search Results */
+    .search-results {
+      margin-top: 20px;
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-light);
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: var(--dark-bg);
+      color: var(--white);
+      padding: 60px 5% 30px;
+      margin-top: 60px;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-column h3 {
+      color: var(--white);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary-color);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-links a {
+      color: var(--white);
+      background-color: rgba(255, 255, 255, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .help-hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .help-hero p {
+        font-size: 1rem;
+      }
+      
+      .category-card {
+        padding: 20px;
+      }
+      
+      .contact-card {
+        padding: 30px 20px;
+      }
+      
+      .modal-content {
+        width: 90%;
+        margin: 10% auto;
+      }
+      
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+      }
+      
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .help-hero h1 {
+        font-size: 2rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .modal-content {
+        padding: 20px;
+      }
+      
+      .modal-header h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span>𓅓 EgGuide</span>
+    </a>
+    
+    <div class="nav-links">
+      <div class="language-switcher">
+        <button class="language-btn">
+          <i class="fas fa-globe"></i>
+          <span data-translate="languageName">English</span>
+        </button>
+        <div class="dropdown-content">
+          <a href="#" onclick="changeLanguage('en')">
+            <i class="fas fa-language"></i>
+            <span>English</span>
+          </a>
+          <a href="#" onclick="changeLanguage('ar')">
+            <i class="fas fa-language"></i>
+            <span>العربية</span>
+          </a>
+          <a href="#" onclick="changeLanguage('es')">
+            <i class="fas fa-language"></i>
+            <span>Español</span>
+          </a>
+          <a href="#" onclick="changeLanguage('fr')">
+            <i class="fas fa-language"></i>
+            <span>Français</span>
+          </a>
+          <a href="#" onclick="changeLanguage('de')">
+            <i class="fas fa-language"></i>
+            <span>Deutsch</span>
+          </a>
+        </div>
+      </div>
+      
+      <a href="contact.html" class="btn btn-outline" data-translate="help">
+        <i class="fas fa-question-circle"></i>
+        <span>Help</span>
+      </a>
+      <a href="login.html" class="btn btn-primary" data-translate="login">
+        <i class="fas fa-sign-in-alt"></i>
+        <span>Login</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="help-hero">
+      <h1 data-translate="helpTitle">How can we help you today?</h1>
+      <p data-translate="helpSubtitle">Find answers to common questions or get in touch with our support team for personalized assistance.</p>
+      
+      <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search help articles..." data-translate="searchPlaceholder">
+        <button class="search-btn" id="searchBtn">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Help Categories -->
+    <div class="help-categories">
+      <div class="category-card" data-category="account">
+        <div class="category-icon">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <h3 data-translate="accountHelp">Account Help</h3>
+        <p data-translate="accountHelpDesc">Get help with account creation, login issues, password reset, and profile management.</p>
+        <a href="#account-help" class="btn btn-outline" data-translate="browseArticles">Browse Articles</a>
+      </div>
+      
+      <div class="category-card" data-category="vr">
+        <div class="category-icon">
+          <i class="fas fa-vr-cardboard"></i>
+        </div>
+        <h3 data-translate="vrHelp">VR Experience</h3>
+        <p data-translate="vrHelpDesc">Troubleshooting and setup guides for the best virtual reality experience.</p>
+        <a href="#vr-help" class="btn btn-outline" data-translate="browseArticles">Browse Articles</a>
+      </div>
+      
+      <div class="category-card" data-category="billing">
+        <div class="category-icon">
+          <i class="fas fa-credit-card"></i>
+        </div>
+        <h3 data-translate="billingHelp">Billing & Payments</h3>
+        <p data-translate="billingHelpDesc">Questions about subscriptions, payments, refunds, and billing information.</p>
+        <a href="#billing-help" class="btn btn-outline" data-translate="browseArticles">Browse Articles</a>
+      </div>
+      
+      <div class="category-card" data-category="tours">
+        <div class="category-icon">
+          <i class="fas fa-map-marked-alt"></i>
+        </div>
+        <h3 data-translate="toursHelp">Tour Guides</h3>
+        <p data-translate="toursHelpDesc">How to navigate and make the most of our virtual tours and experiences.</p>
+        <a href="#tours-help" class="btn btn-outline" data-translate="browseArticles">Browse Articles</a>
+      </div>
+      
+      <div class="category-card" data-category="devices">
+        <div class="category-icon">
+          <i class="fas fa-mobile-alt"></i>
+        </div>
+        <h3 data-translate="devicesHelp">Device Support</h3>
+        <p data-translate="devicesHelpDesc">Compatibility information and setup guides for different devices.</p>
+        <a href="#devices-help" class="btn btn-outline" data-translate="browseArticles">Browse Articles</a>
+      </div>
+      
+      <div class="category-card" data-category="privacy">
+        <div class="category-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3 data-translate="privacyHelp">Privacy & Security</h3>
+        <p data-translate="privacyHelpDesc">Learn about our security measures and how we protect your data.</p>
+        <a href="#privacy-help" class="btn btn-outline" data-translate="browseArticles">Browse Articles</a>
+      </div>
+    </div>
+    
+    <!-- Popular Questions -->
+    <div class="faq-section">
+      <h2 class="section-title" data-translate="popularQuestions">Popular Questions</h2>
+      
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span data-translate="faq1">How do I reset my password?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p data-translate="faq1Answer">To reset your password, go to the login page and click on "Forgot Password". Enter your email address and we'll send you a link to create a new password. Make sure to check your spam folder if you don't see our email.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span data-translate="faq2">What devices are compatible with EgGuide VR?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p data-translate="faq2Answer">EgGuide VR works with most modern VR headsets including Oculus Quest, HTC Vive, and Valve Index. For mobile VR experiences, we support Google Cardboard and Samsung Gear VR. Our tours can also be viewed in 360° on any smartphone, tablet, or computer without a VR headset.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span data-translate="faq3">How do I cancel my subscription?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p data-translate="faq3Answer">You can cancel your subscription at any time by going to your Account Settings, then to the Subscription section. Click "Cancel Subscription" and follow the prompts. Your access will continue until the end of your current billing period.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span data-translate="faq4">Can I download tours for offline viewing?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p data-translate="faq4Answer">Yes! Premium subscribers can download tours for offline viewing. Look for the download icon next to available tours. Note that offline viewing doesn't include all interactive features available in the online version.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span data-translate="faq5">How often are new tours added?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p data-translate="faq5Answer">We add new tours every month. Our team is constantly working to document new locations and improve existing tours. Subscribe to our newsletter to be notified about new additions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Contact Card -->
+    <div class="contact-card">
+      <h2 data-translate="stillNeedHelp">Still need help?</h2>
+      <p data-translate="supportAvailable">Our support team is available 24/7 to answer your questions and help with any issues you're experiencing.</p>
+      <a href="contact.html" class="btn btn-primary" data-translate="contactSupport">
+        <i class="fas fa-envelope"></i> Contact Support
+      </a>
+    </div>
+  </div>
+  
+  <!-- Modal for Articles -->
+  <div id="articlesModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="modal-header">
+        <h2 id="modalTitle">Account Help Articles</h2>
+      </div>
+      <div class="modal-body">
+        <ul class="article-list" id="articleList">
+          <!-- Articles will be dynamically inserted here -->
+        </ul>
+        <div class="search-results" id="searchResults">
+          <!-- Search results will be shown here -->
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3 data-translate="aboutEgGuide">About EgGuide</h3>
+        <p data-translate="aboutDesc">Bringing Egypt's rich history and culture to you through immersive virtual reality experiences.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3 data-translate="quickLinks">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html" data-translate="home"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="tours.html" data-translate="tours"><i class="fas fa-chevron-right"></i> Virtual Tours</a></li>
+          <li><a href="pricing.html" data-translate="pricing"><i class="fas fa-chevron-right"></i> Pricing</a></li>
+          <li><a href="blog.html" data-translate="blog"><i class="fas fa-chevron-right"></i> Blog</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3 data-translate="support">Support</h3>
+        <ul class="footer-links">
+          <li><a href="faq.html" data-translate="faq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          <li><a href="contact.html" data-translate="contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+          <li><a href="privacy.html" data-translate="privacy"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="terms.html" data-translate="terms"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; <span data-translate="year">2025</span> EgGuide. <span data-translate="rights">All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // Sample articles data for each category
+    const articlesData = {
+      account: [
+        {
+          title: "How to create an account",
+          description: "Step-by-step guide to setting up your EgGuide account",
+          content: "To create an account, click on the 'Sign Up' button at the top right of the page. Fill in your details including email and password. You'll receive a confirmation email to verify your account."
+        },
+        {
+          title: "Resetting your password",
+          description: "What to do if you forget your password",
+          content: "If you've forgotten your password, go to the login page and click 'Forgot Password'. Enter your email address and we'll send you a link to reset your password. Make sure to create a strong, unique password."
+        },
+        {
+          title: "Updating profile information",
+          description: "How to change your personal details",
+          content: "To update your profile, log in and go to 'Account Settings'. From here you can change your name, email, password, and profile picture. Changes are saved automatically."
+        },
+        {
+          title: "Two-factor authentication",
+          description: "How to enable extra security for your account",
+          content: "Two-factor authentication adds an extra layer of security. Enable it in Account Settings > Security. You'll need to enter a code from your authenticator app each time you log in."
+        }
+      ],
+      vr: [
+        {
+          title: "Setting up your VR headset",
+          description: "Complete guide to getting started with VR",
+          content: "First, ensure your headset is fully charged. Download the EgGuide VR app from your device's app store. Open the app and log in to access our VR experiences. For best results, use in a clear space."
+        },
+        {
+          title: "Troubleshooting VR issues",
+          description: "Solutions for common VR problems",
+          content: "If experiencing motion sickness, try shorter sessions at first. For tracking issues, ensure good lighting and clear camera views. Update your headset firmware regularly for best performance."
+        },
+        {
+          title: "Recommended VR settings",
+          description: "Optimize your VR experience",
+          content: "For Oculus Quest, set refresh rate to 90Hz. Enable 120Hz if your headset supports it. Adjust IPD (interpupillary distance) for clearer visuals. Use headphones for immersive audio."
+        },
+        {
+          title: "Using VR without a headset",
+          description: "How to enjoy our tours in 360° mode",
+          content: "You can view our tours in 360° mode on any device. Use your mouse or finger to look around. On mobile, move your device to explore. While not fully immersive, this gives a great preview."
+        }
+      ],
+      billing: [
+        {
+          title: "Managing your subscription",
+          description: "How to upgrade, downgrade or cancel",
+          content: "To change your subscription, go to Account > Subscription. Here you can switch between monthly and annual plans. Changes take effect at your next billing date."
+        },
+        {
+          title: "Payment methods",
+          description: "Adding or changing payment information",
+          content: "We accept all major credit cards and PayPal. Add or update payment methods in Account > Billing. Your information is securely encrypted."
+        },
+        {
+          title: "Understanding charges",
+          description: "Breakdown of subscription fees",
+          content: "Monthly plans are charged every 30 days. Annual plans offer a discount and are charged yearly. Taxes may apply depending on your location. View invoices in your account."
+        },
+        {
+          title: "Requesting a refund",
+          description: "Our refund policy and how to request one",
+          content: "We offer full refunds within 14 days of purchase if you haven't used the service. After this period, refunds are prorated based on unused time. Contact support for assistance."
+        }
+      ],
+      tours: [
+        {
+          title: "Navigating virtual tours",
+          description: "How to move around and interact",
+          content: "Use the thumbstick or touchpad to move. Point at interactive elements and click to learn more. The menu button opens your map and tour information."
+        },
+        {
+          title: "Tour difficulty levels",
+          description: "Understanding tour intensity ratings",
+          content: "Tours are rated from 1-3 for intensity. Level 1 is stationary viewing. Level 2 includes light movement. Level 3 involves full exploration and may cause motion sickness."
+        },
+        {
+          title: "Creating custom tours",
+          description: "How to save your favorite locations",
+          content: "Bookmark locations during tours to create a custom itinerary. Share your custom tours with friends or revisit them anytime from your profile."
+        },
+        {
+          title: "Tour accessibility features",
+          description: "Options for users with disabilities",
+          content: "We offer audio descriptions, text transcripts, and adjustable movement speeds. Enable these in Settings > Accessibility before starting a tour."
+        }
+      ],
+      devices: [
+        {
+          title: "Supported VR headsets",
+          description: "List of compatible devices",
+          content: "We support Oculus Quest 1 & 2, HTC Vive, Valve Index, PlayStation VR, and Windows Mixed Reality headsets. Mobile VR works with Google Cardboard and Samsung Gear VR."
+        },
+        {
+          title: "System requirements",
+          description: "Minimum specs for PC VR",
+          content: "For PC VR: Windows 10, Intel i5-4590 / AMD Ryzen 5 1500X or greater, NVIDIA GTX 1060 / AMD Radeon RX 480 or greater, 8GB RAM, USB 3.0 ports."
+        },
+        {
+          title: "Mobile device compatibility",
+          description: "Smartphone and tablet requirements",
+          content: "For mobile viewing: iOS 13+/Android 8+ devices. For best performance, use devices from the last 3 years with gyroscope support. 5G/Wi-Fi 6 recommended for streaming."
+        },
+        {
+          title: "Controller setup",
+          description: "Configuring VR controllers",
+          content: "Most controllers work automatically. If experiencing issues, go to Settings > Devices to recalibrate. For custom mappings, use the controller configuration tool."
+        }
+      ],
+      privacy: [
+        {
+          title: "Data we collect",
+          description: "Understanding our data practices",
+          content: "We collect account information, usage data, and device information to improve our service. We never sell your data. View our full privacy policy for details."
+        },
+        {
+          title: "Security measures",
+          description: "How we protect your information",
+          content: "All data is encrypted in transit and at rest. We use industry-standard security protocols and regular audits to maintain protection."
+        },
+        {
+          title: "Managing privacy settings",
+          description: "Controlling your data preferences",
+          content: "Adjust what data is collected in Account > Privacy. You can opt out of analytics collection and personalized recommendations."
+        },
+        {
+          title: "Deleting your account",
+          description: "How to permanently remove your data",
+          content: "To delete your account, go to Account > Advanced > Delete Account. This will permanently remove all your data from our systems. Downloads may take up to 30 days to fully process."
+        }
+      ]
+    };
+
+    // Translations
+    const translations = {
+      en: {
+        helpTitle: "How can we help you today?",
+        helpSubtitle: "Find answers to common questions or get in touch with our support team for personalized assistance.",
+        searchPlaceholder: "Search help articles...",
+        accountHelp: "Account Help",
+        accountHelpDesc: "Get help with account creation, login issues, password reset, and profile management.",
+        vrHelp: "VR Experience",
+        vrHelpDesc: "Troubleshooting and setup guides for the best virtual reality experience.",
+        billingHelp: "Billing & Payments",
+        billingHelpDesc: "Questions about subscriptions, payments, refunds, and billing information.",
+        toursHelp: "Tour Guides",
+        toursHelpDesc: "How to navigate and make the most of our virtual tours and experiences.",
+        devicesHelp: "Device Support",
+        devicesHelpDesc: "Compatibility information and setup guides for different devices.",
+        privacyHelp: "Privacy & Security",
+        privacyHelpDesc: "Learn about our security measures and how we protect your data.",
+        browseArticles: "Browse Articles",
+        popularQuestions: "Popular Questions",
+        faq1: "How do I reset my password?",
+        faq1Answer: "To reset your password, go to the login page and click on \"Forgot Password\". Enter your email address and we'll send you a link to create a new password. Make sure to check your spam folder if you don't see our email.",
+        faq2: "What devices are compatible with EgGuide VR?",
+        faq2Answer: "EgGuide VR works with most modern VR headsets including Oculus Quest, HTC Vive, and Valve Index. For mobile VR experiences, we support Google Cardboard and Samsung Gear VR. Our tours can also be viewed in 360° on any smartphone, tablet, or computer without a VR headset.",
+        faq3: "How do I cancel my subscription?",
+        faq3Answer: "You can cancel your subscription at any time by going to your Account Settings, then to the Subscription section. Click \"Cancel Subscription\" and follow the prompts. Your access will continue until the end of your current billing period.",
+        faq4: "Can I download tours for offline viewing?",
+        faq4Answer: "Yes! Premium subscribers can download tours for offline viewing. Look for the download icon next to available tours. Note that offline viewing doesn't include all interactive features available in the online version.",
+        faq5: "How often are new tours added?",
+        faq5Answer: "We add new tours every month. Our team is constantly working to document new locations and improve existing tours. Subscribe to our newsletter to be notified about new additions.",
+        stillNeedHelp: "Still need help?",
+        supportAvailable: "Our support team is available 24/7 to answer your questions and help with any issues you're experiencing.",
+        contactSupport: "Contact Support",
+        aboutEgGuide: "About EgGuide",
+        aboutDesc: "Bringing Egypt's rich history and culture to you through immersive virtual reality experiences.",
+        quickLinks: "Quick Links",
+        home: "Home",
+        tours: "Virtual Tours",
+        pricing: "Pricing",
+        blog: "Blog",
+        support: "Support",
+        faq: "FAQ",
+        contact: "Contact Us",
+        privacy: "Privacy Policy",
+        terms: "Terms of Service",
+        year: "2025",
+        rights: "All Rights Reserved",
+        languageName: "English",
+        help: "Help",
+        login: "Login",
+        accountArticlesTitle: "Account Help Articles",
+        vrArticlesTitle: "VR Experience Articles",
+        billingArticlesTitle: "Billing & Payments Articles",
+        toursArticlesTitle: "Tour Guides Articles",
+        devicesArticlesTitle: "Device Support Articles",
+        privacyArticlesTitle: "Privacy & Security Articles",
+        noResults: "No articles found matching your search."
+      },
+      ar: {
+        helpTitle: "كيف يمكننا مساعدتك اليوم؟",
+        helpSubtitle: "ابحث عن إجابات للأسئلة الشائعة أو تواصل مع فريق الدعم للحصول على مساعدة شخصية.",
+        searchPlaceholder: "ابحث في مقالات المساعدة...",
+        accountHelp: "مساعدة الحساب",
+        accountHelpDesc: "احصل على مساعدة في إنشاء الحساب، مشاكل تسجيل الدخول، إعادة تعيين كلمة المرور، وإدارة الملف الشخصي.",
+        vrHelp: "تجربة الواقع الافتراضي",
+        vrHelpDesc: "أدوات استكشاف الأخطاء وإصلاحها وأدلة الإعداد لأفضل تجربة واقع افتراضي.",
+        billingHelp: "الفواتير والمدفوعات",
+        billingHelpDesc: "أسئلة حول الاشتراكات، المدفوعات، المبالغ المستردة، ومعلومات الفواتير.",
+        toursHelp: "دليل الجولات",
+        toursHelpDesc: "كيفية التنقل والاستفادة القصوى من جولاتنا وتجاربنا الافتراضية.",
+        devicesHelp: "دعم الأجهزة",
+        devicesHelpDesc: "معلومات التوافق وأدلة الإعداد للأجهزة المختلفة.",
+        privacyHelp: "الخصوصية والأمان",
+        privacyHelpDesc: "تعرف على إجراءات الأمان لدينا وكيف نحمي بياناتك.",
+        browseArticles: "تصفح المقالات",
+        popularQuestions: "أسئلة شائعة",
+        faq1: "كيف يمكنني إعادة تعيين كلمة المرور؟",
+        faq1Answer: "لإعادة تعيين كلمة المرور، انتقل إلى صفحة تسجيل الدخول وانقر على \"نسيت كلمة المرور\". أدخل عنوان بريدك الإلكتروني وسنرسل لك رابطًا لإنشاء كلمة مرور جديدة. تأكد من فحص مجلد الرسائل غير المرغوب فيها إذا لم ترى بريدنا الإلكتروني.",
+        faq2: "ما هي الأجهزة المتوافقة مع EgGuide VR؟",
+        faq2Answer: "يعمل EgGuide VR مع معظم سماعات الواقع الافتراضي الحديثة بما في ذلك Oculus Quest وHTC Vive وValve Index. بالنسبة لتجارب الواقع الافتراضي المحمولة، نحن ندعم Google Cardboard وSamsung Gear VR. يمكن أيضًا مشاهدة جولاتنا بزاوية 360° على أي هاتف ذكي أو جهاز لوحي أو كمبيوتر بدون سماعة VR.",
+        faq3: "كيف يمكنني إلغاء اشتراكي؟",
+        faq3Answer: "يمكنك إلغاء اشتراكك في أي وقت عن طريق الذهاب إلى إعدادات الحساب، ثم إلى قسم الاشتراك. انقر على \"إلغاء الاشتراك\" واتبع التعليمات. سيستمر وصولك حتى نهاية فترة الفوترة الحالية.",
+        faq4: "هل يمكنني تنزيل الجولات لمشاهدتها دون اتصال؟",
+        faq4Answer: "نعم! يمكن للمشتركين المميزين تنزيل الجولات لمشاهدتها دون اتصال. ابحث عن أيقونة التنزيل بجوار الجولات المتاحة. لاحظ أن المشاهدة دون اتصال لا تتضمن جميع الميزات التفاعلية المتوفرة في النسخة عبر الإنترنت.",
+        faq5: "كم مرة يتم إضافة جولات جديدة؟",
+        faq5Answer: "نضيف جولات جديدة كل شهر. يعمل فريقنا باستمرار على توثيق مواقع جديدة وتحسين الجولات الحالية. اشترك في نشرتنا الإخبارية ليتم إعلامك بالإضافات الجديدة.",
+        stillNeedHelp: "هل ما زلت بحاجة إلى مساعدة؟",
+        supportAvailable: "فريق الدعم لدينا متاح على مدار الساعة طوال أيام الأسبوع للإجابة على أسئلتك ومساعدتك في أي مشكلات تواجهها.",
+        contactSupport: "اتصل بالدعم",
+        aboutEgGuide: "حول EgGuide",
+        aboutDesc: "نقدم لك التاريخ والثقافة الغنية لمصر من خلال تجارب الواقع الافتراضي الغامرة.",
+        quickLinks: "روابط سريعة",
+        home: "الرئيسية",
+        tours: "الجولات الافتراضية",
+        pricing: "الأسعار",
+        blog: "المدونة",
+        support: "الدعم",
+        faq: "الأسئلة الشائعة",
+        contact: "اتصل بنا",
+        privacy: "سياسة الخصوصية",
+        terms: "شروط الخدمة",
+        year: "٢٠٢٥",
+        rights: "جميع الحقوق محفوظة",
+        languageName: "العربية",
+        help: "مساعدة",
+        login: "تسجيل الدخول",
+        accountArticlesTitle: "مقالات مساعدة الحساب",
+        vrArticlesTitle: "مقالات تجربة الواقع الافتراضي",
+        billingArticlesTitle: "مقالات الفواتير والمدفوعات",
+        toursArticlesTitle: "مقالات دليل الجولات",
+        devicesArticlesTitle: "مقالات دعم الأجهزة",
+        privacyArticlesTitle: "مقالات الخصوصية والأمان",
+        noResults: "لا توجد مقالات مطابقة لبحثك."
+      },
+      es: {
+        helpTitle: "¿Cómo podemos ayudarte hoy?",
+        helpSubtitle: "Encuentra respuestas a preguntas comunes o ponte en contacto con nuestro equipo de soporte para obtener asistencia personalizada.",
+        searchPlaceholder: "Buscar artículos de ayuda...",
+        accountHelp: "Ayuda con la cuenta",
+        accountHelpDesc: "Obtén ayuda con la creación de cuentas, problemas de inicio de sesión, restablecimiento de contraseña y gestión de perfiles.",
+        vrHelp: "Experiencia VR",
+        vrHelpDesc: "Guías de solución de problemas y configuración para la mejor experiencia de realidad virtual.",
+        billingHelp: "Facturación y pagos",
+        billingHelpDesc: "Preguntas sobre suscripciones, pagos, reembolsos e información de facturación.",
+        toursHelp: "Guías de tours",
+        toursHelpDesc: "Cómo navegar y aprovechar al máximo nuestros tours y experiencias virtuales.",
+        devicesHelp: "Soporte de dispositivos",
+        devicesHelpDesc: "Información de compatibilidad y guías de configuración para diferentes dispositivos.",
+        privacyHelp: "Privacidad y seguridad",
+        privacyHelpDesc: "Conoce nuestras medidas de seguridad y cómo protegemos tus datos.",
+        browseArticles: "Explorar artículos",
+        popularQuestions: "Preguntas populares",
+        faq1: "¿Cómo restablezco mi contraseña?",
+        faq1Answer: "Para restablecer tu contraseña, ve a la página de inicio de sesión y haz clic en \"¿Olvidaste tu contraseña?\". Ingresa tu dirección de correo electrónico y te enviaremos un enlace para crear una nueva contraseña. Asegúrate de revisar tu carpeta de spam si no ves nuestro correo electrónico.",
+        faq2: "¿Qué dispositivos son compatibles con EgGuide VR?",
+        faq2Answer: "EgGuide VR funciona con la mayoría de los cascos de realidad virtual modernos, incluidos Oculus Quest, HTC Vive y Valve Index. Para experiencias de realidad virtual móvil, admitimos Google Cardboard y Samsung Gear VR. Nuestros tours también se pueden ver en 360° en cualquier smartphone, tableta o computadora sin un casco de VR.",
+        faq3: "¿Cómo cancelo mi suscripción?",
+        faq3Answer: "Puedes cancelar tu suscripción en cualquier momento yendo a Configuración de la cuenta, luego a la sección Suscripción. Haz clic en \"Cancelar suscripción\" y sigue las instrucciones. Tu acceso continuará hasta el final de tu período de facturación actual.",
+        faq4: "¿Puedo descargar tours para verlos sin conexión?",
+        faq4Answer: "¡Sí! Los suscriptores premium pueden descargar tours para verlos sin conexión. Busca el ícono de descarga junto a los tours disponibles. Ten en cuenta que la visualización sin conexión no incluye todas las funciones interactivas disponibles en la versión en línea.",
+        faq5: "¿Con qué frecuencia se agregan nuevos tours?",
+        faq5Answer: "Agregamos nuevos tours cada mes. Nuestro equipo trabaja constantemente para documentar nuevas ubicaciones y mejorar los tours existentes. Suscríbete a nuestro boletín para recibir notificaciones sobre nuevas adiciones.",
+        stillNeedHelp: "¿Aún necesitas ayuda?",
+        supportAvailable: "Nuestro equipo de soporte está disponible 24/7 para responder tus preguntas y ayudarte con cualquier problema que estés experimentando.",
+        contactSupport: "Contactar al soporte",
+        aboutEgGuide: "Acerca de EgGuide",
+        aboutDesc: "Llevándote la rica historia y cultura de Egipto a través de experiencias inmersivas de realidad virtual.",
+        quickLinks: "Enlaces rápidos",
+        home: "Inicio",
+        tours: "Tours virtuales",
+        pricing: "Precios",
+        blog: "Blog",
+        support: "Soporte",
+        faq: "Preguntas frecuentes",
+        contact: "Contáctanos",
+        privacy: "Política de privacidad",
+        terms: "Términos de servicio",
+        year: "2025",
+        rights: "Todos los derechos reservados",
+        languageName: "Español",
+        help: "Ayuda",
+        login: "Iniciar sesión",
+        accountArticlesTitle: "Artículos de ayuda para cuentas",
+        vrArticlesTitle: "Artículos sobre experiencia VR",
+        billingArticlesTitle: "Artículos sobre facturación y pagos",
+        toursArticlesTitle: "Artículos sobre guías de tours",
+        devicesArticlesTitle: "Artículos sobre soporte de dispositivos",
+        privacyArticlesTitle: "Artículos sobre privacidad y seguridad",
+        noResults: "No se encontraron artículos que coincidan con tu búsqueda."
+      },
+      fr: {
+        helpTitle: "Comment pouvons-nous vous aider aujourd'hui ?",
+        helpSubtitle: "Trouvez des réponses aux questions courantes ou contactez notre équipe d'assistance pour une aide personnalisée.",
+        searchPlaceholder: "Rechercher des articles d'aide...",
+        accountHelp: "Aide sur le compte",
+        accountHelpDesc: "Obtenez de l'aide pour la création de compte, les problèmes de connexion, la réinitialisation du mot de passe et la gestion du profil.",
+        vrHelp: "Expérience VR",
+        vrHelpDesc: "Guides de dépannage et de configuration pour la meilleure expérience de réalité virtuelle.",
+        billingHelp: "Facturation et paiements",
+        billingHelpDesc: "Questions sur les abonnements, les paiements, les remboursements et les informations de facturation.",
+        toursHelp: "Guides de visite",
+        toursHelpDesc: "Comment naviguer et tirer le meilleur parti de nos visites et expériences virtuelles.",
+        devicesHelp: "Support des appareils",
+        devicesHelpDesc: "Informations de compatibilité et guides de configuration pour différents appareils.",
+        privacyHelp: "Confidentialité et sécurité",
+        privacyHelpDesc: "Découvrez nos mesures de sécurité et comment nous protégeons vos données.",
+        browseArticles: "Parcourir les articles",
+        popularQuestions: "Questions populaires",
+        faq1: "Comment réinitialiser mon mot de passe ?",
+        faq1Answer: "Pour réinitialiser votre mot de passe, allez sur la page de connexion et cliquez sur \"Mot de passe oublié\". Entrez votre adresse e-mail et nous vous enverrons un lien pour créer un nouveau mot de passe. Vérifiez votre dossier spam si vous ne voyez pas notre e-mail.",
+        faq2: "Quels appareils sont compatibles avec EgGuide VR ?",
+        faq2Answer: "EgGuide VR fonctionne avec la plupart des casques VR modernes, y compris Oculus Quest, HTC Vive et Valve Index. Pour les expériences VR mobiles, nous prenons en charge Google Cardboard et Samsung Gear VR. Nos visites peuvent également être visionnées en 360° sur n'importe quel smartphone, tablette ou ordinateur sans casque VR.",
+        faq3: "Comment annuler mon abonnement ?",
+        faq3Answer: "Vous pouvez annuler votre abonnement à tout moment en accédant aux Paramètres du compte, puis à la section Abonnement. Cliquez sur \"Annuler l'abonnement\" et suivez les instructions. Votre accès se poursuivra jusqu'à la fin de votre période de facturation actuelle.",
+        faq4: "Puis-je télécharger des visites pour une visualisation hors ligne ?",
+        faq4Answer: "Oui ! Les abonnés premium peuvent télécharger des visites pour une visualisation hors ligne. Recherchez l'icône de téléchargement à côté des visites disponibles. Notez que la visualisation hors ligne n'inclut pas toutes les fonctionnalités interactives disponibles dans la version en ligne.",
+        faq5: "À quelle fréquence de nouvelles visites sont-elles ajoutées ?",
+        faq5Answer: "Nous ajoutons de nouvelles visites chaque mois. Notre équipe travaille constamment à documenter de nouveaux lieux et à améliorer les visites existantes. Abonnez-vous à notre newsletter pour être informé des nouvelles ajouts.",
+        stillNeedHelp: "Vous avez encore besoin d'aide ?",
+        supportAvailable: "Notre équipe d'assistance est disponible 24h/24 et 7j/7 pour répondre à vos questions et vous aider avec tout problème que vous rencontrez.",
+        contactSupport: "Contacter le support",
+        aboutEgGuide: "À propos d'EgGuide",
+        aboutDesc: "Faire découvrir l'histoire et la culture riches de l'Égypte à travers des expériences immersives de réalité virtuelle.",
+        quickLinks: "Liens rapides",
+        home: "Accueil",
+        tours: "Visites virtuelles",
+        pricing: "Tarifs",
+        blog: "Blog",
+        support: "Support",
+        faq: "FAQ",
+        contact: "Contactez-nous",
+        privacy: "Politique de confidentialité",
+        terms: "Conditions d'utilisation",
+        year: "2025",
+        rights: "Tous droits réservés",
+        languageName: "Français",
+        help: "Aide",
+        login: "Connexion",
+        accountArticlesTitle: "Articles d'aide pour les comptes",
+        vrArticlesTitle: "Articles sur l'expérience VR",
+        billingArticlesTitle: "Articles sur la facturation et les paiements",
+        toursArticlesTitle: "Articles sur les guides de visite",
+        devicesArticlesTitle: "Articles sur le support des appareils",
+        privacyArticlesTitle: "Articles sur la confidentialité et la sécurité",
+        noResults: "Aucun article trouvé correspondant à votre recherche."
+      },
+      de: {
+        helpTitle: "Wie können wir Ihnen heute helfen?",
+        helpSubtitle: "Finden Sie Antworten auf häufig gestellte Fragen oder wenden Sie sich an unser Support-Team für persönliche Unterstützung.",
+        searchPlaceholder: "Hilfeartikel durchsuchen...",
+        accountHelp: "Kontohilfe",
+        accountHelpDesc: "Hilfe bei der Kontoerstellung, Anmeldeproblemen, Passwortzurücksetzung und Profilverwaltung.",
+        vrHelp: "VR-Erlebnis",
+        vrHelpDesc: "Fehlerbehebung und Einrichtungsanleitungen für das beste Virtual-Reality-Erlebnis.",
+        billingHelp: "Abrechnung & Zahlungen",
+        billingHelpDesc: "Fragen zu Abonnements, Zahlungen, Rückerstattungen und Rechnungsinformationen.",
+        toursHelp: "Tourführer",
+        toursHelpDesc: "Wie Sie unsere virtuellen Touren und Erlebnisse optimal nutzen können.",
+        devicesHelp: "Geräteunterstützung",
+        devicesHelpDesc: "Kompatibilitätsinformationen und Einrichtungsanleitungen für verschiedene Geräte.",
+        privacyHelp: "Datenschutz & Sicherheit",
+        privacyHelpDesc: "Erfahren Sie mehr über unsere Sicherheitsmaßnahmen und wie wir Ihre Daten schützen.",
+        browseArticles: "Artikel durchsuchen",
+        popularQuestions: "Beliebte Fragen",
+        faq1: "Wie setze ich mein Passwort zurück?",
+        faq1Answer: "Um Ihr Passwort zurückzusetzen, gehen Sie zur Anmeldeseite und klicken Sie auf \"Passwort vergessen\". Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen Link zum Erstellen eines neuen Passworts. Überprüfen Sie Ihren Spam-Ordner, falls Sie unsere E-Mail nicht sehen.",
+        faq2: "Welche Geräte sind mit EgGuide VR kompatibel?",
+        faq2Answer: "EgGuide VR funktioniert mit den meisten modernen VR-Headsets, darunter Oculus Quest, HTC Vive und Valve Index. Für mobile VR-Erlebnisse unterstützen wir Google Cardboard und Samsung Gear VR. Unsere Touren können auch in 360° auf jedem Smartphone, Tablet oder Computer ohne VR-Headset angesehen werden.",
+        faq3: "Wie kündige ich mein Abonnement?",
+        faq3Answer: "Sie können Ihr Abonnement jederzeit kündigen, indem Sie zu Ihren Kontoeinstellungen und dann zum Abschnitt Abonnement gehen. Klicken Sie auf \"Abonnement kündigen\" und folgen Sie den Anweisungen. Ihr Zugang bleibt bis zum Ende Ihres aktuellen Abrechnungszeitraums bestehen.",
+        faq4: "Kann ich Touren zum Offline-Ansehen herunterladen?",
+        faq4Answer: "Ja! Premium-Abonnenten können Touren zum Offline-Ansehen herunterladen. Suchen Sie nach dem Download-Symbol neben den verfügbaren Touren. Beachten Sie, dass das Offline-Ansehen nicht alle interaktiven Funktionen der Online-Version enthält.",
+        faq5: "Wie oft werden neue Touren hinzugefügt?",
+        faq5Answer: "Wir fügen jeden Monat neue Touren hinzu. Unser Team arbeitet ständig daran, neue Orte zu documentieren und bestehende Touren zu verbessern. Abonnieren Sie unseren Newsletter, um über neue Ergänzungen informiert zu werden.",
+        stillNeedHelp: "Sie brauchen noch Hilfe?",
+        supportAvailable: "Unser Support-Team ist rund um die Uhr erreichbar, um Ihre Fragen zu beantworten und Ihnen bei Problemen zu helfen.",
+        contactSupport: "Support kontaktieren",
+        aboutEgGuide: "Über EgGuide",
+        aboutDesc: "Ägyptens reiche Geschichte und Kultur durch immersive Virtual-Reality-Erlebnisse erleben.",
+        quickLinks: "Schnelllinks",
+        home: "Startseite",
+        tours: "Virtuelle Touren",
+        pricing: "Preise",
+        blog: "Blog",
+        support: "Support",
+        faq: "FAQ",
+        contact: "Kontakt",
+        privacy: "Datenschutz",
+        terms: "Nutzungsbedingungen",
+        year: "2025",
+        rights: "Alle Rechte vorbehalten",
+        languageName: "Deutsch",
+        help: "Hilfe",
+        login: "Anmelden",
+        accountArticlesTitle: "Kontohilfe-Artikel",
+        vrArticlesTitle: "VR-Erlebnis-Artikel",
+        billingArticlesTitle: "Abrechnungs- und Zahlungsartikel",
+        toursArticlesTitle: "Tourführer-Artikel",
+        devicesArticlesTitle: "Geräteunterstützungsartikel",
+        privacyArticlesTitle: "Datenschutz- und Sicherheitsartikel",
+        noResults: "Keine Artikel gefunden, die Ihrer Suche entsprechen."
+      }
+    };
+
+    // Function to change language
+    function changeLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      
+      // Update all elements with data-translate attribute
+      const elements = document.querySelectorAll('[data-translate]');
+      elements.forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[lang] && translations[lang][key]) {
+          if (element.tagName === 'INPUT' && element.type === 'text') {
+            element.placeholder = translations[lang][key];
+          } else {
+            element.textContent = translations[lang][key];
+          }
+        }
+      });
+      
+      // Update language button text
+      document.querySelector('.language-btn span').textContent = translations[lang].languageName;
+      
+      // Save preferred language to localStorage
+      localStorage.setItem('preferredLanguage', lang);
+    }
+
+    // Function to show articles modal
+    function showArticlesModal(category) {
+      const modal = document.getElementById('articlesModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const articleList = document.getElementById('articleList');
+      const searchResults = document.getElementById('searchResults');
+      
+      // Clear previous content
+      articleList.innerHTML = '';
+      searchResults.innerHTML = '';
+      
+      // Set modal title based on category
+      const lang = document.documentElement.lang || 'en';
+      switch(category) {
+        case 'account':
+          modalTitle.textContent = translations[lang].accountArticlesTitle;
+          break;
+        case 'vr':
+          modalTitle.textContent = translations[lang].vrArticlesTitle;
+          break;
+        case 'billing':
+          modalTitle.textContent = translations[lang].billingArticlesTitle;
+          break;
+        case 'tours':
+          modalTitle.textContent = translations[lang].toursArticlesTitle;
+          break;
+        case 'devices':
+          modalTitle.textContent = translations[lang].devicesArticlesTitle;
+          break;
+        case 'privacy':
+          modalTitle.textContent = translations[lang].privacyArticlesTitle;
+          break;
+        default:
+          modalTitle.textContent = translations[lang].accountArticlesTitle;
+      }
+      
+      // Add articles to the list
+      articlesData[category].forEach(article => {
+        const li = document.createElement('li');
+        li.className = 'article-item';
+        li.innerHTML = `
+          <a href="#" class="article-title">${article.title}</a>
+          <p>${article.description}</p>
+        `;
+        li.addEventListener('click', () => {
+          // In a real implementation, this would show the full article
+          alert(article.content);
+        });
+        articleList.appendChild(li);
+      });
+      
+      // Show the modal
+      modal.style.display = 'block';
+      
+      // Close modal when clicking on X
+      document.querySelector('.close-modal').onclick = function() {
+        modal.style.display = 'none';
+      };
+      
+      // Close modal when clicking outside
+      window.onclick = function(event) {
+        if (event.target == modal) {
+          modal.style.display = 'none';
+        }
+      };
+    }
+
+    // Function to perform search
+    function performSearch() {
+      const searchTerm = document.querySelector('.search-input').value.toLowerCase();
+      const modal = document.getElementById('articlesModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const articleList = document.getElementById('articleList');
+      const searchResults = document.getElementById('searchResults');
+      
+      // Clear previous content
+      articleList.innerHTML = '';
+      searchResults.innerHTML = '';
+      
+      // Set modal title
+      const lang = document.documentElement.lang || 'en';
+      modalTitle.textContent = `Search Results for "${searchTerm}"`;
+      
+      // Create a container for search results
+      const resultsContainer = document.createElement('ul');
+      resultsContainer.className = 'article-list';
+      
+      // Search through all articles
+      let foundResults = false;
+      
+      for (const category in articlesData) {
+        articlesData[category].forEach(article => {
+          if (article.title.toLowerCase().includes(searchTerm) || 
+              article.description.toLowerCase().includes(searchTerm) ||
+              article.content.toLowerCase().includes(searchTerm)) {
+            const li = document.createElement('li');
+            li.className = 'article-item';
+            li.innerHTML = `
+              <a href="#" class="article-title">${article.title}</a>
+              <p>${article.description}</p>
+            `;
+            li.addEventListener('click', () => {
+              alert(article.content);
+            });
+            resultsContainer.appendChild(li);
+            foundResults = true;
+          }
+        });
+      }
+      
+      if (foundResults) {
+        searchResults.appendChild(resultsContainer);
+      } else {
+        searchResults.innerHTML = `<div class="no-results">${translations[lang].noResults}</div>`;
+      }
+      
+      // Show the modal
+      modal.style.display = 'block';
+      
+      // Close modal when clicking on X
+      document.querySelector('.close-modal').onclick = function() {
+        modal.style.display = 'none';
+      };
+      
+      // Close modal when clicking outside
+      window.onclick = function(event) {
+        if (event.target == modal) {
+          modal.style.display = 'none';
+        }
+      };
+    }
+
+    // Initialize with saved language or default to English
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+      changeLanguage(savedLang);
+      
+      // FAQ Accordion Functionality
+      const faqItems = document.querySelectorAll('.faq-item');
+      
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        
+        question.addEventListener('click', () => {
+          // Close all other items
+          faqItems.forEach(otherItem => {
+            if (otherItem !== item && otherItem.classList.contains('active')) {
+              otherItem.classList.remove('active');
+            }
+          });
+          
+          // Toggle current item
+          item.classList.toggle('active');
+        });
+      });
+      
+      // Category cards click event
+      const categoryCards = document.querySelectorAll('.category-card');
+      categoryCards.forEach(card => {
+        card.addEventListener('click', function() {
+          const category = this.getAttribute('data-category');
+          showArticlesModal(category);
+        });
+      });
+      
+      // Search button click event
+      document.getElementById('searchBtn').addEventListener('click', performSearch);
+      
+      // Search on Enter key
+      document.querySelector('.search-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          performSearch();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
